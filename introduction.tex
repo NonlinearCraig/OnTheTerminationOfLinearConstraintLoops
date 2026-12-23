@@ -6,11 +6,11 @@ Ouaknine and Worrell. Every state is an allowed start, and a
 single conjunction of weak linear inequalities with rational
 coefficients specifies all transitions.
 
-Over the integers, termination remains undecidable even when only
-one matrix entry varies and each state has at most two successors.
-A clock tests an unbounded counter for zero, and two budgets force
-every infinite run to contain a faithful simulation. Repeated finite
-simulations yield the exact lower bound without integer cycles.
+Suppose $x'-Mx$ is bounded on the real transition polyhedron for
+some integral $M$. Integer termination is $\PSPACE$-complete with
+at most one integer successor per state and $\Pi^0_2$-complete
+with at most two. Both lower bounds use the same fixed $M$.
+One free bit suffices for the second, even without integer cycles.
 Over $\Q$ and $\R$ we give short certificates for nontermination
 and prove that a finite cover by terminating rational polyhedra
 implies termination. Existence of a finite-depth multiphase linear
@@ -104,9 +104,10 @@ Braverman~\cite[Section~6]{braverman} already raised the question
 in 2006 for a restricted nondeterministic inequality update.
 For a loop with an explicit integer affine assignment and linear
 guards, Hosseini, Ouaknine and Worrell~\cite{hosseini} proved
-termination from all integer starts decidable. Our construction
-uses a relation with up to two integer successors. A bound of one
-successor alone does not specify an explicit affine assignment.
+termination from all integer starts decidable. A unique integer
+successor may be specified implicitly by inequalities.
+Theorem~\ref{thm:br-main} gives a $\PSPACE$ algorithm for such
+updates with bounded deviations from an integral linear map.
 
 The restriction to a single conjunction is also essential to the
 question. With several paths one can give different instructions
@@ -168,14 +169,12 @@ input suffices to sustain the entire run. The resulting family has
 no integer cycles.
 
 \paragraph{What remains decidable.}
-Section~\ref{sec:fields} completes the proof of
-Theorem~\ref{thm:termination} over both fields. Section~\ref{sec:classification}
-then compares termination with two ways to certify it, a multiphase
-ranking and a uniform bound on the number of steps.
-Theorem~\ref{thm:results} collects the six complexity bounds.
-We also give sharp bounds on finite depths and runtimes. Finally
-we study what changes when a depth, a horizon or an initial set is
-part of the input.
+Section~\ref{sec:fields} proves Theorem~\ref{thm:termination}
+over both fields. Theorem~\ref{thm:results} in Section~\ref{sec:classification}
+compares termination, multiphase ranking and uniform boundedness.
+After sharp bounds, binary thresholds and initial sets, we study
+the effect of one bit of choice in Section~\ref{sec:branching}.
+Appendix~\ref{sec:periodic-guards} gives the periodic guard test.
 
 \begin{center}
 \small

@@ -1,0 +1,126 @@
+{
+  "scope": "Exact finite stress checks. See Section 14 and Appendix C for the proofs.",
+  "rotation": [
+    {
+      "s": 8,
+      "max_squared_norm_5e": 50,
+      "peak_norm_floor": 3
+    },
+    {
+      "s": 16,
+      "max_squared_norm_5e": 65,
+      "peak_norm_floor": 7
+    },
+    {
+      "s": 32,
+      "max_squared_norm_5e": 80,
+      "peak_norm_floor": 15
+    },
+    {
+      "s": 64,
+      "max_squared_norm_5e": 80,
+      "peak_norm_floor": 32
+    },
+    {
+      "s": 128,
+      "max_squared_norm_5e": 90,
+      "peak_norm_floor": 63
+    },
+    {
+      "s": 256,
+      "max_squared_norm_5e": 100,
+      "peak_norm_floor": 127
+    },
+    {
+      "s": 512,
+      "max_squared_norm_5e": 100,
+      "peak_norm_floor": 255
+    },
+    {
+      "s": 1024,
+      "max_squared_norm_5e": 100,
+      "peak_norm_floor": 512
+    },
+    {
+      "s": 2048,
+      "max_squared_norm_5e": 100,
+      "peak_norm_floor": 1023
+    },
+    {
+      "s": 4096,
+      "max_squared_norm_5e": 100,
+      "peak_norm_floor": 2048
+    }
+  ],
+  "period_bits_vs_denominator_bits": [
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      5,
+      31
+    ],
+    [
+      7,
+      127
+    ],
+    [
+      11,
+      1024
+    ],
+    [
+      13,
+      4096
+    ],
+    [
+      15,
+      16384
+    ]
+  ],
+  "conjugates_and_jordan": {
+    "jordan_constraints": [
+      [
+        0,
+        0,
+        2,
+        5
+      ],
+      [
+        0,
+        0,
+        5,
+        15
+      ],
+      [
+        0,
+        0,
+        15,
+        50
+      ],
+      [
+        0,
+        0,
+        50,
+        175
+      ]
+    ],
+    "independent_minor": 5,
+    "jordan_grid": 6561,
+    "quartic_periods": 256
+  },
+  "pitfalls": {
+    "one_label_target_count": 65,
+    "finite_countdowns": 33,
+    "alternating_left_steps": 128,
+    "positive_shift_steps": 192
+  }
+}

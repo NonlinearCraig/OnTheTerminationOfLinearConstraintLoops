@@ -14,6 +14,7 @@ The default build includes the infinite-run appendix and all results needed for 
 - Section 4 and Appendix A give the field results, including sign stabilization. Section 5 gives a comparison of six decision problems.
 - Section 6 relates the two path problems and proves the ranking cover theorem. Section 7 uses a uniform grid for the polynomial solutions. Sections 8 and 10 share a bound on the number of point generators. Section 9 studies sharpness.
 - Sections 11 and 13 share the mass inequality. Sections 11 and 12 treat binary thresholds. Appendix B proves a second integer reduction using three clocks.
+- [Section 14 and Appendix C](../checks/README.md) treat the change from one to two integer successors. Their finite examples have a separate driver.
 
 ## Scope of the claims
 

@@ -6,3 +6,7 @@
 *.json text eol=lf
 *.txt text eol=lf
 *.pdf binary
+*.lean text eol=lf
+*.toml text eol=lf
+*.yml text eol=lf
+lean-toolchain text eol=lf

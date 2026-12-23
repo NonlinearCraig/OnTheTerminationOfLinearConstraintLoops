@@ -6,7 +6,7 @@
 \geometricfalse
 
 \usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
+\ifdefined\pdftexversion\usepackage[utf8]{inputenc}\fi
 \usepackage{lmodern}
 \usepackage[margin=30mm,top=29mm,bottom=29mm,headheight=15pt,headsep=8mm,footskip=13mm]{geometry}
 \usepackage{amsmath,amsthm,amssymb,mathtools}
@@ -16,7 +16,7 @@
 \definecolor{accent}{HTML}{29538B}
 \definecolor{ink}{HTML}{182A40}
 \definecolor{slate}{HTML}{475B6C}
-\hypersetup{bookmarksnumbered=true,allcolors=accent,pdfauthor={Yuxiang Zhao, Tianqi Zhao, Ting Gan},pdfsubject={Termination over the integers, rationals and reals},pdfkeywords={Single-path linear-constraint loops, integer termination, undecidability, arithmetical hierarchy, multiphase ranking, constant runtime}}
+\hypersetup{bookmarksnumbered=true,allcolors=accent,pdfauthor={Yuxiang Zhao, Tianqi Zhao, Ting Gan},pdfsubject={Termination of linear constraint loops over the integers, rationals and reals},pdfkeywords={Single-path linear-constraint loops, integer termination, undecidability, arithmetical hierarchy, multiphase ranking, constant runtime}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\footnotesize\sffamily\color{slate}\shortname}
 \fancyhead[R]{\footnotesize\sffamily\color{slate}Y. Zhao, T. Zhao and T. Gan}
@@ -115,6 +115,12 @@
 \input{thresholds.tex}
 \input{initial-states.tex}
 \clearpage
+\begingroup
+\titlespacing*{\paragraph}{0pt}{1.65ex plus .45ex minus .15ex}{.7em}
+\setlength{\parskip}{.10em}
+\input{branching.tex}
+\endgroup
+\clearpage
 \input{conclusion.tex}
 \clearpage
 \input{references.tex}
@@ -123,4 +129,10 @@
 \input{field-certificates.tex}
 \clearpage
 \input{three-clocks.tex}
+\clearpage
+\begingroup
+\titlespacing*{\paragraph}{0pt}{1.65ex plus .45ex minus .15ex}{.7em}
+\setlength{\parskip}{.10em}
+\input{periodic-guards.tex}
+\endgroup
 \end{document}

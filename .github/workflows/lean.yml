@@ -1,0 +1,42 @@
+name: Lean proofs
+on:
+  push:
+    paths: ["formal/**", "*.tex", ".github/workflows/lean.yml"]
+  pull_request:
+    paths: ["formal/**", "*.tex", ".github/workflows/lean.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    defaults:
+      run:
+        working-directory: formal
+    env:
+      LEAN_NUM_THREADS: 3
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Install the pinned elan release
+        run: |
+          archive="$RUNNER_TEMP/elan.tar.gz"
+          curl -fLsS --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$archive"
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  $archive" | sha256sum -c -
+          tar -xzf "$archive" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build all proofs and audit dependencies
+        run: python3 -B verify.py --fetch
+      - name: Replay the complete environment on manual runs
+        if: github.event_name == 'workflow_dispatch'
+        run: lake env leanchecker --fresh -v SLC

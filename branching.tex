@@ -1,0 +1,218 @@
+\section{One or two integer successors}\label{sec:branching}
+The reduction in Theorem~\ref{thm:arith-integer} uses at most two
+integer successors per state. Can we remove the last choice?
+To compare the two cases, keep a feature of that reduction.
+For some integral matrix $M$, the set of deviations
+\begin{equation}\label{eq:br-bd}
+       \{x'-Mx:(x,x')\in P\}\quad\text{is bounded}.
+\end{equation}
+The bound is over the entire real polyhedron and may depend on the
+instance. The input need only specify $P=\{(x,x'):Ax+Bx'\ge c\}$.
+Call $P$ \emph{integer-functional} if each integer source has at most
+one integer successor. Its real fibre may contain other points.
+
+\begin{theorem}[One bit of choice]\label{thm:br-main}
+Under \eqref{eq:br-bd}, termination from all integer starts has the
+following complexity.
+\begin{center}
+\normalfont\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Integer successors per state & Integer termination\\
+\midrule
+At most one & $\PSPACE$-complete\\
+At most two & $\Pi^0_2$-complete\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first completeness claim uses polynomial-time many-one reductions,
+the second computable many-one reductions. Both lower bounds hold in
+a common fixed dimension for the same fixed $M$.
+
+In the second family only one source coefficient varies. At every
+integer source the real fibre is empty or a segment $a+[0,1]e_\eta$,
+where $a$ is integral, $a_\eta=0$ and $e_\eta$ is a fixed coordinate
+vector. The target coordinate $\eta'$ occurs only in $0\le\eta'\le1$.
+\end{theorem}
+
+Even an integer-functional relation can switch between offsets.
+For example, take $0\le a,b\le1$, $a'=b$, $b'=1-a$ and impose
+\[
+       0\le x'-x\le a,\qquad x'-x\le b,\qquad x'-x\ge a+b-1 .
+\]
+The integer increment is $ab$, which no affine function agrees
+with at all four corners. Condition~\eqref{eq:br-bd} holds with
+$M=I$. Here $(a,b)$ determines the offset and cycles through the
+corners. We next recover such a finite label from the inequalities.
+
+\subsection{Recovering the offsets}\label{sec:br-labels}
+Write $\mathcal L$ for input length. A representation is \emph{short}
+if its bit length is polynomial in $\mathcal L$. We will need a
+bound independent of the number of inequalities.
+
+\begin{lemma}\label{lem:br-small}
+If a finite system of rational linear inequalities in $d$ variables
+has an integer solution, it has one of bit length polynomial in
+$d$ and the maximum encoding length of a single row.
+\end{lemma}
+\begin{proof}
+Intersect with a closed orthant containing a solution $z$ and clear
+denominators row by row. The resulting polyhedron contains no line.
+Its vertices and integral generators of its extreme rays have the
+stated size by the minor bounds~\cite{schrijver}. Write $z$ as a
+convex combination of vertices plus a nonnegative combination of
+at most $d$ ray generators by conic Carath\'eodory. Subtract the
+integer parts of the ray coefficients times the corresponding
+generators. The result is integral and feasible, of norm at most
+$d+1$ times the largest vertex or generator norm.
+\end{proof}
+
+\paragraph{Finding the matrix.}
+An empty relation terminates immediately. Otherwise compute a short
+rational basis $(u_i,v_i)$ of $\Span(\rec P)$. Linear programming
+finds the rows tight throughout the recession cone. Their common
+kernel is its span, by perturbation at a relative interior point.
+By polyhedral decomposition, \eqref{eq:br-bd} is equivalent to
+$Mu_i=v_i$ for every $i$. If these equations admit an integral
+solution, Lemma~\ref{lem:br-small} supplies a short one. Fix one by
+bounded enumeration. The successor bounds are also testable in
+polynomial space. Seek two or three edges from one integer source,
+requiring each pair of integer targets to differ by at least one
+in a chosen coordinate and order.
+
+Let $J=A+BM$, $C=\{u:Ju\ge0\}$ and $U=\Span C$. Then
+$\rec P=\{(u,Mu):u\in C\}$. Choose a short integral $H_0$ with
+kernel $U$. Stack the matrices $H_0M^j$, $0\le j<n$, to form
+$H$. By Cayley--Hamilton, $W=\ker H$ is $M$-invariant and $W\subseteq U$.
+
+\begin{lemma}[Common source]\label{lem:br-label}
+If $P$ is integer-functional, the label $Hx$ of an integer edge
+determines its offset $x'-Mx$ and the next label $Hx'$. On all
+infinite runs the labels lie in one effectively computable box
+with short integral endpoints.
+\end{lemma}
+\begin{proof}
+Choose an integral $u$ in the relative interior of $C$ by scaling
+a rational point. Take $u=0$ for the zero cone. If integer edges
+$(x,y),(\tilde x,\tilde y)$ have the same source label, then
+$x-\tilde x\in W\subseteq U$. For all sufficiently large integers
+$k$, both $ku$ and $ku+x-\tilde x$ lie in $C$. Translating along
+the corresponding recession directions gives the common source
+$x+ku$ and integer targets
+\[
+           y+kMu,\qquad \tilde y+kMu+M(x-\tilde x).
+\]
+They coincide, so the offsets agree. Invariance of $W$ gives
+equality of the next labels.
+
+Both $H_0x$ and $\delta=x'-Mx$ vanish on recession directions.
+Coordinatewise linear programming bounds them on $P$ by short
+constants. Along any infinite run,
+\[
+ H_0M^j x_t=H_0x_{t+j}
+       -\sum_{i=0}^{j-1}H_0M^{j-1-i}\delta_{t+i},\qquad 0\le j<n .
+\]
+Only powers of exponent below $n$ occur. Their entries are short,
+which gives the box after rounding outwards.
+\end{proof}
+
+\paragraph{Recovering a period.}
+For a label $h$ in the box, seek an integer edge with $Hx=h$ by
+deterministic enumeration using Lemma~\ref{lem:br-small}. Return its
+offset and next label. Leave the step undefined if no edge exists
+or the next label leaves the box. Lemma~\ref{lem:br-label} makes
+this a partial function. Every infinite run eventually follows a
+cycle of labels. The converse can fail. The loop $x\ge0$, $x'=x-1$
+has only one label for $M=1$, yet every integer run terminates.
+
+Guess a starting label and a length $s$ between one and the box
+cardinality, at most $2^{\poly(\mathcal L)}$. Check return to that
+label. To recover the offset $d_i$ at any phase, replay $i\bmod s$
+steps from the saved label and read the next offset. This returns
+the same data on every query and uses polynomial space.
+
+To test the proposed cycle, consider the following recurrence.
+Each guard has the same left side at all phases.
+\begin{equation}\label{eq:br-periodic}
+ z_{t+1}=Tz_t+d_{t\bmod s},\qquad Gz_t\ge g_{t\bmod s}.
+\end{equation}
+
+\subsection{Testing the guards and proving the bounds}
+\begin{proposition}\label{prop:br-periodic}
+In \eqref{eq:br-periodic} let $T\in\Z^{n\times n}$ and $G\in\Q^{m\times n}$
+be explicit. The period $s\ge1$ is given in binary with
+$\lceil\log_2(1+s)\rceil\le\poly(\mathcal L)$.
+Suppose the vectors $d_i\in\Z^n$ and $g_i\in\Q^m$ are short and
+computable from $i$ and the input in deterministic polynomial space.
+Deciding whether some integer $z_0$ makes all guards hold
+eventually is in $\PSPACE$.
+\end{proposition}
+
+Appendix~\ref{sec:periodic-guards} proves the proposition.
+The difficulty is that even writing $T^s$ may require exponential
+space. The proof isolates the growing terms of each fixed guard
+row and handles them by a single integer translation of the start.
+It checks periodicity on a quotient and uses finite differences
+for the remaining polynomial terms.
+
+\begin{proof}[Proof of Theorem~\ref{thm:br-main}]
+For an integer-functional relation take $T=M$, $G=J$ and
+$g_i=c-Bd_i$. An infinite run supplies a cycle and a tail satisfying
+\eqref{eq:br-periodic}. Conversely, start the formal recurrence at
+any integer $z_0$ that passes the eventual test. In phase $i$,
+\[
+          Az_t+Bz_{t+1}=Jz_t+Bd_i .
+\]
+Thus after discarding sufficiently many whole periods, every
+remaining edge belongs to $P$. Integrality is automatic. We need
+no further check that $Hz_t$ follows the guessed labels, since
+any integer point on this tail is an allowed start.
+Proposition~\ref{prop:br-periodic} therefore gives
+the first upper bound by $\mathsf{NPSPACE}=\PSPACE$~\cite{br-savitch}
+and closure under complement. Proposition~\ref{prop:integer-upper}
+gives the second.
+
+\paragraph{One successor.}
+In the bounded simulation of Theorem~\ref{thm:inttime}, the tape
+digits, quotients and selectors at both endpoints are forced on
+integer states. The update is integer-functional. Every infinite
+run must reset and then simulate the given input. Acceptance
+permits repetition. Hence nontermination, and by complementation
+termination, is $\PSPACE$-hard in fixed dimension. Boundedness
+gives \eqref{eq:br-bd} for any fixed matrix of that dimension.
+
+\paragraph{One free bit.}
+Use the graph of Theorem~\ref{thm:arith-integer}. Label the outgoing
+edges at each vertex by distinct bits $\lambda(f)$. Add a state
+coordinate $\eta$ and impose, in addition to \eqref{eq:edgecode}
+and \eqref{eq:single},
+\begin{equation}\label{eq:br-select}
+ 0\le\eta,\eta'\le1,\qquad
+ s'_f\le\eta\ \ (\lambda(f)=1),\qquad
+ s'_f\le1-\eta\ \ (\lambda(f)=0).
+\end{equation}
+Fix an integer source with a nonempty real fibre. Its selector
+$s$ picks one edge $g$. Adjacency restricts $s'$ to edges leaving
+the destination of $g$. By \eqref{eq:br-select}, only the edge $f$
+labelled $\eta$ can have positive weight. The unit sum forces that
+weight to be one. Hence even over the reals the target selector
+is fixed, $Y'=LY+d_g$ and $w'=\omega_f$. These values are integral.
+The coordinate $\eta'$ is free throughout its unit interval.
+
+Projection forgets the bit on any infinite integer run. Conversely,
+given an infinite run of Theorem~\ref{thm:arith-integer} with edges
+$g_0,g_1,\ldots$, set $\eta_t=\lambda(g_{t+1})$. The lifted run
+satisfies every new constraint. Thus the same parameter values give
+nontermination, and the only varying coefficient is still that of
+$w$ in \eqref{eq:single}.
+
+\paragraph{A common matrix.}
+On every real edge, $Y'-LY=\sum_gs_gd_g$ is a convex combination
+of fixed offsets. The remaining coordinates $s,w,\eta$ are bounded
+at both ends, so $M_2=\diag(L,I)$ works for this family. If the
+bounded simulation has dimension $d$, take $M=\diag(I_d,M_2)$.
+Embed its states as $(x,0)$ and those of the second family as $(0,y)$,
+fixing the added coordinates to zero at both endpoints. This gives
+\eqref{eq:br-bd} for both families and preserves their integer
+runs and the stated fibre description.
+\end{proof}

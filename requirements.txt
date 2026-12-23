@@ -1,2 +1,3 @@
-# Optional dependency for anc/verify.py. Tested with z3-solver 5.5.0.0.
+# Python bindings for the finite checks in anc/ and checks/.
+# The Lean project and review/ do not depend on this package.
 z3-solver

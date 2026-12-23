@@ -2,11 +2,20 @@
 
 **Yuxiang Zhao · Tianqi Zhao · Ting Gan**
 
-[Read the paper](paper.pdf) · [LaTeX source](main.tex) · [BibTeX](CITATION.bib)
+[Paper (61 pages)](paper.pdf) · [LaTeX](main.tex) · [Lean 4](formal/README.md) · [Statement index](formal/STATEMENTS.md) · [Proof coverage](formal/COVERAGE.md) · [BibTeX](CITATION.bib)
 
-We prove that termination of single-path linear-constraint loops is **$\Pi^0_2$-complete over $\mathbb{Z}$ and coNP-complete over both $\mathbb{Q}$ and $\mathbb{R}$**.
+We prove that termination of single-path linear-constraint loops is **$\Pi^0_2$-complete over the integers and coNP-complete over the rationals and the reals**. The same rational inequalities define the loop in all three domains.
 
-The same rational inequalities define the loop in all three domains. Over the rationals and reals, a short certificate can witness an infinite execution. Over the integers, termination is undecidable even in a fixed system where only **one matrix entry** varies and each state has at most two successors.
+How much choice does the integer lower bound need? [Theorem 65](branching.tex#L14) gives a sharp answer when the deviation $x'-Mx$ is bounded over the entire real transition polyhedron for some integral matrix $M$. The input consists of the inequalities alone.
+
+| Integer successors per state | Termination from all integer starts | Lean coverage |
+| --- | --- | --- |
+| At most one | PSPACE-complete | [Reduction to periodic guards](formal/SLC/Concise/LabelsInput.lean). The general PSPACE proof remains to be formalized. |
+| At most two | $\Pi^0_2$-complete | [Completeness under the promise](formal/SLC/Concise/PromisedInput.lean) and the [common matrix construction](formal/SLC/Branching/Boundary.lean) are verified. |
+
+Both lower bounds hold in the same fixed dimension with the same fixed matrix $M$. In the second family a single source coefficient varies, and the next state has only one free bit. See [Section 14](paper.pdf#page=42) and [Appendix C](paper.pdf#page=58).
+
+The [Lean development](formal/README.md) also verifies the unrestricted integer classification, Theorems 6 and 9, and Corollary 16. The [coverage table](formal/COVERAGE.md) distinguishes full proofs, conditional proofs and partial results, including the status of the field classification in Theorem 1(ii).
 
 ## The problem and its significance
 
@@ -83,7 +92,7 @@ Whenever an infinite run exists, one can prescribe finitely many affine tests an
 
 - **What remains decidable over the integers.** Existence of a finite-depth multiphase linear ranking function is coNP-complete. Existence of one uniform bound on the lengths of all runs is PSPACE-complete. [Theorem 17](classification.tex#L48) compares six decision problems, including binary bounds on depth and runtime.
 - **Rankings and initial sets.** Over either field, a cover by $k$ affine rankings gives depth at most $3^k$ by [Theorem 19](finite-bounds.tex#L61). With a prescribed rational polyhedral initial set, existence of a rational affine ranking on reachable transitions is $\Sigma^0_2$-complete over each domain by [Theorem 56](initial-states.tex#L16).
-- **Small coefficients.** [Appendix B, Theorem 67](three-clocks.tex#L7) gives a separate three-clock construction with matrix entries of absolute value at most three and right-hand sides of absolute value at most one. Here the dimension may grow with the machine.
+- **Small coefficients.** [Appendix B, Theorem 71](three-clocks.tex#L7) gives a separate three-clock construction with matrix entries of absolute value at most three and right-hand sides of absolute value at most one. Here the dimension may grow with the machine.
 
 <details>
 <summary>All six complexity classifications from Theorem 17</summary>
@@ -111,30 +120,51 @@ Let $D$ be the minimum depth of a multiphase linear ranking function, or infinit
 | 13–16 | [Rational and real termination](field-termination.tex) and [the complexity table](classification.tex) |
 | 16–30 | [Finite bounds](finite-bounds.tex) and [separations](separations.tex) |
 | 30–41 | [Binary thresholds](thresholds.tex) and [prescribed initial sets](initial-states.tex) |
-| 42–44 | [Conclusions and remaining questions](conclusion.tex) and [references](references.tex) |
-| 45–52 | [Appendix A. Short certificates for infinite runs](field-certificates.tex) |
-| 53–54 | [Appendix B. The three-clock construction](three-clocks.tex) |
+| 42–44 | [One or two integer successors](branching.tex), including Theorem 65 and Proposition 68 |
+| 45–47 | [Conclusions, verification and acknowledgments](conclusion.tex) and [references](references.tex) |
+| 48–55 | [Appendix A. Short certificates for infinite runs](field-certificates.tex) |
+| 56–57 | [Appendix B. The three-clock construction](three-clocks.tex) |
+| 58–61 | [Appendix C. Periodic affine updates in polynomial space](periodic-guards.tex) |
 
-## Build and reproduce
+## Reproducing the results
 
-Run the following from the repository root. [`paper.pdf`](paper.pdf) is the supplied manuscript. The build writes `main.pdf`.
+### Lean proofs
+
+Install Git, elan and Python 3.10 or later. From the repository root, run the following commands in a shell.
 
 ```sh
-tectonic main.tex
+cd formal
+python -B verify.py --fetch
+cd ..
 ```
 
-Alternatively, run `pdflatex -interaction=nonstopmode -halt-on-error main.tex` three times. The bibliography is part of the source. To include the optional geometric proof, change `\geometricfalse` to `\geometrictrue` near the top of [`main.tex`](main.tex).
+The first run downloads the pinned dependencies for Lean 4.28.0. On subsequent runs, omit `--fetch`. Add `--types` to inspect the hypotheses and conclusions. The [index of all 74 numbered items](formal/STATEMENTS.md) links each statement to its LaTeX source and the corresponding Lean declarations. The [verification guide](formal/README.md) describes the build, axiom audit, smoke tests and optional kernel replay.
 
-The finite checks require Python 3.10 or newer with assertions enabled. The four checks in `review/` use the standard library. The suite of eight additional checks requires Z3. Each driver compares its outputs with the included JSON files.
+All 639 project modules passed the build and the 15 executable tests passed. The audit reports only `propext`, `Classical.choice` and `Quot.sound`. To compare the paper with the formal statements, start with [the integer results](formal/SLC/Edition61.lean), [the branching theorem](formal/SLC/Branching/Boundary.lean) and [the coverage table](formal/COVERAGE.md).
+
+### Paper
+
+The supplied PDF is [paper.pdf](paper.pdf). Compile [main.tex](main.tex) from the repository root with `tectonic main.tex` or run `pdflatex -interaction=nonstopmode -halt-on-error main.tex` three times. Either method writes `main.pdf`. The bibliography is in [references.tex](references.tex). The optional second geometric proof can be included by changing `\geometricfalse` to `\geometrictrue` in the preamble.
+
+### Finite checks
+
+Use Python 3.10 or later with assertions enabled. The first suite uses the standard library. The other two require the Z3 bindings.
 
 ```sh
 python -B review/verify.py
 python -m pip install -r requirements.txt
 python -B anc/verify.py
+python -B checks/verify.py
 ```
 
-See [integer and arithmetic checks](review/README.md) and [ranking and runtime checks](anc/README.md) for coverage and search limits. These experiments test finite examples. The general results rely on the mathematical proofs.
+| Suite | What is tested |
+| --- | --- |
+| [Integer constructions](review/README.md) | Four checks of clock simulations and arithmetic estimates |
+| [Rankings and runtime](anc/README.md) | Eight checks of examples, bounds and reductions |
+| [Branching and periodic guards](checks/README.md) | Two checks of the bit selector and periodic examples |
+
+Each driver compares computed values with the bundled JSON records. These finite experiments are independent of the Lean proofs.
 
 ## Version and citation
 
-This manuscript extends [*Multiphase Ranking and Constant Runtime of Linear Constraint Loops*, arXiv:2612.20477v2](https://arxiv.org/abs/2612.20477v2). The integer undecidability and completeness proofs in Sections 2–3 and Appendix B are new to this manuscript. Use the [BibTeX entry](CITATION.bib) for this version and include the commit identifier when referring to a specific revision.
+This manuscript extends [*Multiphase Ranking and Constant Runtime of Linear Constraint Loops*, arXiv:2612.20477v2](https://arxiv.org/abs/2612.20477v2). The integer reductions are in Sections 2–3 and Appendix B. Section 14 and Appendix C give the one-bit branching result. Use the [BibTeX entry](CITATION.bib) for this manuscript and include the commit identifier when citing a specific revision.

@@ -1,0 +1,17 @@
+{
+  "scope": "Local and finite checks. No complexity claim is tested.",
+  "example": {
+    "corners": 4
+  },
+  "real_fibres": {
+    "cases": 8,
+    "empty": 4,
+    "segments": 4
+  },
+  "graph_lifts": {
+    "graphs": 81,
+    "lifted_transitions": 648,
+    "closed_walks": 2180,
+    "max_length": 5
+  }
+}

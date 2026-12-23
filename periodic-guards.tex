@@ -1,0 +1,296 @@
+\section{Periodic affine updates in polynomial space}\label{sec:periodic-guards}
+We prove Proposition~\ref{prop:br-periodic} for \eqref{eq:br-periodic}.
+The left side $G_j$ of each guard is tested at every time. Only the
+offsets and the right sides depend on the phase. In this appendix
+$n$ is the dimension of $T$, and \emph{short} has the meaning of
+Section~\ref{sec:br-labels}.
+
+\subsection{Separating the growing terms}\label{sec:br-spec}
+\paragraph{Rational primary components.}
+Write $\Q^n=\mathcal A\oplus\mathcal F$ for the rational primary
+decomposition grouped as follows. The space $\mathcal A$ contains
+the generalized eigenspaces for zero and the roots of unity.
+All remaining primary blocks form $\mathcal F$. Denote the
+projections by $P_{\mathcal A},P_{\mathcal F}$ and the projection
+for a particular irreducible factor $f$ by $P_f$. We use the
+same symbols after scalar extension. For each $f$ in $\mathcal F$,
+\[
+                  r_f=\max_{f(\lambda)=0}|\lambda|>1 .
+\]
+Indeed, the roots are algebraic integers. If every conjugate of
+a nonzero root had modulus at most one, the minimal polynomials
+of all its positive powers would have bounded degree and bounded
+integer coefficients. Two powers would coincide.
+
+By Jordan form and bounded forcing, $P_{\mathcal A}z_t$ grows at most
+polynomially in $t$.
+On $\mathcal F$ there is a unique rational $s$-periodic particular
+solution $u_t$ of the projected update, since $T^s-I$ is invertible
+there. Thus
+\begin{equation}\label{eq:br-particular}
+ P_{\mathcal F}z_t=u_t+T^t v,\qquad
+ v=P_{\mathcal F}z_0-u_0\in\mathcal F .
+\end{equation}
+We use the rationality of $v$ without computing $u_0$.
+For example, if $T=2$ and only the last offset is nonzero,
+equal to one, then
+$u_0=-1/(2^s-1)$, whose denominator has $s$ bits.
+
+\paragraph{The leading term of a row.}
+Let $P_\lambda$ be the complex generalized eigenprojection.
+For each guard row $G_j$ write
+\begin{equation}\label{eq:br-exp}
+ G_j T^t v =
+ \sum_{\lambda\in\mathrm{Spec}(T|_{\mathcal F})}
+ \sum_{k=0}^{n-1}\binom tk \lambda^{t-k}
+           G_j(T-\lambda I)^kP_\lambda v .
+\end{equation}
+Order the pairs $(|\lambda|,k)$ lexicographically.
+Let $\sigma_j$ be the largest pair with a nonzero coefficient,
+or $\bot$ if all vanish. We place $\bot$ below every pair.
+For fixed $k$, Galois conjugation sends each coefficient to the
+corresponding coefficient of the conjugate root, since $T,G_j,v$
+are rational. Thus a nonempty leading pair has modulus strictly
+greater than one, even if a factor has roots of different moduli.
+
+\begin{lemma}\label{lem:br-positive}
+If the guards hold eventually and $\sigma_j=(r,k)\ne\bot$,
+then $r$ itself is a positive real eigenvalue and
+$G_j(T-rI)^kP_r v>0$.
+\end{lemma}
+\begin{proof}
+Divide the slack by $r^t\binom tk$ for $t\ge k$. The lower terms,
+the periodic particular solution and threshold, and the component
+in $\mathcal A$ contribute $o(1)$. The leading sum
+\[
+ D(t)=\sum_{|\lambda|=r}(\lambda/r)^t\lambda^{-k}
+                      G_j(T-\lambda I)^kP_\lambda v
+\]
+is real and bounded, and its negative part tends to zero. The
+Ces\`aro mean of $|D|^2$ is the sum of the squared moduli of its
+coefficients, since distinct frequencies are orthogonal in this
+mean. It is strictly positive. From
+$D^2\le\|D\|_\infty(D+2\max\{-D,0\})$ the mean of $D$ is positive.
+Only the frequency one contributes to that mean.
+\end{proof}
+
+\paragraph{Eliminating forbidden terms.}
+For each row guess $\sigma_j=\bot$ or $(r,k)$ with $r>1$ a
+positive eigenvalue and $0\le k<n$. Write $Z$ for the rows assigned $\bot$ and $E$ for the other
+rows. Form the rational subspace
+\begin{equation}\label{eq:br-V}
+ V=\{w\in\mathcal F:
+ G_jT^a f(T)^k P_f w=0
+ \text{ whenever } (r_f,k)>\sigma_j,\ 0\le a,k<n\},
+\end{equation}
+where the conditions range over all rows and all irreducible
+factors in $\mathcal F$. This space is $T$-invariant by
+Cayley--Hamilton. Two properties of \eqref{eq:br-V} are essential.
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For the actual leading pairs of a run, $v\in V$.
+If $(r_f,k)>\sigma_j$, every coefficient of order $\ell\ge k$
+vanishes at a root of maximum modulus of $f$. Conjugation gives
+the same vanishing at every root of $f$. On each root space,
+$T^a f(T)^k$ is a combination of powers of $T-\lambda I$ of
+orders at least $k$. This proves the required equalities.
+\item Every $w\in V$ has no term above $\sigma_j$ in row $j$.
+Indeed write $f(X)=(X-\lambda)b_\lambda(X)$. On the generalized
+$\lambda$-space, $b_\lambda(T)$ is invertible with a polynomial
+inverse. The root projection is also a polynomial in $T$ over
+$\C$. Consequently
+\[
+        (T-\lambda I)^kP_\lambda=q(T) f(T)^k P_f
+\]
+for a complex polynomial $q$ of degree less than $n$, reducing
+modulo the characteristic polynomial. Equation~\eqref{eq:br-V}
+annihilates this term whenever $(r_f,k)>\sigma_j$.
+In particular $G_j T^t V=0$ for $j\in Z$ and all $t\ge0$.
+\end{enumerate}
+
+For each distinct guessed $r$ test feasibility of
+\begin{equation}\label{eq:br-real}
+ w_r\in V_{\R}\cap\ker(T-rI)^n,\qquad
+ G_j(T-rI)^k w_r\ge1\quad\text{for every }j\text{ with }\sigma_j=(r,k).
+\end{equation}
+These systems are necessary for the true pairs. Invariance puts
+$P_rv$ in $V_\R$ and Lemma~\ref{lem:br-positive} allows one
+positive rescaling for all rows using this $r$.
+
+\begin{lemma}[An integer shift]\label{lem:br-shift}
+Suppose \eqref{eq:br-real} is feasible for each guessed root.
+It suffices to find an integer $z_0$ with
+$P_{\mathcal F}z_0-u_0\in V$ such that the rows in $Z$ hold eventually.
+\end{lemma}
+\begin{proof}
+If $E$ is empty there is nothing to prove. Put $w_*=\sum_r w_r$.
+For each positive integer $L$ take $b_L\in V\cap\Z^n$ such that
+$\|b_L-Lw_*\|\le C$ for one constant $C$. Round the coordinates
+in a fixed lattice basis, which exists since $V$ is rational.
+Replace $z_0$ by $z_0+b_L$. All rows of $Z$ are unchanged at
+every time. For $j\in E$ with $\sigma_j=(r,k)$ put
+\[
+ C_j=(\|v\|+C)\sum_{|\lambda|=r}r^{-k}
+                       \|G_j(T-\lambda I)^k P_\lambda\|.
+\]
+No higher term can occur by \eqref{eq:br-V}. At the leading pair,
+$w_*$ contributes only the positive real frequency. For fixed $L$
+the lower limit of the new slack divided by $r^t\binom tk$ is
+at least $Lr^{-k}-C_j$. The error bound is independent of $L$.
+Choose one integer $L$ larger than every $r^kC_j$, then take a
+sufficiently late common time. All guards hold from then on.
+\end{proof}
+
+\subsection{A polynomial-space test for the remaining rows}\label{sec:br-space}
+\begin{lemma}[Size of periodic solutions]\label{lem:br-height}
+Let $D$ be a rational matrix with no root of unity as an eigenvalue.
+Suppose $y_{i+1}=Dy_i+e_i$ has an $s$-periodic solution. Then
+$\log_2(2+\max_i\|y_i\|)$ is bounded by an effective polynomial in
+\[
+ \operatorname{bits}(D)+\lceil\log_2(1+s)\rceil+
+             \left\lceil\log_2(2+\max_i\|e_i\|)\right\rceil .
+\]
+Here $\operatorname{bits}(D)$ counts the whole matrix.
+\end{lemma}
+\begin{proof}
+Triangularize $D$ by a complex unitary change of coordinates.
+Work upwards from the last coordinate. In a scalar row
+$a_{i+1}=\lambda a_i+c_i$, the term $c_i$ includes already bounded
+coordinates. Periodicity gives
+\[
+ \max_i|a_i|\le
+ \begin{cases}
+ \max_i|c_i|\,/\,\big||\lambda|-1\big|,&|\lambda|\ne1,\\[2pt]
+ s\max_i|c_i|\,/\,|\lambda^s-1|,&|\lambda|=1 .
+ \end{cases}
+\]
+The first bound follows by taking maxima in the forward or backward
+equation. For the second, iterate a full period from each index.
+
+If $|\lambda|\ne1$, then $|\lambda|^2-1$ is a nonzero root of
+$\det((1+X)I-D\otimes D)$. Clear denominators, remove all powers
+of $X$ and use the reciprocal root bound. The coefficients have
+polynomial bit length by the determinant bound. Dividing the
+resulting lower bound by $1+|\lambda|$ suffices.
+
+For $|\lambda|=1$ and $s\ge2$, the Baker--W\"ustholz estimate
+in~\cite[Corollary~6]{br-ow}, with $\zeta=1$, gives
+\[
+       |\lambda^s-1|>s^{-(\operatorname{bits}(\lambda)+
+                                      \operatorname{bits}(1))^{c_0}}
+\]
+for an absolute effective constant $c_0$. Here algebraic numbers
+are encoded by a minimal polynomial and isolating data. Their
+lengths are polynomial in $\operatorname{bits}(D)$ by factor
+and root separation bounds~\cite{bpr,lll}. For $s=1$ use
+$(I-D)^{-1}$ directly. Hence both scalar multipliers are at
+most $2^{\poly(b)}$, where $b$ is the quantity in the statement.
+In each row $\max_i |c_i|$ is bounded by $\max_i\|e_i\|$ plus
+the dimension times $\|D\|$ times the largest bound already
+obtained. Iterating through at most $b$ rows gives
+$\max_i\|y_i\|\le2^{\poly(b)}$. This only bounds the norm.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:br-periodic}]
+Fix guesses and $V$ as above. Choose a short full-row-rank integral
+matrix $R$ with $\ker R=\mathcal A\oplus V$, and a short rational
+right inverse $S$ with $RS=I$. Rational elimination and clearing
+denominators row by row suffice. Put $D=RTS$. Invariance of
+$\ker R$ gives $RT=DR$, and $D$ has no root of unity in its
+spectrum. For a proposed $z_0$, define
+\[
+             y_0=Rz_0,\qquad y_{i+1}=Dy_i+Rd_i .
+\]
+Uniqueness of the periodic solution $Ru_i$ gives the equivalence
+\begin{equation}\label{eq:br-close}
+         y_s=y_0 \quad\Longleftrightarrow\quad
+                           P_{\mathcal F}z_0-u_0\in V .
+\end{equation}
+Indeed $D^s-I$ is invertible and $Rz_0=Ru_0$ is equivalent
+to $v\in V$ since $v\in\mathcal F$. With a zero-dimensional
+quotient this test is vacuous.
+For an integral candidate satisfying \eqref{eq:br-close},
+$y_i=Rz_i$ is integral at every step. Lemma~\ref{lem:br-height}
+therefore bounds its \emph{encoding length}. Guess a short
+integer $y_0$ and check one period, rejecting immediately if
+a value is nonintegral, exceeds the bound or fails closure.
+Recover later phases by replay from the saved $y_0$.
+
+\paragraph{The polynomial part.}
+For $j\in Z$ put $L_j=G_jP_{\mathcal F}S$.
+Since $G_jP_{\mathcal F}$ vanishes on $\ker R$,
+$G_jP_{\mathcal F}=L_jR$. The remaining test is
+\begin{equation}\label{eq:br-residual}
+ Rz_0=y_0,\qquad
+ G_jP_{\mathcal A}z_t+L_j y_{t\bmod s}\ge (g_{t\bmod s})_j
+                  \quad\text{eventually for each }j\in Z .
+\end{equation}
+Let $p=\mathrm{lcm}(1,\ldots,2n^2)$ and $q=sp$.
+A root of unity of order $m$ has degree $\varphi(m)\le n$,
+and $\varphi(m)^2\ge m/2$ by the prime power formula.
+Thus all these orders divide $p$, whose binary length is
+polynomial. On $\mathcal A$ the affine map of $q$ steps, augmented
+by one constant coordinate, has only zero and one as eigenvalues.
+For each phase $0\le i<q$ the slack at $t=i+qk$ is a polynomial in
+$k$ of degree at most $n$ once $k\ge n+1$. The nilpotent part has
+then disappeared. Obtain its coefficients in the shifted binomial
+basis by forward differences at $k=n+1,\ldots,2n+1$. The test is
+that all coefficients vanish or the highest nonzero one is positive.
+There are finitely many phases, so all successful tests have a common
+eventual starting time.
+
+These coefficients are short affine forms in $z_0$. To see this,
+clear $P_{\mathcal A}$ with one positive integer $a$ and iterate
+only $aP_{\mathcal A}z_t$, using
+\[
+     aP_{\mathcal A}z_{t+1}
+       =T(aP_{\mathcal A}z_t)+aP_{\mathcal A}d_{t\bmod s}.
+\]
+For $h>0$ we have $T^hP_{\mathcal A}=(TP_{\mathcal A})^h$.
+The left side has fixed denominator dividing $a$. On the right
+the eigenvalues have modulus at most one. In a unitary triangular
+form, an index chain in the power expansion has at most $n-1$
+strict increases. This bounds the norm by
+$(1+h)^{O(n)}(1+\|TP_{\mathcal A}\|)^{O(n)}$.
+Summing the forced contributions costs at most another factor $h$.
+All indices used above have polynomial bit length. This proves the
+size claim without constructing the generally much larger $T^h$.
+In particular, one can compute the needed slacks by advancing the
+scaled projection and the quotient in parallel. The phase data are
+recomputed on demand.
+
+\paragraph{One candidate for all phases.}
+If \eqref{eq:br-residual} is feasible, fix, for one solution, the
+successful sign alternative for each row and phase. Clear denominators
+in each affine form separately. A positive integer form must be at
+least one. Together with $Rz_0=y_0$, this gives a finite family of
+short linear constraints. Lemma~\ref{lem:br-small} gives a short
+integer solution common to all phases. The machine guesses this
+one $z_0$ before looping through the tests. The sign alternatives
+need never be stored. The bound concerns the candidate before
+Lemma~\ref{lem:br-shift} is applied.
+
+\paragraph{Exact spectral computations.}
+Factor the characteristic polynomial over $\Q$, identify the
+cyclotomic factors using the order bound above and compute the
+projections by elimination on the primary kernels~\cite{lll,bpr}. The powers in \eqref{eq:br-V} have polynomial
+degree and short entries. For a companion matrix $C_f$ of $f$,
+$r_f^2$ is the largest positive real eigenvalue of $C_f\otimes C_f$,
+as a conjugate pair attains it. Thus the comparisons use only
+univariate real algebraic numbers. Each system \eqref{eq:br-real}
+uses a single real field $\Q(r)$. If feasible, intersect it with
+a closed orthant containing a solution. A vertex of the resulting
+pointed polyhedron is a short witness in that field. Indeed Cramer's
+rule gives quotients of determinants of polynomial degree and
+coefficient bit length in $r$. Reduction modulo the monic minimal
+polynomial preserves polynomial bit length. Root isolation gives
+exact sign tests. The different roots are checked separately.
+
+The saved guesses, phase counters, projected iterates and finite
+differences all take polynomial space. Lemma~\ref{lem:br-positive}
+and \eqref{eq:br-close} prove necessity. Conversely,
+\eqref{eq:br-residual} and Lemma~\ref{lem:br-shift} give all the
+guards eventually. Neither the shift nor the discarded prefix
+is needed by the machine. Nondeterministic polynomial space equals
+$\PSPACE$~\cite{br-savitch}.
+\end{proof}
