@@ -1,0 +1,267 @@
+\section{Undecidability over the integers}\label{sec:integer-termination}
+We start with a direct reduction from halting. Given a two-counter
+machine, we construct a single polyhedron such that the following
+are equivalent.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The machine halts from its designated initial configuration.
+\item The polyhedron admits a positive-length integer cycle.
+\item The polyhedron admits an infinite integer run from some state.
+\end{enumerate}
+An integer cycle is a finite witness. The construction in
+Section~\ref{sec:integer-complexity} will have to go beyond such
+witnesses to reach $\Sigma^0_2$-hardness. Here and throughout,
+$\N$ contains zero.
+
+\subsection{From two exact visits to one conjunction}\label{sec:return}
+We use edge indicators and a freely initialized budget, as in
+Wang and Tan~\cite[Section~8.2]{wangtan}. Two budgets will force
+visits to two specified configurations. The main issue is how to
+verify a zero test of an unbounded counter between visits.
+
+Use a finite directed graph with numerical state $Y$, common linear
+guards, and updates $Y'=LY+d_e$ on its edges. Give each edge one
+state coordinate $s_e$. Impose the guards at both endpoints and write
+\begin{equation}\label{eq:edgecode}
+\begin{gathered}
+ s,s'\ge0,\qquad \sum_e s_e=\sum_e s'_e=1,\qquad
+ Y'=LY+\sum_e s_ed_e,\\
+ \sum_{\operatorname{dst}(e)=u}s_e
+       =\sum_{\operatorname{src}(e)=u}s'_e\qquad(\text{each vertex }u).
+\end{gathered}
+\end{equation}
+These are simultaneous linear constraints. Each equality stands for
+two weak inequalities. An integer state specifies the edge about to be
+taken, and the equations link consecutive edges. Conversely, on any
+infinite graph path set $s$ to the indicator of the current edge.
+For a finite path one must choose an outgoing edge at the endpoint
+as well. Given a source, $Y'$ is unique and the possible $s'$ are
+among the outgoing edges at its destination. We use outdegree at most
+two, including at every internal vertex.
+
+Let $X$ denote the coordinates that must vanish at two vertices
+$P_1=P$ and $P_2=Q$. Here $P$ denotes a vertex locally. Let $W(X)$
+be integral and nonnegative on the guarded integer states, with
+$W=0$ exactly at $X=0$. Each vertex $P,Q$ has a waiting loop and
+there is an edge $Q\to P$. All three preserve $X=0$. Add two
+nonnegative integer coordinates with updates
+\begin{equation}\label{eq:budgets}
+ U'_j=U_j-1+3\mathbf 1_{\operatorname{src}(e)=P_j}-3W(X),
+                      \qquad j=1,2 .
+\end{equation}
+Here $W$ is linear, so the matrix remains common. Call a visit to
+$P_j$ \emph{exact} when $X=0$, without any condition on $U$.
+
+\begin{lemma}\label{lem:visits}
+On every infinite path there are infinitely many exact visits to
+each of the two vertices.
+At $X=0$ a wait at $P$ adds $(2,-1)$ to $U$ and a wait at $Q$
+adds $(-1,2)$.
+\end{lemma}
+\begin{proof}
+Away from an exact visit to $P_j$, the $j$th budget drops by at
+least one. A finite initial value cannot pay for an infinite tail
+of such steps. Substitution gives the waiting increments.
+\end{proof}
+
+\subsection{Forcing a prescribed number of steps}\label{sec:clocks}
+A clock consists of an integer position $x$ and signed velocity $v$.
+Each edge assigns each clock an acceleration $a\in\{-2,0,1\}$ and uses
+\begin{equation}\label{eq:integer-clock}
+ x'=x+2v+a,\qquad v'=v+a,\qquad x\ge |v|.
+\end{equation}
+The guard means two linear inequalities. From rest at the origin,
+$m$ steps with $a=1$ followed by $j$ steps with $a=-2$ give
+\[
+ H(m,j)=(m^2+2mj-2j^2,m-2j),\qquad 0\le j\le m .
+\]
+Throughout this preparation $x\ge v^2\ge |v|$, since
+$x-v^2=6j(m-j)$ in the second part. From $H(m,m)$, after $k$
+steps with $a=1$ one has $((m-k)^2,k-m)$ for $0\le k\le m$.
+
+A \emph{slot} has one compulsory ordinary step, any number of
+additional ordinary steps, and a compulsory tail of three steps.
+The choice to repeat or enter the tail uses two outgoing edges.
+Unspecified additive changes and accelerations are zero.
+One nonnegative quota starts at $n\ge4$ and drops by one at every
+step of this slot. Clock $A$ starts at $H(n,n)$ and has acceleration
+one throughout the slot. Its very next step after the slot must
+have acceleration zero.
+
+\begin{lemma}[Length on an infinite continuation]\label{lem:forced}
+Every such slot on an infinite path has exactly $n$ steps.
+\end{lemma}
+\begin{proof}
+The quota excludes longer slots, including an infinite repetition.
+For the next $n$ edges of the actual path, starting at slot entry,
+\begin{equation}\label{eq:deficit}
+ x(n)=-\sum_{j=0}^{n-1}(2(n-j)-1)(1-a_j).
+\end{equation}
+Indeed, iterate~\eqref{eq:integer-clock} from $(n^2,-n)$ and use that the
+weights sum to $n^2$. If the slot ends early, the next step contributes
+a strictly negative term and all others are nonpositive. This violates
+the guard, even if control has already passed several more vertices.
+\end{proof}
+
+In the first construction every slot grows the capacity by one.
+The roles rotate from $(A,B,C,D)$ to $(B,C,D,A)$ without moving any
+coordinate. The entry values and accelerations are
+\begin{equation}\label{eq:four}
+\begin{array}{c@{\quad}c@{\qquad}c@{\qquad}rrr}
+\toprule
+\text{role}&\text{entry}&\text{ordinary}&
+       \multicolumn{3}{c}{\text{last three}}\\
+\midrule
+ A&H(n,n)&1&1&1&1\\
+ B&H(n+1,1)&-2&-2&-2&-2\\
+ C&H(3,0)&1&1&1&-2\\
+ D&(0,0)&0&1&1&1\\
+\bottomrule
+\end{array}
+\end{equation}
+The two quotas $y_0,y_1$ alternate roles. At entry their values in active
+order are $(n,0)$. The other quota gains one per step and one extra
+on the last step. Hence its value becomes $n+1$. On the forced
+length, the four clocks end at
+\[
+ (0,0),\quad H(n+1,n+1),\quad H(n+2,1),\quad H(3,0).
+\]
+These are the required entries after rotation. The old $A$ has
+acceleration zero on the first ordinary step in role $D$.
+We copy \emph{all} control vertices that use these roles, including
+instruction labels, by slot number modulo four. This records quota
+parity as well. Control never stores or tests $n$.
+
+\paragraph{Starting and finishing.}
+The only departure from $P$ other than waiting begins eight fixed
+steps. Clock $A$ takes four $+1$ and four $-2$ steps. Clock $B$
+takes two zero, five $+1$ and one $-2$ step. Clock $C$ takes $+1$
+only on the last three steps and $D$ stays at rest. The active quota
+and all counter complements introduced below gain one on each of
+the last four steps. From zero this gives~\eqref{eq:four} with $n=4$.
+
+To finish, use three slots. Keep the accelerations of the current
+roles $A,B,C$ in the first, $A,B$ in the second and $A$ in the
+third. Set all omitted accelerations to zero. This completes the
+three clocks already in preparation or use without starting another.
+Transfer the quota as usual except that the last slot only drains it.
+The final edge enters $Q$. Both waits and $Q\to P$ use zero
+accelerations and zero additive offsets on the remaining base
+coordinates. In particular the first step after the last slot still
+has the required zero acceleration. No control change consumes
+an extra step.
+
+\subsection{Verifying a computation between two visits}\label{sec:direct-integer}
+Use a deterministic two-counter machine. Its instructions increment
+a counter, or branch on zero and decrement on the nonzero branch.
+Each outcome has a specified successor. This includes the convention
+of Dudenhefner~\cite[Definition~2 and Theorem~6]{dudenhefner}, with
+a jump on successful decrement. Halting is undecidable. Write initial
+values by a finite sequence of increments from zero, and replace
+halting by clearing both counters, one at a time, before entering a
+unique final label. These changes preserve halting. The expansion of
+binary initial values here needs only be computable.
+
+A nonnegative counter $c$ has a nonnegative complement $r$.
+At instruction entry $c+r=n$ for every pair. One instruction uses
+two growing slots, of lengths $n,n+1$. At the end of each slot
+add one to every complement, with the exception specified below.
+\begin{itemize}
+\item For an increment or decrement change $c$ on the very first
+step and change $r$ oppositely. A false decrement is blocked at once.
+After $j$ instructions, $c\le j$ while $n=4+2j$, so every genuine
+increment has room.
+\item To claim $c=0$, subtract one from $r$ at each step of the
+first slot, omitting its end bonus. Thus $n-c$ must pay $n$ units.
+In the second slot add one to $r$ on each step and also pay its
+usual bonus, for a total of $n+2$ units restored. In particular
+the last step adds two. The counter $c$ stays fixed.
+\end{itemize}
+A branch is chosen on the first step of the first slot. Give its
+interior private vertices. Its last step goes directly to the next
+instruction label. Only the final label can start the three finishing
+slots. During their first slot drain every complement by one per step.
+There are no complement bonuses during finishing. Let $X$ comprise
+the four clocks, two quotas and all counter pairs. Use
+\[
+ W(X)=\sum_{\text{clocks}}x+\sum_{\text{quotas}}y+
+                                 \sum_{\text{pairs}}(c+r).
+\]
+The clock guard makes $W=0$ equivalent to $X=0$.
+
+\begin{lemma}[Exact endpoints]\label{lem:exact-endpoints}
+In the graph on $X$, there is a finite path from $(P,0)$ to
+$(Q,0)$ if and only if the machine halts.
+\end{lemma}
+\begin{proof}
+A halting computation gives the path by the slot calculations.
+Conversely, append the waiting loop at $(Q,0)$ forever in the graph
+on $X$. Starting at the first departure from $(P,0)$,
+Lemma~\ref{lem:forced} applies successively to every slot up to the
+first arrival at the vertex $Q$. Each completed branch is truthful
+by the complement calculation. Hence this first arrival follows
+the final label. Equivalently, after a first premature exit,
+a zero endpoint at time $t<n$ from slot entry is impossible since
+$v(t)\le -n+t<0$, and any endpoint at $t\ge n$ is precluded by
+\eqref{eq:deficit}. The argument uses the full numerical endpoint.
+\end{proof}
+
+\begin{example}[A spurious finite return]\label{ex:false-return}
+Start with an increment of $c_0$ and then test it, halting on zero
+and otherwise decrementing it and going back to the increment.
+This machine never halts. After 21 complete iterations and one more
+increment the capacity is 90 and $c_0=1$. Choose the false zero
+branch, take the zero exit for each of the two clearing loops, and
+finish. Give all nine of these slots just four steps. The following
+calculation illustrates what the clock guard still permits.
+With physical clock indices $0,1,2,3$ initially in roles $A,B,C,D$,
+direct iteration of~\eqref{eq:integer-clock} gives
+\[
+\begin{array}{r@{\quad}l@{\quad}r@{\quad}r}
+\toprule
+\text{time}&\text{control}&(x_0,x_1,x_2,x_3)&(v_0,v_1,v_2,v_3)\\
+\midrule
+4007&\text{before false test}&(9,0,8100,8461)&(3,0,-90,89)\\
+4043&Q&(60,60,1952,14595)&(0,0,-86,85)\\
+4044&P&(60,60,1780,14765)&(0,0,-86,85)\\
+\bottomrule
+\end{array}
+\]
+The two quotas at $Q$ are $(90,4)$, the counters $(1,0)$ and
+their complements $(89,91)$. The finite path can be paid for by
+sufficiently large initial budgets.
+In particular even a visit to $Q$ followed by a return to $P$ need
+not certify halting. We can also see the obstruction directly.
+At time $4044$ the third physical clock has $(x,v)=(1780,-86)$.
+Even if every subsequent acceleration is maximal, after eleven
+more steps we have
+\[
+ x\le1780-2\cdot86\cdot11+11^2=9,\qquad v\le-86+11=-75 .
+\]
+This contradicts $x\ge |v|$ independently of the budgets.
+\end{example}
+
+\begin{theorem}[Direct undecidability]\label{thm:direct-integer}
+Integer termination is undecidable with at most two integer
+successors per state. In this reduction the machine halts exactly
+when the polyhedron has a positive-length integer cycle.
+\end{theorem}
+\begin{proof}
+Apply~\eqref{eq:budgets} and~\eqref{eq:edgecode}. An infinite path
+has, by Lemma~\ref{lem:visits}, a segment between the two exact
+endpoints in the required order. Lemma~\ref{lem:exact-endpoints}
+gives halting, irrespective of where the path started.
+
+Conversely take the halting path without waits. Let $C$ be the sum
+of $1+3W$ over its source states, including the departure from $P$.
+The outward trip adds $(3-C,-C)$ to the budgets and the return edge
+adds $(-1,2)$. Wait $C-2$ times at each endpoint. The total change
+is zero, and $C\ge2$. Choose finite initial budgets covering the
+largest deficits over the finitely many prefixes. Repeating the
+first selector at the end closes a cycle in the full state. The
+outdegree bound follows from the construction and~\eqref{eq:edgecode}.
+\end{proof}
+
+A three-clock alternative with a different schedule and small
+coefficients is given in Appendix~\ref{sec:three}. The direct argument is complete at this point. In particular it is
+independent of the compactness result and the hierarchy argument in
+the next section.

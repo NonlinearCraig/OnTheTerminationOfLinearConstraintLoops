@@ -1,0 +1,111 @@
+\section{Termination over the rationals and the reals}\label{sec:fields}
+The hard family in Theorem~\ref{thm:arith-integer} always has a
+rational fixed point. Its integer behavior can therefore change
+without changing the answer over either field. We now classify
+the two field problems and a related question about denominators.
+
+Let $G_q=q^{-1}\Z$ for positive integers $q$. A common-grid run lies
+in $G_q^n$ for one $q$ throughout. A rational run may use unbounded
+denominators.
+
+\subsection{A common lower bound for all three notions of infinite run}\label{sec:boolean}
+We give a reduction from nonnegative integer \textsc{Subset Sum}.
+On yes instances the relation has an infinite integer run. On no
+instances even real path lengths have a common finite bound. Given $a_1,\ldots,a_s,B$, set $w_i=8^i$ for $1\le i\le s$. Use state $X=(h,u,v,q)$ with coordinates $u_i$ and $v_{ij}$ for $i>j$. Let $E$ be the cone
+\begin{align*}
+ &h\ge0,\quad 0\le u_i\le h,\quad
+ 0\le v_{ij}\le u_i,\quad v_{ij}\le u_j,\quad v_{ij}\ge u_i+u_j-h,\\
+ &q=\sum_iw_i u_i,\qquad\sum_i a_i u_i=Bh .
+\end{align*}
+Define $\mathcal H\subseteq E\times E$ by the additional equations
+\[
+ h'=h+q,\qquad
+ q'=q+\sum_iw_i^2u_i+2\sum_{i>j}w_iw_jv_{ij}.
+\]
+Take $R=\mathcal H\cap\{h\ge1\}$. All coefficients have polynomial bit length. The slice of $E$ at $h=1$ is compact and the only point at $h=0$ is the origin.
+
+\begin{lemma}[Strict increase away from Boolean points]\label{lem:bool}
+Along each edge with $h>0$, put $p_i=u_i/h$, $s_{ij}=v_{ij}/h$, $z=q/h$ and $z'=q'/h'$. Then
+\[
+ z'-z\ \ge\ \frac{5}{7(1+z)}\sum_i w_i^2p_i(1-p_i).
+\]
+\end{lemma}
+\begin{proof}
+Put $e_i=p_i(1-p_i)$. The upper deviation of $s_{ij}$ from $p_i p_j$
+is at most $\min(p_i,p_j)-p_i p_j\le e_i$. The lower deviation is at
+most $\min(p_i p_j,(1-p_i)(1-p_j))\le e_i$. Hence
+\[
+ (1+z)(z'-z)\ge\sum_i w_i e_i\Bigl(w_i-2\sum_{j<i}w_j\Bigr)
+ \ge\tfrac57\sum_i w_i^2 e_i .\qedhere
+\]
+\end{proof}
+
+\begin{proposition}[A gap in path lengths]\label{prop:gap-hardness}
+If the subset sum instance is positive, $R$ has an infinite integer
+path. Otherwise there is a uniform upper bound on real path lengths.
+\end{proposition}
+\begin{proof}
+A solution gives $X_0$ with $h=1$, selection bits $u_i$ and
+$v_{ij}=u_i u_j$. Set $\gamma=1+q(X_0)$. Then
+$(X_0,\gamma X_0)\in R$ since $q'=q+q^2$ at this Boolean point.
+Homogeneity gives the integral path $X_j=\gamma^j X_0$.
+Without a solution the normalized slice at $h=1$ has no Boolean
+point. If the slice is empty then $R$ is empty. Otherwise the lower
+bound on the drift in Lemma~\ref{lem:bool} has a strictly positive
+minimum on this compact slice. Since $0\le z\le\sum_iw_i$,
+all path lengths are bounded.
+\end{proof}
+
+\subsection{Short certificates and stabilization of signs}
+
+\begin{theorem}[Infinite executions]\label{thm:infrun}
+Existence of an infinite real, rational or common-grid run is
+$\NP$-complete in each case, for weak or mixed weak and strict rows.
+Over either field, for every finite family of rational affine transition
+tests, existence of an infinite run implies existence of an infinite run
+in that field on which all these tests have eventually constant signs,
+counting zero separately.
+\end{theorem}
+\begin{proof}
+Proposition~\ref{prop:gap-hardness} proves all three lower bounds.
+Appendix~\ref{sec:infinite} proves the upper bounds and the sign
+statement. We indicate the role of the domain here. Over the reals
+one can pass to regular executions by the method of Karimov,
+Ouaknine and Worrell~\cite{kow}. A rational realization can be
+obstructed if a required positive rate has a faster algebraic
+conjugate. The proof separates the part constrained by a recurrence
+from the part that can be rounded freely. It tracks the signs of
+all the given tests along the same execution. The weak-row
+construction already supplies hardness for the version allowing
+strict rows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:termination}\textup{(ii)}]
+Take complements in the two field cases of
+Theorem~\ref{thm:infrun}. Together with part~\textup{(i)} this
+completes the classification of termination.
+\end{proof}
+
+The common-grid case asks whether some denominator works for the entire run.
+Fixing the denominator at one gives exactly the integer problem.
+The family of Theorem~\ref{thm:arith-integer} shows that even knowing
+the answer at every $q\ge2$ does not settle the question at one.
+
+\begin{corollary}[Finite covers by terminating relations]\label{cor:wellcover}
+Let $K=\Q$ or $\R$. Suppose $P_K\subseteq\bigcup_{i=1}^s U_i$,
+where each $U_i$ is defined by a finite Boolean combination of
+rational affine tests on transitions. If $P_K$ has an infinite run,
+some $P_K\cap U_i$ has an infinite run. In particular, a finite
+one-step cover by terminating rational linear constraint loops
+implies termination of $P_K$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:infrun} to all atomic tests defining the
+$U_i$. On a common tail the truth of membership in each $U_i$ is
+fixed. An index covering the first edge of this tail covers the
+entire tail.
+\end{proof}
+The run may depend on the tests. For a finite cover by terminating
+rational polyhedra this answers Open Problem~9 of~\cite{termSurvey}.
+When each member of a cover admits an affine ranking,
+Theorem~\ref{thm:cover} below also bounds the number of phases needed.

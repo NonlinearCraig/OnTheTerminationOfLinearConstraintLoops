@@ -1,0 +1,511 @@
+\section{Binary thresholds for depth and runtime}\label{sec:binary}
+Here $k\ge1$ is binary. Unrolling $k+1$ edges or~\eqref{eq:disp} takes
+exponential time including LP. For integer depth first enumerate the
+integer points in the box of Lemma~\ref{lem:small} and the recession
+generators. Each list has size $2^{\poly(L)}$ and small entries.
+Enumerating subsets of size at most $2n+1$ of the homogenized generators
+gives facets in the span and its equations within the same time bound.
+Treat an empty hull separately. This proves the upper bounds below.
+
+\begin{theorem}[Binary thresholds]\label{thm:binary}
+Over $\Q$ and $\R$, deciding $T\le k$ is $\EXPTIME$-complete. Over $\Q$, $\R$ and $\Z$, deciding $D\le k$ is $\EXPTIME$-complete. Hardness holds with a fixed number of inequalities and at most nine state variables for runtime or ten for depth. In each case the quantity being tested is promised to be either $k$ or $k+1$. The runtime instances are bounded polyhedra with a one-component ranking.
+\end{theorem}
+
+\subsection{A fixed map and a repeated relation}
+For the simulation use a fixed map on the nonnegative orthant
+\begin{equation}\label{eq:bell}
+ F_i(v)=\max_{a\in\mathcal A_i} a^\top v,\qquad
+ a\in\Q^r_{\ge0},\quad \ones^\top a\le1,
+\end{equation}
+with finite nonempty row sets. It preserves the unit cube.
+\begin{lemma}[Fixed iteration]\label{lem:fixed}
+For one fixed map~\eqref{eq:bell} with $r=4$ and one fixed rational probability vector $\mu$, the following question is $\EXPTIME$-hard. Given $v\in[0,1]^4\cap\Q^4$ and a binary integer $H\ge2$, is
+\begin{equation}\label{eq:power}
+              (F^H(v))_2 > \mu^\top F^H(v)
+\end{equation}
+true? Coordinates here are numbered $0,1,2,3$.
+\end{lemma}
+\begin{proof}
+Fix a one-tape deterministic decider for an $\EXPTIME$-complete language
+with absorbing halting states and time bound $H=2^{p(|w|)}$ for a fixed
+polynomial $p$. We encode one step by affine operations, minima and
+maxima~\cite{moore,kcg}. A left stack holds the tape left of the head,
+nearest first. A right stack starts with the scanned symbol marked by
+the control. Use digits $1,\ldots,m_0$, accepting marks largest, and
+code each stack by $\sum_i d_i B^{-i}$ for $B>m_0+1$, starting at $i=1$.
+Write $(l,r)$ for the codes. For the least accepting digit $d_*$,
+acceptance is $r>\tau$ with fixed rational
+\[
+ (d_*-1+\theta)/B<\tau<d_*/B,\qquad \theta=m_0/(B-1)<1 .
+\]
+Let $a$ be the base-$B$ integer for the desired $j$-digit prefix,
+padding an exhausted stack with zeros. A match gives
+$u=B^jx-a\in[0,\theta]$.
+Its indicator on valid codes is
+$\max(0,\min(1,1+u/(1-\theta),(1-u)/(1-\theta)))$ by the gaps.
+One left digit and two right digits determine the branch. Push and pop
+are $(d+x)/B$ and $Bx-d$ with empty pop returning blank and code zero.
+Moving right transfers the written symbol to the left stack and marks
+the next right symbol. Moving left replaces the old mark by the written
+symbol and pushes the marked left pop onto the right. A stationary move
+replaces the mark. Clip each affine branch output to $[0,1]$, take its
+minimum with both indicators and sum. Exactly one branch contributes.
+
+Homogenize with a copied coordinate $s$ to get $G(l,r,s)$. Each component
+is $P_i-Q_i$ for maxima of linear forms. Addition takes pairwise sums,
+negation swaps parts and
+$\max(P-Q,U-V)=\max(P+V,U+Q)-(Q+V)$.
+Put $R_0=\sum_iQ_i$ and $R_i=P_i+\sum_{j\ne i}Q_j$.
+Evaluate the four maxima on $\pi y=(y_i-y_0)_{i=1}^3$. Add one common
+linear form in $y$ making every coefficient nonnegative, then divide by
+an integer $C\ge1$ bounding all row sums. Thus $\pi F=C^{-1}G\pi$.
+With $v=(0,l_w,r_w,1)$ and $\mu=(1-\tau,0,0,\tau)$ homogeneity gives
+\begin{equation}\label{eq:signal}
+ g_j=(F^j(v))_2-\mu^\top F^j(v)=C^{-j}(r_j-\tau).
+\end{equation}
+Only the linear-bit input codes and binary $H$ vary. This proves the
+reduction. With a continuing output state in place of acceptance the same
+construction gives $g_j\ge\delta C^{-j}$ at outputs and
+$g_j\le-\delta C^{-j}$ otherwise, for a fixed rational $\delta>0$ from
+the two gaps around $\tau$.
+\end{proof}
+
+\paragraph{Two simultaneous bounds.}
+Use coordinates $(x,m)$ with $0\le x\le h\ones$, $m\ge0$,
+$\ones^\top m\le h$ at both ends, for any fixed scale $h\ge0$. Define
+$Q_h$ by these boxes and
+\begin{align}
+ x'_i &\ge a^\top x &&(a\in\mathcal A_i), \notag\\
+ w_{ia}&\ge0,\qquad \sum_{a\in\mathcal A_i} w_{ia}=m_i,\qquad
+ m'=\sum_{i,a} w_{ia}a . \label{eq:mass}
+\end{align}
+Project out the local weights once, since the rows are fixed. For
+$x_0\ge hv$, $m_0=h\nu$ with $\nu$ a probability vector, we have
+\begin{equation}\label{eq:sandwich}
+ x_j\ge hF^j(v),\qquad m_j^\top v\le h\nu^\top F^j(v).
+\end{equation}
+Indeed $F$ is monotone and $(m')^\top z\le m^\top F(z)$ for $z\ge0$.
+Both bounds are attained together. Take exact iterates from $hv$ and
+at time $i<j$ route each row's mass to a maximizer at $F^{j-i-1}(v)$.
+Row sums preserve the boxes and rational data give rational paths.
+
+\begin{lemma}[A path of prescribed length]\label{lem:flow}
+For $F,v,\mu,H$ as in Lemma~\ref{lem:fixed}, a bounded rational transition polyhedron $P_H$ in $2r+1$ state variables has $T=H-1$ if~\eqref{eq:power} holds and $T=H$ otherwise, over either field.
+\end{lemma}
+\begin{proof}
+Use $Q_1$ with $t'=t+1$. At both endpoints impose $0\le t\le H$ and
+\begin{equation}\label{eq:clock}
+ x\ge v-t\ones,\quad m\ge\mu-t\ones,\quad
+ x_2\le m^\top v+H-t.
+\end{equation}
+An $H$-edge path forces $t_0=0$, $x_0\ge v$ and $m_0=\mu$.
+By~\eqref{eq:sandwich} the final comparison is possible exactly when
+$(F^H(v))_2\le\mu^\top F^H(v)$. At earlier integer times it is automatic,
+so $H-1$ edges always exist. The clock gives the ranking $H-t$.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:binary}]
+Take $k=H-1$. For depth homogenize any nonempty ordinary relation
+$Ax+By\ge c$ to $Ax+By\ge ch$, $h'=h\ge0$. Paths starting at scale
+at least one correspond in length by division and unit embedding.
+Lemma~\ref{lem:cone} gives exactly this runtime as depth, adding one
+coordinate to the nine above.
+\end{proof}
+
+\subsection{Binary runtime over the integers}\label{sec:tiling}
+\paragraph{Enforcing a row at a chosen time.}
+For $N+1$ consecutive constrained states use
+\begin{equation}\label{eq:quadraticclock}
+ h'=h\ge1,\qquad p'=p+h,\qquad q'=q+2p+h,\qquad
+ 0\le p\le Nh,\quad 0\le q\le Np .
+\end{equation}
+The bounds force $p_0=q_0=0$, hence $(p_j,q_j)=(jh,j^2h)$. To require
+a data row $L\le0$ at time $e$ impose $L\le q-2ep+e^2h$ throughout.
+The tolerance is $(j-e)^2 h$. For any finite data path independent of
+$h$ meeting the designated tests, one large integer $h$ absorbs all
+off-time violations. This works also over the fields.
+
+\begin{theorem}\label{thm:tiling}
+Over $\Z$, deciding $T\le k$ for binary $k$ is $\coNEXP$-complete, even with a fixed number of variables and inequalities. Hardness holds for loops with a one-component ranking and the promise $T\in\{k,k+1\}$.
+\end{theorem}
+\begin{proof}
+For membership unroll $k+1$ edges and use $\NP$ feasibility of integer
+systems~\cite{pap} in the expanded size. For hardness use the fixed
+$\NEXP$-complete square tiling system of~\cite[Theorem~2.2]{gi} with a
+designated tile at the four corners. Only the side $W\ge2$ varies.
+Put $N=W^2$, $k=N-1$ and number the fixed tile types $0,\ldots,b-1$.
+Use $0\le t\le N$, $t'=t+1$ and~\eqref{eq:quadraticclock} with bounds
+at both ends. Read two nonnegative integer registers by
+\begin{equation}\label{eq:words}
+                  A=bA'+d,\qquad C=bC'+e .
+\end{equation}
+The digits denote the current tile and the one below, respectively.
+We order vertical pairs from top to bottom, transposing a bottom-to-top
+rule table if necessary. With $z'=z$
+impose at both ends
+\begin{equation}\label{eq:pin}
+        |C-z|\le p,\qquad |A-z|\le q-2Wp+W^2h .
+\end{equation}
+On a full path this gives $C_0=z=A_W$, with no extra restriction for
+large $h$. Uniqueness of remainders implies $e_j=d_{W+j}$ for $j<N-W$.
+
+At sources use unit vectors $u,v$ (integer boxes $[0,1]^b$ and unit sums)
+for $d=\sum_i i u_i$, $e=\sum_i i v_i$. Set $t=Wr+c$, $0\le r,c<W$.
+For $a=r,c$ define binary first and last flags by
+\[
+ 1-f_a\le a\le(W-1)(1-f_a),\qquad
+ (W-1)l_a\le a\le W-2+l_a.
+\]
+For every forbidden horizontal pair $(i,j)$ and every forbidden vertical pair $(i,j)$, respectively, impose
+\[
+        u_i+u'_j\le1+l_c,\qquad u_i+v_j\le1+l_r .
+\]
+For the required corner type $i_*$ impose
+$u_{i_*}\ge f_r+l_r+f_c+l_c-1$.
+Thus row boundaries and the last row disable the appropriate tests.
+At the final target only the local tile choices are relaxed. Among
+the local tile variables only $u'$ is needed, with its box constraint.
+The clock bounds, the register updates~\eqref{eq:words} on the last edge
+and the endpoint conditions~\eqref{eq:pin} all remain in force.
+A full path therefore gives a tiling. Conversely encode the tiling
+in $A_0=\sum_{j<N}b^j d_j$ and
+$C_0=\lfloor A_0/b^W\rfloor$, use successive quotients and choose $h$
+as above. The large powers reside only in states.
+
+To ensure $N-1$ edges add a fixed integer $\delta'=\delta\in[0,1]$,
+$t\ge\delta$. Relax only the local digit choices (unit sums), position
+equation, flag and tile tests by adding $(4N+4)\delta$ to each right
+side in $\le$ form, splitting equalities. Keep all boxes, clocks
+and~\eqref{eq:words}--\eqref{eq:pin}. A full path forces $\delta=0$.
+Otherwise choose $\delta=1$, $t=1,\ldots,N$, $h=1$, $p_0=q_0=0$
+and all data zero. This gives $N-1$ edges. The function $N-t$ ranks
+every edge. All coefficients have $O(\log W)$ bits and the system
+size in rows and variables is fixed. Complementation proves hardness.
+\end{proof}
+
+\begin{corollary}[Bounded transition polyhedra]\label{cor:bounded}
+On bounded rational transition polyhedra, deciding $T_{\Z}\le k$ for binary $k$ is $\PSPACE$-complete, even in fixed dimension.
+\end{corollary}
+\begin{proof}
+Vertex bounds put all integer endpoints in a computable box with
+polynomial-bit coordinates. Guess $k+1$ steps storing two states and
+a counter, then complement in polynomial space. Conversely let $S$ be
+the number of integer points of that box, computable in binary in polynomial
+time. A path of $S+1$ edges repeats a state, hence $T_\Z\le S$ exactly
+when runtime is finite. Use $k=S$ on the bounded hard instances of
+Theorem~\ref{thm:inttime}.
+\end{proof}
+
+\section{Binary thresholds for deterministic affine loops}\label{sec:det}
+
+In this section the loop has a guard $Gx\ge b$ and a single update $x'=Fx+u$.
+Initial states are free and $K\in\{\Q,\R\}$. Let $\mathcal T$ and $\mathcal D$ denote
+the decisions $T_K\le k$ and $D_K\le k$, respectively, with $k\ge1$ in binary.
+\paragraph{A common size bound.}
+Write $r=n+1$, $M=\left(\begin{smallmatrix}F&u\\0&1\end{smallmatrix}\right)$
+and $W=[G\ {-b}]$. Multiply $M,W$ by positive integers to obtain
+integral $\bar M,\bar W$ with absolute row sums bounded by a
+polynomial-bit integer $B\ge2$.
+For $0\le j\le k$ and guard row $i$ set
+\begin{equation}\label{eq:trows}
+ v_{ji}=(\bar M^\top)^j\bar W_i^\top,\qquad
+ v_{ji}^\top(x,1)^\top\ge0,\qquad b_*=-e_r .
+\end{equation}
+These inequalities characterize $k+1$ steps. By Farkas, $\mathcal T$
+holds exactly when $b_*$ is a nonnegative combination of the $v_{ji}$.
+With $J=r\,r!B^{2r}$ we have the following alternatives.
+\begin{itemize}
+\item A feasible system has a solution $\|x\|_\infty\le J^k$.
+\item Otherwise at most $r$ independent columns represent $b_*$ with
+total weight at most $J^k$.
+\end{itemize}
+Indeed, in the first case retain a basis of the variable columns, setting
+the rest to zero without changing attainable left sides. The resulting
+pointed system has a vertex. In the second case use a basic nonnegative
+solution. In either case Cramer's rule uses a nonzero integer denominator
+and numerators at most $r!B^{r(k+1)}$.
+
+\begin{theorem}[Equivalence of thresholds]\label{thm:equiv}
+The problems $\mathcal T$ and $\mathcal D$ are polynomial-time many-one
+equivalent. The reductions can ensure that the target runtime or depth
+belongs to $\{k,k+1\}$. For $\mathcal T$ we can further
+require a bounded guard and an entrywise nonnegative linear part with row
+sums at most one.
+\end{theorem}
+\begin{proof}
+For $\mathcal D$ put $R=F-I$. By~\eqref{eq:disp} failure is feasibility of
+\begin{equation}\label{eq:drows}
+ Gx\ge b,\qquad GR^{j-1}(Rx+u)\ge0\quad(1\le j\le k).
+\end{equation}
+This is exactly the condition for $k+1$ steps in
+\[
+ 0\le t\le k,\quad |a-1|\le t,\quad Gy\ge ba,\qquad
+ (y',a',t')=(Ry+ua,0,t+1).
+\]
+Indeed $t_0=0$ forces $a_0=1$ and then $a$ vanishes. From $(0,0,1)$
+there are always $k$ steps. Conversely the scale construction of
+Section~\ref{sec:binary} takes a nonempty runtime instance to depth
+with guard $Gx\ge bh$, $h\ge1$ and update $((I+F)x+hu,2h)$.
+
+To ensure the promise even for empty inputs, first normalize any runtime
+instance. Split $N=M/B=N^+-N^-$ into positive and negative parts.
+Evolve $z^+,z^-\in[0,1]^r$ by
+\[
+ \binom{(z^+)'}{(z^-)'}=
+ \begin{pmatrix}N^+&N^-\\N^-&N^+\end{pmatrix}
+ \binom{z^+}{z^-},\qquad z=z^+-z^- .
+\]
+The matrix is substochastic and $z'=Nz$. Impose $Wz\ge0$ and
+\[
+ \begin{gathered}
+  0\le t\le k,\quad t'=t+1,\quad
+  0\le a,d\le1,\quad a'=a,\quad d'=d/J,\\
+  d\ge1-t,\qquad |z_{n+1}-a|\le t,\qquad a\ge d-(k-t).
+ \end{gathered}
+\]
+A full path forces $d_0=1$, $z_{0,r}=a\ge J^{-k}$, so dividing $z_0$
+by $a$ recovers~\eqref{eq:trows}. Conversely split $J^{-k}(x,1)^\top$
+for the small solution above, with $a=J^{-k}$ and $d_0=1$. The boxes
+are preserved, $z_{j,r}=aB^{-j}$, and the last comparison is automatic
+before time $k$. Starting at $t=1$ with zero data gives $k$ steps.
+Only $J$ is encoded. Composing the two reductions now gives both promises.
+\end{proof}
+
+\subsection{A single finite Markov orbit}
+
+\begin{theorem}[Finite Markov orbits]\label{thm:orbit}
+Both $\mathcal T$ and $\mathcal D$ are polynomial-time many-one equivalent
+to the following decision. Given a strictly positive rational doubly
+stochastic matrix $P$, a strictly positive rational probability column
+$p$, disjoint pairs of coordinate indices, and a binary $N\ge1$, does
+\[
+       \conv\{p,Pp,\ldots,P^N p\}
+\]
+contain a distribution whose two coordinates in each specified pair
+are equal? In the reduction to this problem, every matrix entry lies
+between $1/(2d)$ and $3/(2d)$, where $d$ is the order of $P$.
+\end{theorem}
+\begin{proof}
+Let $H$ take the specified coordinate differences. By strict separation,
+the convex hull misses $\ker H$ exactly when some $x$ satisfies
+$x^\top H P^j p\ge1$ for every $0\le j\le N$. Introduce a static $x$
+and a register $y'=P^\top y$. With $s'=s$, $t'=t+s$, use the guard
+\[
+        s\ge1,\quad 0\le t\le Ns,\quad
+        \|y-H^\top x\|_\infty\le t,\quad y^\top p\ge1.
+\]
+A path of $N+1$ steps forces $t_0=0$ and hence $y_0=H^\top x$.
+Conversely, for a separator choose $s$ large enough for all later
+deviations. Thus intersection is equivalent to $T\le N$.
+
+For the converse list for each $j$ the following $m+2$ vectors, with
+$m$ guard rows and the notation of~\eqref{eq:trows}.
+\begin{equation}\label{eq:orbitlist}
+     (v_{j1},1),\ldots,(v_{jm},1),\quad (0,1),\quad (-J^{-j} b_*,-1).
+\end{equation}
+Zero belongs to their joint convex hull exactly for a yes instance.
+The last coordinate forces weight $1/2$ on the last type, so the
+remaining columns represent a positive multiple of $b_*$. Conversely
+multiply the bounded Farkas weights by $J^{-k}/2$, place half the mass
+on the last vector at $j=k$ and the remainder on $(0,1)$.
+
+Realize this list as $OS^a u$ for $0\le a\le(k+1)(m+2)-1$.
+Shift $(v_{j1},\ldots,v_{jm},1,J^{-j})$ through $m+2$ blocks (others
+zero), starting in the first at $j=0$. On wrap apply $\bar M^\top$ to
+each vector and divide the last scalar by $J$. The observation $O$
+reads the column of~\eqref{eq:orbitlist} for the active block.
+Append the observation to the state by setting
+\[
+     A=\begin{pmatrix}S&0\\OS&0\end{pmatrix},\qquad w=\binom{u}{Ou}.
+\]
+Let $d$ be twice the length of $w$. With $\mathbf1$ of length $d$, set
+\[
+   P=\frac{\ones\ones^\top}{d}
+          +\alpha\begin{pmatrix}A&-A\\-A&A\end{pmatrix},\qquad
+   p=\frac{\ones}{d}+\beta\binom{w}{-w}.
+\]
+Take $\alpha^{-1}=2d(1+\max_{i,l}|A_{il}|)$,
+$\beta^{-1}=2d(1+\|w\|_\infty)$. The perturbation has zero row and
+column sums, and the bounds give strict positivity. Pair only the appended
+coordinates across halves. Their differences at time $a$ are
+$2\beta(2\alpha)^a OS^a u$. Positive rescaling preserves zero in a
+convex hull by inverse rescaling and normalizing the weights. All data
+have polynomial size.
+\end{proof}
+
+\subsection{An arithmetic criterion for membership in NP}
+
+We use one auxiliary sign question, denoted by $\mathcal A$. Its input is a
+square array $U$ of order $r$. Entry $(i,j)$ is supplied by an integer
+matrix $M_{ij}$, two integer vectors and a binary exponent $e_{ij}\ge0$, giving
+\[
+             U_{ij}=a_{ij}^{\top} M_{ij}^{e_{ij}} b_{ij}.
+\]
+Dimensions may differ across entries. The question is whether $\det U>0$.
+Matrix-power positivity~\cite{gow} is already expressible
+with $r=1$ by taking direct sums and, for a weak comparison of integers,
+adding a constant.
+
+\begin{theorem}[Arithmetic characterization]\label{thm:arith}
+There are polynomial-time many-one reductions from both $\mathcal A$
+and its complement to each of $\mathcal T$ and $\mathcal D$. Conversely, after guessing
+polynomially many bits, one can check either threshold with nonadaptive
+queries to $\mathcal A$ in polynomial time. In particular,
+\begin{equation}\label{eq:npequiv}
+ \mathcal T\in\NP\quad\Longleftrightarrow\quad
+ \mathcal D\in\NP\quad\Longleftrightarrow\quad
+ \mathcal A\in\NP\cap\coNP .
+\end{equation}
+Both thresholds are $\NP$-hard and belong to $\NP^{\mathsf{PosSLP}}$.
+\end{theorem}
+
+\begin{proof}[Verification]
+By Theorem~\ref{thm:equiv} use~\eqref{eq:trows}. Guess at most $r$
+columns by time and row, forming $V$, and a square invertible row
+restriction $V_I$. Check its determinant, signs of Cramer ratios for
+$V_I y=(b_*)_I$, and consistency by bordering this square system with
+the right side and each remaining row and requiring zero determinant.
+Each entry is a matrix-power value. Both signs, hence zero, are queried
+nonadaptively by keeping or negating a row. Repeated squaring and the
+integer determinant recurrence below give the $\mathsf{PosSLP}$ upper
+bound~\cite{allender}.
+\end{proof}
+
+\begin{lemma}[Equations at prescribed times]\label{lem:pintime}
+Consider a finite system of linear equalities and weak inequalities in free
+unknowns, in which coefficients may be given as $a^\top M^e b$ as above.
+In polynomial time one can construct a deterministic affine loop and a
+binary $k\ge1$ whose runtime is $k+1$ if the system is feasible and $k$
+otherwise.
+\end{lemma}
+\begin{proof}
+Take $k$ to be the maximum of one and the exponents. Keep each unknown $x$
+constant along the path. For each occurrence of $(a^\top M^e b)x$, use a
+block $y'=My$ and a constant register $v$. Require $y=bx$ at time zero
+and $v=a^\top y$ at time $e$. For a constant term use the literal $1$ in place of $x$ in the
+time-zero test.
+After replacing products by their registers, impose the original rows at
+time zero.
+
+Use~\eqref{eq:quadraticclock} with $N=k$ at sources only, applying
+its time-specific rows to each requirement. This gives $k+1$ edges
+exactly for feasible data. For $k$ sources take $p_j=(j+1/2)h$,
+$q_j=(j+1/2)^2h$ and zero data registers. All tolerances are at least
+$h/4$, so large $h$ works. No longer path than $k+1$ is possible.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:arith}]
+Newton's identities with $z_0=1$ give $z_r=r!\det U$ via
+\[
+ z_i=\sum_{j=1}^i(-1)^{j-1}\frac{(i-1)!}{(i-j)!}
+                    \operatorname{tr}(U^j)z_{i-j}
+                  \qquad(1\le i\le r).
+\]
+For each pair $(i,j)$ set $Z_0=z_{i-j}I$, $Z_{a+1}=U Z_a$ up to $j$
+and use $\operatorname{tr}Z_j$ for the trace product. These are polynomially
+many linear equations with polynomial-bit factorial ratios. Appending
+$z_r\le0$ or $z_r\ge1$ makes infeasibility equivalent to $\det U>0$
+or $\det U\le0$, respectively. Apply Lemma~\ref{lem:pintime} and
+Theorem~\ref{thm:equiv}. Both signs having $\NP$ certificates suffices
+to verify every guessed query answer, giving~\eqref{eq:npequiv}.
+Proposition~\ref{prop:det} below supplies hardness.
+\end{proof}
+
+\subsection{Signed square roots and spectral restrictions}
+Let $S=\sum_{i=1}^m\sigma_i\sqrt{a_i}$ for positive integers $a_i$ and
+signs $\sigma_i=\pm1$, $m\ge1$. We combine a norm bound~\cite{ehs}
+with matrix-power approximants~\cite{abdp}.
+
+\begin{theorem}[Signed square roots]\label{thm:sqrt}
+Strict comparison of a signed sum of square roots and its complement both
+reduce to each threshold. For runtime the guard is bounded and the linear
+part is nonnegative, diagonalizable over $\R$, with spectrum in $(0,1]$.
+For depth the linear part has positive real spectrum. The one-step
+promise holds throughout.
+\end{theorem}
+\begin{proof}
+Put $b=2+\max_i a_i$, $u=mb$. For $S\ne0$ the norm in the field
+generated by the roots is a nonzero integer with at most $2^m$ factors
+of modulus $\le u$, hence $|S|\ge u^{1-2^m}$. Use the polynomial-bit
+$k=b(2^m+2)\lceil\log_2(8u)\rceil$. For each $a=a_i$ set
+\[
+ A_a=\frac{1}{b+a}\begin{pmatrix}b&a\\1&b\end{pmatrix},
+ \qquad (P,Q)^\top=A_a^k(0,1)^\top,
+ \qquad L_a=P/Q,\quad U_a=aQ/P .
+\]
+The eigenvalues $(b\pm\sqrt a)/(b+a)$ are distinct in $(0,1]$.
+Writing $r=(b-\sqrt a)/(b+\sqrt a)\le1-1/b$ gives
+\[
+ L_a=\sqrt a\,\frac{1-r^k}{1+r^k},\qquad
+ U_a=\sqrt a\,\frac{1+r^k}{1-r^k}.
+\]
+Thus $0<L_a<\sqrt a<U_a\le b$ by comparison with exponent one.
+Use $z_i=L_{a_i}$ on positive terms and $U_{a_i}$ on negative terms.
+The signed estimate $S_-=\sum_i\sigma_i z_i$ satisfies
+\[
+ 0\le S-S_-\le4u e^{-k/b},\qquad
+ 4u e^{-k/b}+2^{-k}\le(4u+1)(8u)^{-(2^m+2)}<u^{1-2^m}.
+\]
+Thus $S\le0$ implies $S_-\le0$ and $S>0$ implies $S_->2^{-k}$.
+
+Use $t'=t+1$, $0\le t\le k$ and constant $z_i\in[0,b]$. For each $i$
+evolve two columns $y,w\in[0,b]^2$ by $A_{a_i}$. Require
+$y=(0,1)^\top$, $w=(0,z_i)^\top$ initially and $w_2=y_1$ for $L$
+or $w_1=a_i y_2$ for $U$ at time $k$. These fix the ratios.
+Allow absolute errors $bt$ initially and $b^2(k-t)$ finally, sufficient
+at all other integer times by the boxes and row sums.
+
+With guard $S_-\le0$ a full path exists exactly for $S\le0$.
+For the opposite sign use $d'=d/2$, $1-t\le d\le1$, $d\ge0$,
+$S_-\ge d-(k-t)$. Now $d_k=2^{-k}$ on a full path and earlier
+comparisons hold for a positive sum. In both cases $t=1$ with zero
+data gives $k$ steps. The scale reduction shifts eigenvalues by one
+and adds eigenvalue two.
+\end{proof}
+
+\begin{proposition}\label{prop:det}
+For $\mathcal T$ suppose every nonzero eigenvalue of $F$ is a root of
+unity. For $\mathcal D$ impose the same condition on $F-I$. Each restricted
+problem is $\NP$-complete. Hardness holds when $F$ is a permutation
+matrix for runtime, and when $F-I$ is the direct sum of a permutation
+matrix and $\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ for depth.
+\end{proposition}
+\begin{proof}
+Use the original rational matrices. Let $A=M$ for~\eqref{eq:trows}
+or $A=F-I$ for~\eqref{eq:drows}, and let $r$ be its order. Clearing
+denominators by positive scaling preserves the signs of the rows
+but can destroy the root-of-unity condition. Since the eigenvalues
+of $A$ are algebraic integers,
+$\det(I-zA)\in\Z[z]$. Its reciprocal has integral coefficients, bounded
+at degree $j$ by $\binom{j+r-1}{r-1}$ by expanding the $r$ geometric
+series. In
+\[
+ \sum_{j\ge0}A^j z^j=\operatorname{adj}(I-zA)/\det(I-zA)
+\]
+the numerator has degree $<r$ and polynomial-bit coefficients with a
+common polynomial-bit denominator. Thus all reduced entries encountered
+by repeated squaring have polynomial bit length in the input and
+$\log(j+2)$. Guess at most $n+1$ inconsistent rows by Helly and use LP.
+The spectral condition is testable by removing zero and cyclotomic factors
+of orders $d\le2r^2$ since $\varphi(d)\ge\sqrt{d/2}$ by the prime formula.
+
+For hardness take a 3-CNF on $s\ge1$ variables. Use the first $s$ primes
+$p_i$ and $N=\prod_i p_i$~\cite{sm}. A bit block of period $p_i$ marks
+times with $j\bmod p_i\notin\{0,1\}$. A block per clause marks legal
+residues falsifying it, with period the product of at most three distinct
+primes. All blocks have polynomial size. By Chinese remaindering a time
+$j<N$ with no marks exists exactly for satisfiable formulas.
+
+Concatenate the blocks as $v$. Rotate each block of $x$ cyclically by
+one so its current bit is first. Use $t'=t+1$ and
+\[
+ 0\le t\le N-1,\qquad 0\le x\le\ones,\qquad
+ |x_i-v_i|\le t\quad\text{for all }i,
+ \qquad\sum_{\text{block fronts }i}x_i\ge1 .
+\]
+A path of $N$ edges forces $t_0=0,x_0=v$ and exists exactly when every
+time is marked. Thus $T\le N-1$ means satisfiability. From $t=1$ and
+all ones we always have $N-1$ steps. The update has permutation linear
+part. Homogenization adds $(t,h)\mapsto(t+h,h)$ in the displacement
+relation, giving the claimed form of $F-I$.
+\end{proof}

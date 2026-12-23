@@ -1,0 +1,21 @@
+{
+  "value_iteration": {
+    "comparisons": {
+      "strict": 10,
+      "tie": 10,
+      "reverse": 10
+    },
+    "path_queries": 180
+  },
+  "integer_words": {
+    "tilings": {
+      "tileable": 12,
+      "impossible": 12
+    },
+    "path_queries": 72
+  },
+  "integer_graph": {
+    "bounded": 39,
+    "unbounded": 57
+  }
+}

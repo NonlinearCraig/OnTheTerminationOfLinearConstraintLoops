@@ -1,0 +1,8 @@
+{
+  "averaged_coefficients": 79,
+  "bounded_graph_thresholds": 1060,
+  "cleared_denominator_samples": 55,
+  "minor_evaluations": 10800,
+  "rank_drop_samples": 40,
+  "rational_depth_runtime_counts": 650
+}

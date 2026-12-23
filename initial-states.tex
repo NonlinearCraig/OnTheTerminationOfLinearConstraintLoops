@@ -1,0 +1,294 @@
+\section{Ranking from prescribed initial states}\label{sec:init}
+
+Let $I\subseteq\R^n$ be a closed rational polyhedron. Define
+\[
+ E_K(P,I)=\{(x_j,x_{j+1}): j\ge0,\ x_0\in I\cap K^n,\ 
+              (x_i,x_{i+1})\in P\cap K^{2n}\ (0\le i\le j)\}.
+\]
+Write $D_K(P,I)$ for the minimum depth on this set, with rational affine
+components as in Section~\ref{sec:classification}. Write $T_K(P,I)$ for the supremum
+of path lengths from $I$. Only $x_0$ is constrained by $I$. For instance,
+$x'=-2x$, $|x|\le2$ and $I=\{1\}$ give $1\to-2\to4$. No slope
+can decrease on both edges. Imposing $I$ at every step would discard
+the second edge. If $I$ is inductive the free-start test on
+$P\cap(I\times\R^n)$ does suffice.
+
+\begin{theorem}[Reachable transitions]\label{thm:reach}
+For each $K\in\{\Q,\R,\Z\}$ both decisions below are
+$\Sigma^0_2$-complete under computable many-one reductions.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item deciding $D_K(P,I)\le d$ for any fixed $d\ge1$, or for an input depth,
+\item deciding $D_K(P,I)<\infty$.
+\end{enumerate}
+Checking a supplied tuple on $E_K(P,I)$ is $\Pi^0_1$-complete.
+Hardness holds with a single rational transition polyhedron, at most
+fourteen variables, a fixed number of rows, and one coordinate initially
+zero. Every run from the prescribed initial states terminates in the
+constructed instances. Their minimum depths are either one or infinity.
+\end{theorem}
+\begin{proof}[Upper bounds]
+For fixed rational tuple and time $j$, a violating last edge in a
+path of length $j+1$ is decidable by linear arithmetic, using Boolean
+cases and strict rows over the fields and Presburger arithmetic over
+$\Z$. Thus verification universally quantifies over times and synthesis
+first existentially quantifies over tuple codes~\cite{soare}. This also
+gives $D_\Q(P,I)=D_\R(P,I)$.
+\end{proof}
+
+\begin{example}[A different ranking for each horizon]\label{ex:prefix}
+Over either field take $s\ge4$, $0\le p\le s$, $q,c\ge0$ at both endpoints.
+Start with $p=0$, $q=1$ and impose
+\[
+ s'=s,\quad p'=s-p,\quad q'=q/2,\qquad
+ c-c'\ge-1,\quad c-c'\ge3-(s-p).
+\]
+The minimum drops alternate between $-1$ and $3$. Every run terminates
+and $c+2^{N+1}q$ ranks its first $N$ edges. Yet taking both drops at
+arbitrarily large $s$ forces the first component's $p$-coefficient to
+vanish. Taking $c_0$ large permits arbitrarily late edges of either
+parity. The $q$-drop tends to zero, forcing incompatible inequalities
+$-a_c\ge1$ and $3a_c\ge1$ on the clock coefficient.
+\end{example}
+
+\subsection{A signal obtained by finite executions}
+Use~\eqref{eq:signal} with the continuing output machine. Now reverse
+the two roles in~\eqref{eq:sandwich}.
+
+\begin{lemma}[Maximum at a specified time]\label{lem:signal}
+There is a rational polyhedral relation $Q_h$ on eight data coordinates
+$y=(x,m)$, homogeneous in $(y,y',h)$ for $h\ge0$, with
+$0\le x\le h\ones$, $m\ge0$, $\ones^\top m\le h$. From
+$y_0=h(v,e_2)$ the maximum of
+\[
+              \ell(y)=v^\top m-\mu^\top x
+\]
+after exactly $j$ steps is $h g_j$. For rational $h$ the maximum is attained
+by a rational path. The maximizing choices may depend on $j$.
+\end{lemma}
+\begin{proof}
+Use $Q_h$ from~\eqref{eq:mass}. With $\nu=e_2$, the two bounds
+in~\eqref{eq:sandwich} give $\ell(y_j)\le h g_j$ with simultaneous
+equality. The boxes also give $|\ell(y)|\le h$.
+\end{proof}
+
+\subsection{Turning finitely many outputs into a ranking}
+
+We now let a computation determine when the clock can increase.
+Choose an integer $L\ge2$ with $L^2>C$. In addition to $y$ use five scalar
+coordinates $h,s,p,q,c$. The first two are constant. At both endpoints
+impose the data boxes from Lemma~\ref{lem:signal} and
+\[
+         h\ge0,\quad s\ge2h,\quad 0\le p\le s,\quad q\ge0,\quad c\ge0.
+\]
+Initially require
+\begin{equation}\label{eq:reachinit}
+               y=h(v,e_2),\qquad p=0,\qquad q=h .
+\end{equation}
+Every edge satisfies
+\begin{equation}\label{eq:alternation}
+ h'=h,\qquad s'=s,\qquad p'=s-p,\qquad Lq'=q,\qquad
+                   -p\ones\le y'-y\le p\ones .
+\end{equation}
+Write each remaining homogeneous row of $Q_h$ as $A_i y+B_i y'\le d_i h$.
+Replace it by
+\[
+        A_i y+B_i y'\le d_i h+M_i(s-p),\qquad
+        M_i=1+\|A_i\|_1+\|B_i\|_1+|d_i| .
+\]
+Finally impose both clock inequalities
+\begin{equation}\label{eq:charges}
+        c-c'\ge 1-\ell(y), \qquad c-c'\ge1+h-(s-p).
+\end{equation}
+Starting from~\eqref{eq:reachinit}, the boxes make the relaxed $Q_h$
+rows automatic at $p=0$ and the change bound automatic at $p=s$.
+Since $|\ell(y)|\le h$ and $s\ge2h$, the stronger of the two
+inequalities in~\eqref{eq:charges} gives the following lower bounds.
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+Edge index & Source & Data evolution & Lower bound on $c-c'$\\
+\midrule
+$2j$   & $p=0$, $q=hL^{-2j}$     & $y'=y$ & $1-\ell(y)$\\
+$2j+1$ & $p=s$, $q=hL^{-2j-1}$ & $(y,y')\in Q_h$ & $1+h$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For a feasible edge with the source and all target coordinates
+except $c'$ fixed, these bounds are attained over $\Q$ and $\R$.
+Over $\Z$ the minimum drop on an even edge is
+$\lceil 1-\ell(y)\rceil$. On an odd edge $1+h$ is already integral.
+Indeed $c-c'\le c$ by nonnegativity of $c'$, and feasibility puts
+the appropriate minimum within this upper bound. Each pair costs at
+least two units of $c$, so every execution has at most
+$2\lfloor c_0/2\rfloor+1$ edges.
+
+\paragraph{Choosing the scale before the clock.}
+Fix a rational $Q_1$ path of length $j$ starting at $(v,e_2)$.
+Insert the frozen even edges, including the one at index $2j$.
+Choose a positive integer $h$ clearing the denominators of all
+unit-scale data, all their $\ell$ values and every $L^{-i}$ for
+$0\le i\le 2j+1$. Scale the data by $h$, set $s=2h$ and take
+$q_i=hL^{-i}$. Homogeneity preserves the data constraints, and all
+displayed drops are now integral. Choose $c_0$ at least the maximum
+of their partial sums, including the empty sum. Taking equality in
+the table realizes the entire prefix with $c_i\ge0$.
+The same construction works for every positive multiple of $h$,
+with $c_0$ chosen anew. A fixed scale need not permit an extension.
+For example, if $h=L^2D$ with $L\nmid D$, then $q_2=D$ and the next
+equation $Lq_3=D$ has no integer solution for any $c_0$.
+
+\begin{lemma}[The first component]\label{lem:first}
+If the machine outputs only finitely often, a single rational affine
+function ranks all reachable edges. If it outputs infinitely often, no
+affine function, even with real coefficients, decreases by one on all
+reachable edges. Both statements hold on all three state domains.
+\end{lemma}
+\begin{proof}
+For finitely many outputs choose an integer $B\ge0$ with
+$B(1-L^{-1})\ge\sup_j L^{2j}\max(g_j,0)$. Then $c+Bq$ is nonnegative
+and ranks all edges. On even edges its $q$-drop compensates for
+$\ell(y)\le h g_j$ by Lemma~\ref{lem:signal}. Odd edges suffice on $c$
+alone.
+
+For a first component write the relevant coefficients as $a_c,a_p,a_q$.
+At $h=0$, $y=q=0$, and two unit drops give $a_c\pm a_p s\ge1$ for
+arbitrary integral $s\ge0$. Thus $a_p=0$, $a_c\ge1$. At an output time $j$ take a rational maximizing path at unit
+scale from Lemma~\ref{lem:signal}. Choose $h$ and then $c_0$ as above,
+so the final even drop is exactly $1-hg_j$ in every domain.
+Only $c,q,p$ move on this edge, so the decrease equals
+\begin{equation}\label{eq:badedge}
+       a_c+h\bigl(a_q(1-L^{-1})L^{-2j}-a_c g_j\bigr).
+\end{equation}
+For infinitely many outputs the parenthesis is eventually negative
+along them since $g_j\ge\delta C^{-j}$ and $L^2>C$. Fix such a $j$.
+A sufficiently large multiple of the scale chosen for this $j$
+makes~\eqref{eq:badedge} less than one, contradicting unit decrease
+even on an integer edge.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:reach}]
+For $\exists u\,\forall v\,R(w,u,v)$ with decidable $R$, at stage $t$
+compute the least $u\le t$ passing all $v\le t$, using $t+1$ on failure.
+A fixed universal machine with the program and $w$ as data outputs once
+per change. A least witness eventually stabilizes the value. Otherwise
+each candidate is eventually excluded. Lemma~\ref{lem:first} therefore
+proves synthesis hardness at every depth. For verification let a universal
+machine output on halting. The supplied $c$ works exactly for no outputs,
+since one output realizes $1-hg_j<1$ even integrally.
+
+To require just one initial equality add $b\ge0$ initially zero. Bound
+the absolute residual of each equality in~\eqref{eq:reachinit} by $b$
+at each endpoint. After time zero $b$ can be arbitrarily large, preserving
+all projected paths. Positive rankings ignore $b$. To force $a_p=0$ use
+edges 1 and 2 at zero scale with $b$ constant from time 1. For
+\eqref{eq:badedge} choose $j\ge1$ and again keep $b$ constant from time 1
+on the finite prefix. Verification of $c$ is unchanged. This uses
+$8+5+1=14$ coordinates.
+\end{proof}
+
+\begin{corollary}[Size of the coefficients]\label{cor:noheight}
+There is no computable bound in the input length on the minimum bit size
+of a rational one-component ranking when one exists, even on the family
+of Theorem~\ref{thm:reach}.
+\end{corollary}
+\begin{corollary}[Limits of effective certificate search]\label{cor:effective}
+For each $K\in\{\Q,\R,\Z\}$ no effectively enumerable family of
+certificates with a decidable, sound checker is complete for the
+existence of a one-component rational affine ranking on $E_K(P,I)$.
+This holds even on the terminating instances of the reduction in
+Theorem~\ref{thm:reach}.
+\end{corollary}
+\begin{proof}[Proof of both corollaries]
+A computable bound permits a finite list of candidates. Searching in
+parallel for a bad prefix for each would enumerate negative instances.
+Enumerating complete, effectively checked certificates would enumerate
+positive instances. Either contradicts $\Sigma^0_2$-completeness~\cite{soare}.
+\end{proof}
+
+\subsection{What can an inductive invariant certify?}\label{sec:support}
+
+An inductive invariant $J$ contains the initial states and is closed under
+successors. It supports a ranking if all edges from $J$ are ranked. The
+next example adapts the rotation obstruction of~\cite{monniaux}.
+
+\begin{proposition}[A ranking with no finite union of convex sets as support]\label{prop:rotation}
+Over $\Q$ and $\R$ there is a single three-variable loop with a linear
+ranking on its reachable edges for which no finite union of convex sets
+is an inductive invariant supporting a ranking of any finite depth.
+Over $\Q$ convexity only requires closure under rational convex combinations.
+\end{proposition}
+\begin{proof}
+Use $z=(z_1,z_2)^\top$ and a clock $c$, with initial set
+$I=\{(e_1,c):c\ge0\}$, where $e_1=(1,0)^\top$. Set
+\[
+ R=\frac15\begin{pmatrix}3&-4\\4&3\end{pmatrix},\qquad
+ z'=Rz,\qquad c,c'\ge0,\qquad c-c'\ge \pm z_i\quad(i=1,2).
+\]
+Both signs are imposed for each $i$. Orthogonality preserves
+$\|z\|_2^2=1$ from $I$. On this invariant $f(z,c)=2c$ ranks every
+edge, since $c\ge0$ and $\Delta f\ge 2\|z\|_\infty\ge\sqrt2$.
+If $J$ has $m$ convex pieces, put
+$\rho=\max_{1\le r\le m}\|(I_2+R^r)/2\|_2$. No positive power of $R$
+fixes a nonzero vector, since otherwise the rational trace $6/5$ would
+be an algebraic integer. Equality in the triangle inequality on the
+compact unit circle now gives $\rho<1$.
+
+From $(z,c)\in J$ with $\|z\|_2\le1$, $c\ge m$, unit drops give
+$m+1$ states $(R^i z,c-i)$ in $J$. Two share a piece. Their midpoint
+has clock at least $c-m$ and norm at most $\rho\|z\|_2$. Starting at
+$(e_1,km+1)$ and repeating $k$ times gives a state with $c\ge1$ and
+norm at most $\rho^k$. A legal drop $\|z\|_\infty$ makes the decrease of
+$a^\top z+bc+d$ at most $(2\|a\|_2+|b|)\rho^k<1$ for large $k$.
+All midpoints and drops preserve rationality.
+\end{proof}
+This settles the sufficiency question. Deciding whether some polyhedral
+support and ranking exist together remains separate~\cite{termSurvey}.
+
+\subsection{Bounded initial sets and deterministic orbits}
+
+\begin{proposition}[A finite test when reachable states stay locally bounded]
+\label{prop:compact}
+Suppose $I$ is bounded and the set of successors of every bounded set
+under $P$ is bounded. This holds for affine updates and for bounded $P$.
+For each domain a finite reachable ranking exists exactly when
+$T_K(P,I)<\infty$ and zero lies outside the convex hull of the reachable
+displacements $x'-x$. Whenever a ranking exists, one component suffices.
+On this class existence is computably enumerable.
+\end{proposition}
+\begin{proof}
+Each fixed-time reachable set is bounded. Arbitrarily long paths give
+an infinite path by diagonal extraction and closedness over $\R$ or
+$\Z$, contradicting a ranking. Over $\Q$ use real extraction and the
+field equality from Theorem~\ref{thm:reach}.
+
+At finite runtime, projecting the finitely many unrollings gives a
+finite union of compact rational displacement polytopes over $\R$,
+their rational points over $\Q$, or a finite set over $\Z$. Membership
+of zero in the hull agrees over the fields by rational feasibility.
+The first decrease excludes zero. Conversely strict separation gives
+a rational form with unit decrease after scaling. Shift it up on the
+bounded sources. An empty edge set is immediate. Searching for an
+infeasible length and then testing the hull proves enumerability.
+\end{proof}
+
+\begin{corollary}[One deterministic start]\label{cor:singleton}
+For a deterministic affine loop over either field with one specified
+rational start, existence of a reachable ranking is computably Turing
+equivalent to Positivity for integer linear recurrence sequences~\cite{survey}.
+The same holds over $\Z$ for integral affine updates and one integer start.
+\end{corollary}
+\begin{proof}
+Interleave the $m$ guard sequences of the unguarded orbit in one
+integer matrix-power sequence. Place the augmented input in block one
+of $m$ blocks with the others zero, shift cyclically and apply the
+augmented update on wrap. Concatenate the guard rows for output.
+Clearing denominators separately in input, update and rows scales
+each value positively. If all terms are nonnegative, or $m=0$, the
+run is infinite. Otherwise iterate to first failure and apply
+Proposition~\ref{prop:compact}. Conversely for $u_j=a^\top M^j v$
+start at $(v,0)$ with guard $a^\top x\ge0$ and update $(Mx,t+1)$.
+First failure at $J$ gives ranking $J-t$, and without failure the
+run is infinite. This last direction reduces the complement of
+Positivity in polynomial time, even at depth one.
+\end{proof}

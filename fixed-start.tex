@@ -1,0 +1,78 @@
+\subsection{Compactness with a fixed integer start}\label{sec:fixed-compact}
+We give a qualitative proof of the case of Wang and Tan's
+compactness theorem~\cite[Theorem~44]{wangtan} needed for the upper
+bound. We retain their idea of
+repairing inequalities by homogeneous paths. Here a subgroup of
+$\Z^d$ and Dickson's lemma suffice. We need no effective bound on
+the first successor.
+
+\begin{lemma}\label{lem:compact-integer}
+Let $A,B,h$ be rational. If paths in $\Z^d$ satisfying
+$Ax_t+Bx_{t+1}\ge h$ start at the same $z$ and attain every
+finite length, then there is an infinite integer path from $z$.
+\end{lemma}
+\begin{proof}
+Clear denominators. Write $E_t(x)=Ax_t+Bx_{t+1}$, numbering
+edges from zero. We show that for all sufficiently large lengths
+one can choose the first successor from a fixed finite set.
+
+Call an integer path $r$ homogeneous if $r_0=0$ and $E_t(r)\ge0$
+throughout. Put row $i$ in $J$ if some fixed $k_i\ge0$ has the
+following property. For every $m>k_i$ there is a homogeneous path
+of length $m$ with $E_{k_i}(r)_i>0$. The path may depend on $m$.
+Let $I$ contain all other rows. Choose $s\ge2$ with $s\ge k_i+2$
+for all $i\in J$.
+
+For every $n\ge s$ there is a homogeneous path $v$ of length $n$
+with $v_0=v_1=0$ and $E_t(v)_i>0$ for every $i\in J$ and $s\le t<n$.
+Indeed, for each such pair $(i,t)$ take a witness of length
+$n-t+k_i$, preceded by $t-k_i$ zero edges. Sum these paths,
+using the zero path for an empty sum. Each summand has nonnegative
+slacks everywhere and contributes strictly at its chosen pair.
+
+Let $R_j$ be the set of endpoints reachable from zero in $j$
+integer steps subject only to the equations $E_t(r)_I=0$.
+These are additive subgroups of $\Z^d$, increasing since one can
+prepend a zero step. Their union is a subgroup of $\Z^d$, hence
+finitely generated. All its generators belong to some common
+$R_b$ with $b\ge1$, so $R_{s+b}=R_b$.
+
+For each $i\in I$ and $0\le t<s+b$ there is a length $m>t$ at
+which no homogeneous path is strict in row $i$ at time $t$.
+The same holds at all greater lengths by truncation. Taking the
+maximum of $s+b$ and these finitely many lengths gives $L$ such
+that every homogeneous path of length $L$ satisfies the $I$-rows
+as equalities on its first $s+b$ edges.
+
+Among all integer paths $u$ of length $L$ from $z$ under the
+original inequalities, keep one representative for each minimal
+vector of slacks $(E_t(u)-h)_{0\le t<L}$ in coordinatewise order.
+These vectors have a fixed finite number of nonnegative integer
+entries. There are finitely many minimal vectors by Dickson's lemma,
+since from an infinite sequence one can extract an infinite
+nondecreasing subsequence successively in each coordinate. Every vector dominates
+a minimal one because its lower box is finite.
+
+Now take any integer path $x$ of length $n\ge L$ from $z$. Choose
+a representative $u$ with slacks no greater than those of its
+prefix. Then $r_t=x_t-u_t$ for $0\le t\le L$ is homogeneous, so
+$r_{s+b}\in R_{s+b}=R_b$. Choose an integer path $y$ of length
+$b$ from zero to $r_{s+b}$ satisfying the $I$-equations. Splice
+\[
+ \widetilde x_t=
+ \begin{cases}
+   u_t &0\le t\le s,\\
+   u_t+y_{t-s}&s\le t\le s+b,\\
+   x_t &s+b\le t\le n .
+ \end{cases}
+\]
+The formulas agree at both joints. All $I$-rows hold because the
+middle segment has the same $I$-slacks as $u$. The only possible
+deficits are in $J$ on edges $s,\ldots,s+b-1$. Add a sufficiently
+large nonnegative integer multiple of $v$ to repair all of them.
+This loses no slack anywhere and keeps the first two states $z,u_1$.
+
+One of the finitely many choices for $u_1$ therefore supports
+arbitrarily long continuations, hence every finite length. Reapply
+the argument at that state and continue inductively.
+\end{proof}

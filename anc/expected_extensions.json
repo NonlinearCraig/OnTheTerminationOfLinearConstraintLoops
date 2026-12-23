@@ -1,0 +1,28 @@
+{
+  "affine": {
+    "loops": 32,
+    "runtime_infeasible": 14,
+    "depth_infeasible": 18,
+    "clock_queries": 192
+  },
+  "determinants": {
+    "positive": 5,
+    "zero": 4,
+    "negative": 6,
+    "pinned_queries": 60
+  },
+  "radicals": {
+    "positive": 15,
+    "zero": 4,
+    "negative": 17,
+    "short_clock_queries": 48
+  },
+  "initial": {
+    "field_queries": 60,
+    "integer_queries": 60,
+    "positive": 11,
+    "zero": 8,
+    "negative": 1,
+    "coefficient_tests": 152
+  }
+}

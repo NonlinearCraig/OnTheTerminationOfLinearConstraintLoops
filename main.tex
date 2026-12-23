@@ -1,0 +1,126 @@
+% !TeX program = pdflatex
+% Run pdfLaTeX on main.tex three times to resolve cross-references.
+\documentclass[11pt,a4paper]{article}
+% Change to \geometrictrue to include the independent geometric proof.
+\newif\ifgeometric
+\geometricfalse
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=30mm,top=29mm,bottom=29mm,headheight=15pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{microtype,booktabs,tabularx,enumitem,xcolor,fancyhdr}
+\usepackage{titlesec}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{accent}{HTML}{29538B}
+\definecolor{ink}{HTML}{182A40}
+\definecolor{slate}{HTML}{475B6C}
+\hypersetup{bookmarksnumbered=true,allcolors=accent,pdfauthor={Yuxiang Zhao, Tianqi Zhao, Ting Gan},pdfsubject={Termination over the integers, rationals and reals},pdfkeywords={Single-path linear-constraint loops, integer termination, undecidability, arithmetical hierarchy, multiphase ranking, constant runtime}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{slate}\shortname}
+\fancyhead[R]{\footnotesize\sffamily\color{slate}Y. Zhao, T. Zhao and T. Gan}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\makeatletter
+\renewcommand{\maketitle}{%
+  \thispagestyle{plain}%
+  \begingroup\centering
+  {\fontsize{19}{22}\selectfont\bfseries\color{ink}\@title\par}
+  \vspace{7pt}
+  {\large\@author\par}
+  \vspace{2pt}
+  {\small\textsuperscript{1}\,School of Computer Science, Wuhan University, Wuhan, China\par}
+  {\small\textsuperscript{2}\,Zhongguancun Laboratory, Beijing, China\par}
+  \vspace{2pt}
+  {\small\href{mailto:yuxiangzhao@whu.edu.cn}{\texttt{yuxiangzhao@whu.edu.cn}}%
+   \quad\href{mailto:zhaotq@zgclab.edu.cn}{\texttt{zhaotq@zgclab.edu.cn}}%
+   \quad\href{mailto:ganting@whu.edu.cn}{\texttt{ganting@whu.edu.cn}}\par}%
+  \endgroup}
+\makeatother
+\titleformat{\section}{\large\bfseries\color{ink}}{\color{accent}\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{2.7ex plus .5ex minus .3ex}{1.1ex}
+\titlespacing*{\subsection}{0pt}{2.2ex plus .4ex minus .2ex}{.8ex}
+\setlist{itemsep=.25em,topsep=.4em,parsep=0pt,leftmargin=*}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{.14em}
+\renewcommand{\arraystretch}{1.15}
+\raggedbottom
+\clubpenalty=8000\widowpenalty=8000\displaywidowpenalty=8000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\ones}{\mathbf{1}}
+\newcommand{\DP}{\mathsf{DP}}
+\newcommand{\PSPACE}{\mathsf{PSPACE}}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\coNP}{\mathsf{coNP}}
+\newcommand{\EXPTIME}{\mathsf{EXPTIME}}
+\newcommand{\NEXP}{\mathsf{NEXPTIME}}
+\newcommand{\coNEXP}{\mathsf{coNEXPTIME}}
+\newcommand{\PT}{\mathsf{P}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\rec}{\operatorname{rec}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\kern.15em #1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{DOI\,\detokenize{#1}}}
+\newcommand{\keywords}[1]{\par\smallskip\noindent\textbf{Keywords.} #1}
+
+\newcommand{\MPR}{M$\Phi$RF}
+
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\hypersetup{pdftitle={On the Termination of Linear Constraint Loops}}
+\DeclareRobustCommand{\shortname}{On the Termination of Linear Constraint Loops}
+\title{On the Termination of\\[1pt]Linear Constraint Loops}
+\author{Yuxiang Zhao\textsuperscript{1}\qquad
+        Tianqi Zhao\textsuperscript{2}\qquad
+        Ting Gan\textsuperscript{1}}
+\date{}
+\begin{document}
+\maketitle
+\fancypagestyle{titlepagehead}{%
+  \fancyhf{}\renewcommand{\headrulewidth}{0pt}
+  \fancyhead[C]{\footnotesize\sffamily\color{accent}
+   Manuscript\enspace$\cdot$\enspace Earlier version \href{https://arxiv.org/abs/2612.20477v2}{arXiv:2612.20477v2}}
+  \fancyfoot[C]{\small\sffamily\thepage}}
+\thispagestyle{titlepagehead}
+
+\input{introduction.tex}
+\clearpage
+\input{integer-termination.tex}
+\input{integer-complexity.tex}
+\input{field-termination.tex}
+\input{classification.tex}
+\input{finite-bounds.tex}
+\input{separations.tex}
+\input{thresholds.tex}
+\input{initial-states.tex}
+\clearpage
+\input{conclusion.tex}
+\clearpage
+\input{references.tex}
+\clearpage
+\appendix
+\input{field-certificates.tex}
+\clearpage
+\input{three-clocks.tex}
+\end{document}

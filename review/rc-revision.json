@@ -1,0 +1,59 @@
+{
+  "appendix": {
+    "dimension": 150,
+    "rows": 560,
+    "nonwaiting": 94,
+    "waits_each": 47788,
+    "period": 95670,
+    "checked_transitions": 100,
+    "checked_rows": 56000,
+    "wait_interiors": "affine interpolation with fixed ordered selector pair"
+  },
+  "bridge": {
+    "slots": 520,
+    "bridge_pairs": 65,
+    "draining_triples": 130,
+    "early_cases": 2080
+  },
+  "parameter": {
+    "cases": 139425,
+    "accepted": 65
+  },
+  "pulse": {
+    "lengths": [
+      [
+        4,
+        2192
+      ],
+      [
+        5,
+        4970
+      ],
+      [
+        6,
+        9816
+      ],
+      [
+        12,
+        139440
+      ],
+      [
+        16,
+        428096
+      ],
+      [
+        20,
+        1027280
+      ],
+      [
+        32,
+        6561920
+      ]
+    ],
+    "baselines": [
+      0,
+      -7
+    ],
+    "illegal_suffixes": 35
+  }
+}

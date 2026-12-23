@@ -1,0 +1,117 @@
+\section{Ranking depth and uniform bounds on runtime}\label{sec:classification}
+A bound on the number of steps proves termination. A ranking
+function proves it by measuring progress along each step. In
+view of Theorem~\ref{thm:termination}, a decidable
+sufficient test must miss some terminating integer loops.
+We now determine the complexity of the two tests themselves.
+
+\begin{definition}
+Write $\Delta f(x,x')=f(x)-f(x')$. A multiphase-linear ranking function (\MPR{}) of depth $d\ge1$ is a tuple of rational affine functions $f_1,\ldots,f_d$ such that for every transition some $i\le d$ satisfies
+\[
+ f_i(x)\ge0,\qquad f_j(x)\le0\quad(j<i),\qquad
+ \Delta f_j(x,x')\ge1\quad(j\le i).
+\]
+Shorter tuples can be padded at the end. The finiteness problem has no depth input. The threshold problem supplies a bound on the tuple length.
+\end{definition}
+
+Write $D_K(P)$ for the least positive depth over $K$, or $\infty$
+if no finite tuple exists. Write $T_K(P)$ for the supremum of the
+lengths of finite paths, counting edges. An empty relation has
+$D=1$ and $T=0$. We call $T<\infty$ \emph{constant runtime}.
+For $x\ge1$, $x'=x-1$, all executions are finite but $T=\infty$
+and $D=1$. In the example $3x'=x+1$ of Section~\ref{sec:intro},
+the integer edges $2\to1$ and $-1\to0$ have opposite displacements.
+The first ranking component must decrease on every edge. Thus
+$D_\Z=T_\Z=\infty$ even though this loop terminates over $\Z$.
+
+\begin{corollary}[Termination without finite depth]\label{cor:int-gap}
+Deciding integer termination together with $D_\Z=\infty$ is
+$\Pi^0_2$-complete. Hardness holds under all the restrictions in
+Theorem~\ref{thm:arith-integer}.
+\end{corollary}
+\begin{proof}
+The two opposite displacements in that theorem exclude every first
+component, so on that family the question coincides with termination.
+For the upper bound one can enumerate finite rational tuples and
+check each for a violating integer edge by Presburger arithmetic.
+Hence $D_\Z=\infty$ belongs to $\Pi^0_1$, and conjunction with
+termination preserves $\Pi^0_2$ membership. We prove the stronger
+decidability result for the depth test in Theorem~\ref{thm:integer}.
+\end{proof}
+
+\subsection{The six decision problems}
+
+The input has $m$ rows and binary encoding length $L$. Where
+specified, $k$ is an additional binary input. We use $\DP$ for
+intersections of an $\NP$ language and a $\coNP$ language.
+
+\begin{theorem}[Complexity and finite bounds]\label{thm:results}
+The table gives the classification under computable many-one
+reductions for the $\Pi^0_2$ entries and polynomial-time many-one
+reductions elsewhere.
+\begin{center}
+\normalfont\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Question & Integer states & Rational and real states\\
+\midrule
+Termination & $\Pi^0_2$-complete & $\coNP$-complete\\
+Termination and $D=\infty$ & $\Pi^0_2$-complete & $\DP$-complete\\
+\midrule
+$D<\infty$ & $\coNP$-complete & $\coNP$-complete\\
+$T<\infty$ & $\PSPACE$-complete & $\coNP$-complete\\
+\midrule
+$D\le k$ & $\EXPTIME$-complete & $\EXPTIME$-complete\\
+$T\le k$ & $\coNEXP$-complete & $\EXPTIME$-complete\\
+\bottomrule
+\end{tabular*}
+\end{center}
+In fixed dimension the two finiteness tests over either field and
+the integer depth finiteness test are in $\PT$. The two field
+finiteness tests are also in $\PT$ for explicit affine updates
+in any dimension. Integer runtime finiteness remains
+$\PSPACE$-complete in some fixed dimension. In all three domains,
+finite $D,T$ are at most $2^{\poly(L)}$, with worst cases
+$2^{\Theta_n(L)}$ for every fixed $n\ge2$.
+\end{theorem}
+
+For bounded $P$, the integer tests in the first two rows and the
+binary integer runtime test are $\PSPACE$-complete
+(Theorem~\ref{thm:inttime} and Corollaries~\ref{cor:boundedgap}
+and~\ref{cor:bounded}). Boundedness leaves only finitely many
+integer states incident to edges, so in this case termination is
+equivalent to constant runtime.
+
+\subsection{How the remaining results fit together}
+\paragraph{From local decreases to phases.}
+The displacement criterion of~\cite{bdg} turns a cover by $k$
+affine rankings into a multiphase ranking of depth at most $3^k$
+in Section~\ref{sec:cover}, settling Conjecture~5.11
+of~\cite{termSurvey} over the fields. Corollary~\ref{cor:wellcover}
+allows a more general cover and concludes termination. These
+conclusions differ already for $x\ge y\ge1$, $x'=2x$, $y'=3y$,
+which terminates without a finite ranking~\cite[Example~4.2]{termSurvey}.
+Section~\ref{sec:gaps} classifies all ten differences between five
+termination conditions.
+
+\paragraph{Bounding finite proofs and finite paths.}
+Bounded depth admits linear programming and an integer-hull
+transfer~\cite{bg}. We encode the multipliers in a polynomial,
+evaluating at zero for depth and at one for runtime. A local test
+inspired by polynomial positivity~\cite{emt,dong} handles a matrix
+equation with a signed objective and bounds every required degree.
+This answers the depth question of~\cite[Section~4.2.4]{termSurvey}
+and extends the real-spectrum runtime setting of~\cite{frohn}.
+Sections~\ref{sec:inttime} and~\ref{sec:gaps} and
+Appendix~\ref{sec:infinite} include the arguments we use from the
+unpublished manuscripts~\cite{cycles,denom,escape}.
+
+\paragraph{Changing the input.}
+Binary thresholds lead to value iteration and tiling
+\cite{balaji,kcg,moore,gi}. For deterministic affine updates we
+relate them to signs of determinants and finite Markov orbits.
+Prescribing initial states instead leads to the reachable-edge
+problem of~\cite{lasso}. Section~\ref{sec:init} answers Open
+Problem~3 and the sufficiency part of Open Problem~4
+in~\cite{termSurvey}. Even when a linear ranking exists, no finite
+union of convex sets may support one.

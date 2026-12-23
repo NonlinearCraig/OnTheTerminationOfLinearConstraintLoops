@@ -1,0 +1,164 @@
+{
+  "limit": 110,
+  "totals": {
+    "bad_Q_configurations": 5824,
+    "P_after_bad_Q": 3622,
+    "distinct_configurations": 260223,
+    "programs": 589,
+    "cutoff_reached": 348,
+    "exact_Q_hits": 241
+  },
+  "bad_return": {
+    "steps_to_bad_Q": 54,
+    "at_Q": [
+      0,
+      0,
+      9,
+      0,
+      0,
+      0,
+      -3,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "at_P": [
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      -3,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "P_base_moves": 0,
+    "residual_stocks": [
+      980226,
+      980226
+    ]
+  },
+  "false_halt": {
+    "rows": 714,
+    "error_entry": {
+      "time": 4007,
+      "base": [
+        9,
+        0,
+        8100,
+        8461,
+        3,
+        0,
+        -90,
+        89,
+        90,
+        0,
+        1,
+        0,
+        89,
+        90
+      ],
+      "stocks": [
+        9897206591,
+        9897206588
+      ]
+    },
+    "bad_Q": {
+      "time": 4043,
+      "base": [
+        60,
+        60,
+        1952,
+        14595,
+        0,
+        0,
+        -86,
+        85,
+        90,
+        4,
+        1,
+        0,
+        89,
+        91
+      ],
+      "stocks": [
+        9895378103,
+        9895378100
+      ]
+    },
+    "bad_P": {
+      "time": 4044,
+      "base": [
+        60,
+        60,
+        1780,
+        14765,
+        0,
+        0,
+        -86,
+        85,
+        90,
+        4,
+        1,
+        0,
+        89,
+        91
+      ],
+      "stocks": [
+        9895327276,
+        9895327276
+      ]
+    },
+    "restart": {
+      "time": 4052,
+      "base": [
+        76,
+        93,
+        413,
+        16125,
+        -4,
+        3,
+        -83,
+        85,
+        94,
+        4,
+        1,
+        0,
+        93,
+        95
+      ],
+      "stocks": [
+        9894920351,
+        9894920348
+      ]
+    }
+  },
+  "example": {
+    "controls": 186,
+    "edges": 243,
+    "dimension": 259,
+    "rows": 926,
+    "core_length": 212,
+    "charge": 282791,
+    "period": 565791,
+    "grid_max": 50,
+    "search": {
+      "bad_Q_configurations": 99,
+      "P_after_bad_Q": 69,
+      "distinct_configurations": 1734,
+      "programs": 1,
+      "cutoff_reached": 0,
+      "exact_Q_hits": 1
+    }
+  }
+}

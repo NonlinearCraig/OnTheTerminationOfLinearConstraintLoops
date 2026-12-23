@@ -1,0 +1,116 @@
+{
+  "bounded": {
+    "cutoff": 441,
+    "nonzero_Q_by_goal_or_cutoff": 266,
+    "graphs": 589,
+    "visited": 401802,
+    "positive": 267,
+    "not_hit_at_cutoff": 322
+  },
+  "round_map": {
+    "inc": [
+      [
+        -1,
+        221
+      ],
+      [
+        1,
+        -119
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "end": [
+      [
+        5,
+        185
+      ],
+      [
+        -3,
+        -135
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "fake_Q": {
+    "n": 207,
+    "edges": 65241,
+    "nonzero_Q": [
+      28,
+      84884,
+      0,
+      -206,
+      206,
+      0,
+      206,
+      0,
+      0,
+      0,
+      0,
+      206,
+      206
+    ],
+    "next_x0": -384
+  },
+  "fake_restarts": {
+    "n": 21001,
+    "fake_cycles": 20,
+    "edges_after_first_Q": 2780,
+    "last_Q": [
+      319539200,
+      562463000,
+      0,
+      -21120,
+      21120,
+      0,
+      21120,
+      0,
+      0,
+      0,
+      0,
+      21120,
+      21120
+    ]
+  },
+  "early_exit": {
+    "steps": 122,
+    "nonzero_Q": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      -4,
+      0,
+      0,
+      4,
+      0,
+      0,
+      4,
+      4
+    ],
+    "next_x2": -8
+  },
+  "matrix": {
+    "edges": 135,
+    "vertices": 116,
+    "dimension": 150,
+    "rows": 610,
+    "wait_each": 15467,
+    "initial_wallet": [
+      0,
+      30935
+    ],
+    "final_surplus_discarded": [
+      1,
+      1
+    ],
+    "period": 31028,
+    "scalar_checks": 18927080
+  }
+}

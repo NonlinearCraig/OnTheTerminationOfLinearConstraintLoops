@@ -1,0 +1,134 @@
+\section{A three-clock construction}\label{sec:three}
+We give a second implementation of the reduction from halting.
+Its intermediate reachability problem has a fixed numerical
+dimension and linear part. This construction uses neither the
+four-clock schedule nor the trials of Section~\ref{sec:trials}.
+
+\begin{theorem}\label{thm:three}
+Consider a finite control graph with numerical states in $\Z^{13}$,
+common updates $X'=(I+N)X+d_e$ and ten common coordinate
+nonnegativity constraints at both endpoints. There are fixed
+$N$ and fixed guards with $N^2=0$, $\rank N=3$, for which mutual
+reachability of $(P,0)$ and $(Q,0)$ is undecidable. Both have
+self-loops and there is an edge from $(Q,0)$ to $(P,0)$. The offsets
+have entries in $\{-2,-1,0,1\}$.
+
+Consequently integer termination for a single polyhedron with
+arbitrary starts is undecidable even for matrix entries of absolute
+value at most three and right-hand sides of absolute value at most
+one. We may retain at most two integer successors per source.
+Here the dimension may grow with the machine.
+\end{theorem}
+
+\begin{proof}
+Use the same normalized two-counter machine as in
+Section~\ref{sec:direct-integer}. Three clocks $(x_i,v_i)$ follow
+the update in~\eqref{eq:integer-clock}, now with the sole position guard
+$x_i\ge0$. The velocities are signed. The other nonnegative
+coordinates are three quotas $y_i$ and two counter pairs $c_j,r_j$.
+These thirteen coordinates constitute $X$. Only the three position
+rows of $N$ are nonzero, with a 2 in the corresponding velocity
+column.
+
+\paragraph{The schedule.}
+Start a machine instruction at capacity $n\ge6$ with clocks and
+quotas
+\begin{equation}\label{eq:three-start}
+ \bigl((x_i,v_i)\bigr)_{i=0}^2=\bigl(H(n,n),H(n-2,0),(0,0)\bigr),
+ \qquad (y_0,y_1,y_2)=(n,0,0).
+\end{equation}
+Use three slots in order. Each has four fixed active steps, any
+number of active repetitions, one compulsory active exit step and
+two spacer steps. Let $u$ count from zero in the slot, including
+spacers. In the table $[d\mid a,b]$ means $a$ for $u<d$ and $b$
+thereafter. The symbol $*$ denotes one on active steps and zero
+on spacers.
+\[
+\begin{array}{c@{\qquad}ccc}
+\toprule
+\text{slot}&a_0&a_1&a_2\\
+\midrule
+0& * &[2\mid 1,-2]&[4\mid 0,1]\\
+1&[2\mid 0,1]& * &[2\mid 1,-2]\\
+2&[1\mid 1,-2]&[3\mid 0,1]& *\\
+\bottomrule
+\end{array}
+\]
+Only the first four steps need separate control for these thresholds.
+On an active step of slot $i$, decrement $y_i$ and increment
+$y_{(i+1)\bmod 3}$. On the first spacer of slot 2 increment $y_0$
+once more. All other quota changes are zero.
+
+On an infinite continuation, the argument of~\eqref{eq:deficit}
+forces exactly $n$ active steps of slot 0. Its first spacer has
+zero acceleration for clock 0. Clock 1 has just completed two
+positive and $n$ negative steps, giving $H(n,n)$ and quota $n$.
+This forces slot 1. Clock 2 has had $n-2$ positive steps in slot 0,
+then two positive and $n$ negative steps in slot 1. Its quota is
+$n$, so slot 2 is also forced. Meanwhile clock 0, from rest, takes
+$n$ positive steps in slot 1, one more in slot 2 and then $n+1$
+negative steps. Clock 1 has $n-1$ positive steps in slot 2.
+This gives~\eqref{eq:three-start} at capacity $n+1$. Nonnegativity
+throughout follows from the formula for $H$ and the discharge from
+$H(n,n)$.
+
+\paragraph{The instructions and endpoints.}
+Give $P,Q$ waiting loops and $Q\to P$ zero offsets. On the only
+other departure from $P$, prepare~\eqref{eq:three-start} at $n=6$
+in twelve steps. Give clock 0 six positive then six negative steps.
+Clock 1 takes positive steps only on the last four. All other
+accelerations are zero. Add one to $y_0,r_0,r_1$ on each of the
+last six steps.
+
+One instruction uses all three slots. At entry $c_j+r_j=n$.
+For an increment or a nonzero decrement change the pair oppositely
+on the first active step of slot 0. The counter is at most $n-6$
+at entry, so an increment has room. To claim zero, decrement the
+complement on every active step of slot 0 and increment it on
+every active step of slot 1. The forced lengths validate the claim.
+On the second spacer of slot 2 increment both complements. Choose
+the branch on the first edge and keep its interior private.
+The final edge reaches the next instruction directly.
+
+Only the final label can start a finishing sequence of three slots.
+Set $a_0$ to zero in slots 1 and 2 and $a_1$ to zero in slot 2.
+Omit all replenishment of $y_0$, drain both complements on the active
+steps of slot 2, and omit the final complement bonuses. The deleted
+accelerations only prepared a later instruction. This reaches
+$(Q,0)$, since clearing has already set both counters to zero.
+
+A true halting run therefore gives mutual reachability. Conversely,
+on any path from $(P,0)$ to $(Q,0)$ one may append the latter
+loop forever. The forced-length argument successively applies up
+to the first visit to $Q$ and proves halting. This establishes the
+first assertion. The endpoint cannot be replaced by the control
+label alone.
+
+\paragraph{A single polyhedron with small entries.}
+Use all of~\eqref{eq:edgecode} with $Y=X$ for the base graph. Require nonnegativity of the ten indicated
+coordinates and two extra budgets at both ends, and impose at
+\emph{both} ends the nonnegativity and unit sum of the selectors.
+We use deterministic budget changes. Let $S(X)$ be the sum of the
+ten nonnegative base coordinates, excluding velocities. Let $e_j$
+be the waiting loop at $P_j$. For $j=1,2$ impose
+\begin{equation}\label{eq:three-budget}
+ U'_j-U_j+3S(X)+3S(X')=-1+3s_{e_j}.
+\end{equation}
+Unless $e_j$ is taken with $S(X)=S(X')=0$, this budget drops by at
+least one. On that loop $x_i=x'_i=0$ forces $v_i=0$ by
+$x'_i=x_i+2v_i$. Thus an infinite path forces both exact visits
+infinitely often. Conversely the two exact waits gain $(2,-1)$ and
+$(-1,2)$. Take a halting path and its return without waits.
+Let $C$ be the sum of $1+3S(X)+3S(X')$ over those edges. Each
+budget loses $C$. Inserting $C$ waits at each endpoint restores both
+budgets exactly. Large initial budgets cover every prefix, so the
+path closes to an integer cycle.
+
+Keep the equations in the displayed form, with separate source and
+target columns. Splitting them into inequalities gives the claimed
+coefficient bounds. Given the full source state $(X,U,s)$, $X'$ is fixed and
+then~\eqref{eq:three-budget} fixes both budgets. Only the outgoing
+selector at the destination remains to be chosen. Each of the
+instruction and repetition choices is binary and they occur at
+distinct vertices.
+\end{proof}

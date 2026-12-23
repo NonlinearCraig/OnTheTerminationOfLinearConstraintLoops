@@ -1,0 +1,9 @@
+{
+  "cases": {
+    "all_zero": 38,
+    "prefix_then_zero": 48,
+    "strict": 2726
+  },
+  "short_sequences": 2812,
+  "two_filter_chains": 96
+}

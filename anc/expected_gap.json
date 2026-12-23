@@ -1,0 +1,10 @@
+{
+  "backward_integer_steps": 100,
+  "combined_queries": 672,
+  "equal_modulus_trace_terms": 864,
+  "exact_runtime_queries": 45,
+  "finer_grid_fixed_points": 1023,
+  "free_filter_tail_tests": 95,
+  "individual_queries": 84,
+  "unequal_modulus_conjugate_terms": 32
+}

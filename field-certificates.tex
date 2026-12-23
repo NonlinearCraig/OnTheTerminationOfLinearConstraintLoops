@@ -1,0 +1,581 @@
+% Optional independent geometric argument. No other proof depends on it.
+\ifgeometric
+\section{A geometric decision proof for finite paths}\label{sec:geometry}
+The polynomial criterion provides a degree bound and complexity estimates. We give a second proof of decidability over the two fields that uses neither the degree bound nor polynomial kernels. It explains why a reduction that preserves every finite path length need not preserve an infinite execution. We work over the reals, since each fixed-length test in the original rational relation is a rational linear system.
+
+\paragraph{Two path problems.}
+Let $K$ be a nonempty closed polyhedral relation on $\R^n$ and let $H=\rec K$. In the ordinary problem the initial state is free. In the displacement problem, after checking that $R$ is nonempty, set
+\[
+             K=H=\rec R,\qquad Y=\operatorname{proj}_2 R.
+\]
+We require the initial state to lie in $Y$. In this case $\rec Y=\operatorname{proj}_2 H$. Both equalities persist under simultaneous linear projection of states and initial sets, since recession commutes with projection of nonempty polyhedra. By Proposition~\ref{prop:path} the two tests ask whether ordinary paths, or homogeneous paths starting in $Y$, have arbitrarily large finite lengths.
+
+\begin{lemma}[Quotient operations]\label{lem:quot}
+Each of the following operations preserves feasibility at every finite length.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $(v,\lambda v)\in H$ with $v\ne0$ and $\lambda>0$, pass to the quotient by $\R v$.
+\item If $H\cap(-H)$ contains the graph of a linear map $T:E\to E$ on a nonzero subspace $E$, pass to the quotient by $E$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Projecting a path is immediate. For lifting a finite projected path choose an independent preimage $(a_i,b_i)\in K$ of each edge. In case (a) replace the preimages by
+$(a_i+t_i v,b_i+\lambda t_i v)$. Since $b_i-a_{i+1}$ lies in $\R v$, matching the edges requires $t_{i+1}=\lambda t_i+c_i$ for fixed real $c_i$. A sufficiently large $t_0$ makes this finite list nonnegative. If there is an initial constraint choose $y\in Y$ over the projected first state. Then $a_0-y\in\R v$ and $v\in\rec Y$ by $\lambda>0$, so the same choice, enlarged if necessary, meets the initial constraint.
+
+In case (b) the correction $(e_i,Te_i)$ may be added for any $e_i\in E$. First adjust the source to any required lift in $Y$, or leave it unchanged for free initial states. Recursively take $e_{i+1}=b_i+Te_i-a_{i+1}\in E$. No sign constraint is needed. A path of length zero needs only a lift of the initial point.
+\end{proof}
+
+Both operations decrease the dimension. Their applicability and suitable real algebraic parameters are computable by real closed field algorithms~\cite{bpr}. In (b) one may guess the dimension, require a basis of full column rank and express the images of its basis vectors in that basis. Apply the operations until neither remains.
+
+\begin{lemma}[Bounded central window]\label{lem:window}
+In the reduced space there is an effectively findable $N\ge1$ such that the midpoint of every $2N$-step $H$-path is zero.
+\end{lemma}
+\begin{proof}
+In dimension zero this is immediate. In positive residual dimension $n$, no $H$-path
+$0\to e_0\to\cdots\to e_n$ has $e_0\ne0$. Otherwise take the first dependence $e_m=\sum_{i<m}\beta_i e_i$. Put $\alpha_m=1$ and $\alpha_i=\lambda\alpha_{i+1}-\beta_i$ in decreasing order. For sufficiently large $\lambda$ all these coefficients are positive. Then
+\[
+ \alpha_0(0,e_0)+\sum_{i=0}^{m-1}\alpha_{i+1}(e_i,e_{i+1})
+       =(v,\lambda v),\qquad v=\sum_{i=0}^{m-1}\alpha_{i+1}e_i\ne0 .
+\]
+This contradicts the absence of (a). Reversing all edges gives the same property because a positive eigenvalue becomes its reciprocal.
+
+Retain the edges of $H$ whose source admits $n$ predecessors and whose target admits $n$ successors along $H$-paths. The resulting relation $G$ is a closed polyhedral cone by projection. An edge in $G$ with either endpoint zero must have both endpoints zero. Compactness on the unit sphere in the product space gives a number $B\ge1$ with
+$B^{-1}\norm{x}\le\norm{y}\le B\norm{x}$ for every $(x,y)\in G$.
+
+Suppose there are arbitrarily long even paths with nonzero midpoint. Trim $n$ edges at each end. All remaining edges belong to $G$ and every retained state is nonzero. Scale the first state to norm one. At each fixed time the norms are bounded, so diagonal extraction gives an infinite $G$-path with nonzero first state. By the same compactness argument the set $W$ of initial states of infinite $G$-paths is closed. It is a nonzero convex cone.
+
+If $E=W\cap(-W)\ne\{0\}$, add paths from opposite points of $E$. The sum starts at zero and hence stays zero. Thus every basis vector of $E$ admits a successor in $E$ with both the edge and its negative in $G$. Linear extension supplies the graph in (b).
+
+If $W$ is pointed, take a linear functional $g$ strictly positive on $W\setminus\{0\}$. The base $C=\{x\in W:g(x)=1\}$ is compact and convex. For $x\in C$ consider the correspondence
+\[
+        x\ \longmapsto\ \{ y/g(y): y\in W,\ (x,y)\in G\}.
+\]
+Its values are nonempty and convex. To obtain the convex combination of two normalized successors with coefficients $\theta,1-\theta$, combine the original successors with weights proportional to $\theta/g(y_1),(1-\theta)/g(y_2)$. The norm bounds on $G$ and compactness of $C$ bound $\norm y$ above and away from zero. Strict positivity on the unit slice of $W$ bounds $g(y)$ away from zero. Thus the graph is closed and the values are compact. Kakutani's theorem gives (a), again impossible. This proves existence of $N$. Test successive integers by linear feasibility, checking each possible sign of a nonzero midpoint coordinate.
+\end{proof}
+
+\paragraph{The final tests.}
+For ordinary paths the set of possible midpoints of $2N$-step $K$-paths is either empty or bounded. In the nonempty case its recession cone is the midpoint projection of the corresponding homogeneous paths, hence zero by Lemma~\ref{lem:window}. In a long path discard $N$ steps at each end. The retained states all belong to the bounded set. Average the retained edges. The average lies in $K$ and the difference of its endpoints is the difference of the extreme retained states divided by the number of edges. Along an unbounded sequence of lengths this tends to zero. A convergent subsequence gives a fixed point of $K$. Conversely such a point gives every length in the quotient.
+
+For displacement paths a single $N$-step path from $Y$ to zero suffices, since zero has a self-loop. It is necessary by taking the first half of a $2N$-step path. Both tests are linear feasibility problems. Lifting uses Lemma~\ref{lem:quot} separately for each finite length. For example $x\ge1,\ x'=x-1$ has every finite length and admits operation (a) with $v=\lambda=1$. The quotient has a fixed point although every original execution terminates.
+
+\clearpage
+\fi
+
+\section{Short certificates for infinite runs}\label{sec:infinite}
+
+We prove Theorem~\ref{thm:infrun} in three steps. First find positive
+exponential-polynomial solutions preserving the required support.
+Then isolate the part constrained by a recurrence and remove its
+contribution at positive roots with a faster conjugate. Finally take
+field traces and round the remaining free part. This last step must
+respect signs of tests on the same run. The support and phase arguments
+build on~\cite{denom}.
+
+\subsection{Nonnegative sequences and growth rates}\label{sec:positive}
+Write $S$ for forward shift, $(Su)_j=u_{j+1}$. A real sequence is
+\emph{regular} if it is a finite sum of terms $\rho^j p(j)$ with
+distinct $\rho>0$ and real vector polynomials $p$. In each nonzero
+coordinate the leading pair is the largest $(\rho,\deg p_i)$
+in lexicographic order among its nonzero terms. Eventual positivity
+is equivalent to positivity of the corresponding leading coefficient.
+
+\begin{lemma}[Regularization with prescribed support]\label{lem:regular}
+Let $T(z)$ be a real polynomial matrix with $k$ columns and degree
+at most $l\ge1$. Suppose $T(S)u=0$ has a nonnegative solution in
+which each coordinate is positive infinitely often. It has a regular
+solution positive in every coordinate on a tail, with at most $k$
+rates and degrees at most $kl$. Every coordinate with divergent sum
+in the original solution can be required to have leading rate at least one.
+\end{lemma}
+
+\begin{proof}
+We follow the rate change of~\cite{kow}, tracking support and divergence.
+
+\paragraph{A polynomial alternative.}
+At $\sigma>0$ write $T(\sigma S)y=0$ on overlapping windows
+$X_j=(y_j,\ldots,y_{j+l-1})$ of dimension $D=kl$. Including overlaps
+and the desired sign or zero constraints on $y_j$ gives
+$UX_j+VX_{j+1}\ge0$. For a coordinate $eX$ required nonnegative, put
+$G=U+V$ and test
+\begin{equation}\label{eq:polyalt}
+ Gb_i+Vb_{i+1}\ge0\quad(0\le i\le D),\qquad b_{D+1}=0,\qquad e b_0\ge1 .
+\end{equation}
+Success gives $X_j=\sum_{i=0}^D\binom ji b_i$ by forward differences,
+with $eX_j\ge1$ since $e b_i\ge0$. Failure implies $\sum_j eX_j<\infty$
+on every solution with $\limsup_j\|X_j\|^{1/j}\le1$. Indeed Farkas
+gives nonnegative rows $\lambda_i$ with $\lambda_0G=-e$ and
+$\lambda_iG=-\lambda_{i-1}V$ for $1\le i\le D$, normalizing the
+only nonzero right side. For $f_i=\lambda_i V$, $h_i(j)=f_iX_j$,
+\[
+ (S-1)h_0\ge eX,\qquad (S-1)h_i\ge h_{i-1}\quad(i>0).
+\]
+Divergence of the coordinate sum forces every $h_i$ to tend to positive infinity. At the first
+dependence $f_a=\sum_{i<a}\alpha_i f_i$ ($1\le a\le D$), set
+$H=\sum_{i=0}^a h_i$. On a positive tail,
+\[
+ (S-1)H\ge\sum_{i<a}h_i\ge H/(1+\textstyle\sum_{i<a}|\alpha_i|).
+\]
+This forces exponential growth, a contradiction.
+
+\paragraph{Finding a rate.}
+First seek existence without degree bounds by induction on $k$, starting
+at zero. Put $r=\limsup_j\|u_j\|_1^{1/j}$. Call $s>0$ admissible if
+$T(s)v=0$ for some nonzero $v\ge0$.
+If $0<r<\infty$, then $r$ is admissible. Otherwise strict separation
+of zero from the convex hull of the columns of $T(r)$ gives
+$b(z)=aT(rz)=b(1)+(z-1)d(z)$ with $b(1)>0$ entrywise.
+For $y_j=r^{-j}u_j$ and $H_j=-(d(S)y)_j$ there are $C>c>0$ with
+\[
+ H_{j+1}-H_j\ge c\norm{y_j}_1,\qquad
+ |H_j|\le C\sum_{i=0}^{l-1}\norm{y_{j+i}}_1 .
+\]
+A positive $H_j$ yields $H_{j+l}\ge(1+c/C)H_j$ from then on,
+contradicting unit root growth. Otherwise $U_j=\sum_{i\ge j}\norm{y_i}_1$
+is finite and $cU_j\le-H_j\le C(U_j-U_{j+l})$ forces exponential
+decay, also impossible.
+
+If $r=\infty$ or $0$, admissible rates approach that endpoint. Otherwise
+separation gives $aT(z)\ge\ones^\top$ near the endpoint. Choose a
+fixed feasible LP basis there (split free variables and use stabilization
+of rational signs), then clear a denominator by its square to obtain
+a polynomial row $b=a(z)T(z)>0$. In $b_i$ the highest exponent $d_i$
+at infinity, or lowest at zero, has positive coefficient. Collecting
+these terms of $b(S)u=0$ gives, for $W_j=\sum_i u_{j+d_i,i}$,
+$b_*=\max(1,\deg b)$ and some $C\ge1$, respectively
+\[
+  W_j\le C\sum_{v=1}^{b_*}W_{j-v}\quad(j\ge b_*),\qquad
+  W_j\le C\sum_{v=1}^{b_*}W_{j+v}\quad(j\ge0).
+\]
+The first bounds growth exponentially. In the second, from any positive
+$W_j$ one can advance at most $b_*$ steps retaining a factor
+$1/(Cb_*)$, contradicting zero root growth.
+
+\paragraph{Reducing support.}
+For finite $r$ take $\sigma=r$ if positive, otherwise an admissible
+$\sigma<1$. Let $J$ consist of the coordinates passing~\eqref{eq:polyalt}
+with all signs imposed. It is nonempty by a constant admissible window.
+Sum their polynomial witnesses and multiply by $\sigma^j$ to obtain $q$.
+It is at least $\sigma^j$ on $J$ and zero on $I=J^c$ since a nonzero
+nonnegative polynomial has divergent sum. Applying the failed tests to
+$\sigma^{-j}u_j$ gives
+\begin{equation}\label{eq:tailweight}
+                \sum_{j\ge0}\sigma^{-j}\norm{u_{j,I}}_1<\infty .
+\end{equation}
+If $r=\infty$, fix an admissible support $J$ occurring at arbitrarily
+large rates and put $I=J^c$. Choose the corresponding exponential
+solution $q$ last. A divergent coordinate sum implies $r\ge1$.
+When $I$ is empty $q$ suffices, taking the rate above one in the infinite
+case.
+
+Partition $T=[T_J\ T_I]$. In a polynomial Smith form $U_1 T_J V_1$
+let $Q$ consist of the rows of $U_1 T_I$ corresponding to zero rows.
+Then $Q(S)u_I=0$. Every regular solution lifts without new rates.
+Indeed each nonzero diagonal polynomial acts surjectively on
+$\rho^j\R[j]$, since $S-\rho$ is a scaled forward difference and
+a factor nonzero at $\rho$ is invertible on each bounded-degree space
+by triangularity. Set free entries to zero and undo the unimodular
+changes. For $r=\infty$ apply induction to $Q$, lift and add $q$ at a
+rate larger than one and all lifted rates.
+
+\paragraph{Keeping lower rates below $\sigma$.}
+For finite $r$ put $y=u_I$, $Q(z)=\sum_{i=0}^b Q_i z^i$ with $b\ge1$.
+Set
+\[
+ \beta=1/\sigma,\qquad
+ \eta=\begin{cases}1-\beta&\sigma>1,\\1&\sigma\le1,\end{cases}
+ \qquad \phi(z)=\frac{z}{\eta+\beta z},\qquad
+ \widehat Q(z)=(\eta+\beta z)^b Q(\phi(z)).
+\]
+Take windows $X_j=(y_j,\ldots,y_{j+b})$, appending
+$H_j=\sum_{v<j}y_v$ if $\sigma>1$. Start at $X_0$ and replace each
+occurrence of $X_j$ by
+\begin{equation}\label{eq:averagefuture}
+                    \eta\sum_{a\ge0}\beta^a X_{j+1+a}.
+\end{equation}
+This converges by~\eqref{eq:tailweight} and geometric summation for
+$H_j$. It is a finite conic combination of future windows, convex
+when $\sigma>1$. Indeed an integrable average with positive probability
+weights lies in the relative interior of the closed hull, since a
+supporting hyperplane through it contains every term. This is also
+the relative interior of the hull. For a general absolutely convergent
+sum use probabilities $2^{-a-1}$ and rescale terms inversely.
+
+At each step choose one finite representation of the entire augmented
+window and apply the rule to its terms with the same weights. Step $m$ uses indices at least $m$. For the resulting
+block sequences $Z_0,\ldots,Z_b$ and appended $G$, overlap gives
+\[
+ SZ_i=(\eta+\beta S)Z_{i+1}\ (i<b),\qquad \sum_i Q_i Z_i=0.
+\]
+Thus $S^i Z_0=(\eta+\beta S)^i Z_i$. Applying $(\eta+\beta S)^b$
+to the sum gives $\widehat Q(S)Z_0=0$.
+Every coordinate of $Z_0$ is positive from step one by the strictly
+positive weights. For $\sigma>1$ we have $G_m\ge H_m$ and, by summing
+the increments of $H$,
+$\eta(S-1)G=\eta Z_0+\beta SZ_0$. Hence divergent sums stay divergent.
+For $\sigma\le1$, \eqref{eq:tailweight} excludes them on $I$.
+
+Apply induction to $\widehat Q$ to obtain a regular solution $f$.
+On its finite-dimensional shift space set
+$(\Psi f)_j=(\phi(S)^j f)_0$. The denominator is invertible at every
+positive rate. Since $S\Psi=\Psi\phi(S)$, we have $Q(S)\Psi f=0$.
+For a term $\mu^j j^i$ the transformed rate is $\phi(\mu)$, the degree
+is $i$, and its leading coefficient is
+$(\mu\phi'(\mu)/\phi(\mu))^i>0$. This follows by expanding
+$\phi(S)^j$ at $\mu$ in powers of $S-\mu$ on that block.
+The function $\phi$ is strictly increasing with values below
+$\sigma$ and fixes one when $\sigma>1$. Hence positivity and the
+required lower bounds on rates survive. Lift this solution and add
+$q$, which dominates all lifted terms on $J$.
+
+\paragraph{Degree bound.}
+Distinct rates separate by applying powers of $S-\lambda$ to annihilate
+all but one. Thus each term solves the equations. Keep only rates leading
+a coordinate. At rate $\rho$ divide by $\rho^j$, require nonnegativity
+on coordinates led by $\rho$, zero on those led by smaller rates and
+leave others free. The existing polynomial satisfies these constraints
+on a tail, and each led coordinate has divergent sum. Its test
+\eqref{eq:polyalt} therefore succeeds. Sum the witnesses at each rate
+and restore the exponentials to obtain at most $k$ rates and degree $kl$.
+\end{proof}
+
+\subsection{A recurrence state and a finite test}\label{sec:runprofile}
+Introduce the nonnegative variables $u=(x^+,x^-,s,\tau)$ and equations
+\begin{equation}\label{eq:liftedeq}
+ (A+BS)(x^+-x^-)-s-c\tau=0,\qquad (S-1)\tau=0 .
+\end{equation}
+A run has $\tau=1$. Split a signed entry into its positive and negative
+parts and add one to both. Since the initial state is free, pass to
+a common tail on which all eventually zero slacks vanish. Substitute
+zero for these slack variables in~\eqref{eq:liftedeq}, keeping every
+equation. In particular, each affected inequality now holds as an
+equality. Strict inequalities retain their slacks. Guess the set of
+zero slacks, write the resulting system as $P(S)u=0$ with $k$ columns,
+and require every retained coordinate to be positive infinitely often. In this appendix $P(z)$ denotes this equation matrix.
+We will obtain a solution strictly positive on one common tail.
+
+\begin{lemma}[Projection onto the recurrence part]\label{lem:recproj}
+Let $\delta$ be any nonzero maximal-rank minor of $P(z)$, using
+one at rank zero. In polynomial time one can compute rational polynomial
+matrices $R,Z$ of polynomial degree and bit size with
+\begin{equation}\label{eq:runprojection}
+       PR=P,\qquad \delta R=ZP,\qquad R^2=R .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take $R=Z=0$ at rank zero. Otherwise let $d$ be a positive common denominator.
+Lemma~\ref{lem:rowbasis} gives $dP^\top=V\widehat E$ and
+$\widehat E=U(dP^\top)$. Set $E=\widehat E/d$, keeping $U,V$ unchanged.
+Then $P^\top=VE$ and $E=UP^\top=UVE$. Row independence gives $UV=I$.
+Thus
+$P=E^\top V^\top$ and $R=U^\top V^\top$ give $PR=P$ and $R^2=R$.
+If the chosen minor uses rows $J$ and columns $I$ of $P$, then
+$\delta=\det(E_{*,J}^\top)\det(V_{I,*})$. Writing $\Pi_J$ for row
+selection gives
+\[
+ Z=\det(V_{I,*})\,U^\top\operatorname{adj}(E_{*,J}^\top)\Pi_J,
+ \qquad ZP=\delta R .
+\]
+All sizes follow from the row basis and determinant bounds.
+\end{proof}
+
+Set $F=I-R$. On a solution, $w=R(S)u$ satisfies
+$P(S)w=0$, $R(S)w=w$ and $\delta(S)w=0$.
+The other part $F(S)u$ can be replaced by $F(S)f$ for an arbitrary
+sequence $f$, since $PF=0$. The scale row of $F$ vanishes by
+$(z-1)F_{\tau,*}=0$. Put $l_0=\deg\delta$. If $l_0=0$, reject the
+pattern since $w=0$ forces $\tau=0$. Otherwise stack the blocks
+$R,zR,\ldots,z^{l_0-1}R$ vertically into $\mathcal E(z)$. Then
+\[
+ a_j=(\mathcal E(S)u)_j=(w_j,\ldots,w_{j+l_0-1}),\qquad
+ a_{j+1}=Ca_j,\qquad h=k l_0 ,
+\]
+where $C$ is the rational block companion matrix of $\delta$ of
+size $h$. For a solution $v$ write $a(v)=(\mathcal E(S)v)_0$. Zero state
+means $R(S)v=0$.
+
+\paragraph{Certificate.}
+Put $D_*=(k(1+4h)+h)\max(1,\deg P,\deg\mathcal E)$.
+Guess a regular solution $y=\sum_{\rho} y^\rho$ of $P(S)y=0$,
+where $y^\rho_j=\rho^j p_\rho(j)$, with at most $k$ positive
+rates and degrees at most $D_*$. Require each retained coordinate to
+have a positive leading coefficient and discard rates that lead no
+coordinate. The scale has pair $(1,0)$. For real runs these are all
+the requirements. For rational runs require at each rate at least
+one of the following two conditions.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $R(S)y^\rho=0$. We call this a free term.
+\item $\rho$ is an eigenvalue of $C$ and every algebraic conjugate
+$\lambda$ of $\rho$ satisfies $|\lambda|\le\rho$.
+\end{enumerate}
+For a run on some common grid require additionally that every leading
+rate is at least one and that in case \textup{(b)} the minimal
+polynomial is monic integral. Case \textup{(a)} needs no integrality
+condition on the rate. In all cases normalize the positive constant
+scale to one.
+
+The distinction can be seen in $x'=y$, $y'=7x-2y$, $x\ge1$.
+The positive root $-1+2\sqrt2$ has a conjugate of larger modulus.
+Its nonzero recurrence term fails \textup{(b)}. A free term with
+the same rate would be harmless because a polynomial operator can
+enforce the equations after rational approximation.
+
+\subsection{Necessity and the removal of smaller conjugates}\label{sec:phaseproof}
+Lemma~\ref{lem:regular} gives necessity over $\R$. To handle arithmetic
+runs we first protect the recurrence directions that a real
+regularization could lose.
+
+Take a rational run of~\eqref{eq:liftedeq} and pass to a tail on which
+the generalized zero component of $a=a(u)$ has disappeared.
+Then $W=\Span_\R\{C^j a:j\ge0\}$ is rational and $C$ is invertible
+on $W$. For a common-grid run the orbit of $a$ also has a common
+denominator because $\mathcal E$ is a fixed rational matrix polynomial.
+After scaling the orbit into $\Z^h$, its integer span is a finitely
+generated free abelian group preserved by $C$. An integer matrix
+therefore represents $C|_W$ in a lattice basis. Its eigenvalues
+are algebraic integers.
+
+Let $\Pi_\lambda$ be the generalized spectral projector of $C$ at
+$\lambda$, and set $W_\lambda=\Pi_\lambda W_\C$,
+$a_\lambda=\Pi_\lambda a$. For each nonzero $W_\lambda$,
+cyclicity gives the basis
+\[
+       a_\lambda,(C-\lambda I)a_\lambda,\ldots,
+       (C-\lambda I)^{s_\lambda-1}a_\lambda
+\]
+up to the first vanishing power. Write $e_\lambda$ for the functional
+that reads the first coefficient in this basis after projection.
+On $W_\C$ it satisfies $e_\lambda C=\lambda e_\lambda$ and
+$e_\lambda a=1$.
+
+\paragraph{Preserving a generator of each chain.}
+Use a complex copy $v^\omega$ for each distinct phase
+$\omega=\lambda/|\lambda|$ on $W$, always including $v^1=y$ real.
+Impose
+\begin{align*}
+ &y\ge0,\qquad -y\le\Re v^\omega,\Im v^\omega\le y
+                   &&(\omega\ne1),\\
+ &P(\omega S)v^\omega=0,\qquad
+      b^\omega=\mathcal E(\omega S)v^\omega\in W_\C
+                   &&(\text{all }\omega),\\
+ &m_\lambda=e_\lambda b^{\lambda/|\lambda|}\in\R_{\ge0}
+                   &&(W_\lambda\ne0).
+\end{align*}
+The bounds on the real and imaginary parts apply separately, and
+$b^\omega$ abbreviates a polynomial expression in the copies.
+These constraints have the solution $y_j=u_j$,
+$v^\omega_j=\omega^{-j}u_j$, $m_{\lambda,j}=|\lambda|^j$.
+For each additional phase use four nonnegative blocks
+$y\pm\Re v^\omega,y\pm\Im v^\omega$ with each pair summing
+to $2y$. Split complex equations into real and imaginary parts.
+Including the scalar markers costs at most $k(1+4h)+h$ columns.
+On a common tail substitute zero for every eventually zero auxiliary
+coordinate, again retaining the equations. Apply Lemma~\ref{lem:regular}
+and restore these coordinates as zero.
+The new $y$ and all markers are strictly positive on a common tail.
+Shift there and write $(r_i,d_i)$ for the leading pairs of $y$.
+In the common-grid case each original retained coordinate has
+divergent sum, so $r_i\ge1$.
+
+For a nonzero eigenvalue $\lambda$ let $V_\lambda$ be the image under
+$a(\cdot)$ of solutions $v_j=\lambda^j p(j)$ of $P(S)v=0$ with
+degree at most $D_*$ and
+\begin{equation}\label{eq:capmode}
+            (|\lambda|,\deg p_i)\le_{\rm lex}(r_i,d_i)
+                  \quad\text{whenever }p_i\ne0.
+\end{equation}
+Shifting preserves the bounds and $a(Sv)=Ca(v)$, so $V_\lambda$
+is $C$-invariant. Since $(S-\lambda)^{D_*+1}v=0$, its state lies in
+$\ker(C-\lambda I)^{D_*+1}\subseteq\im\Pi_\lambda$ for an eigenvalue,
+and is zero off the spectrum. We claim
+\begin{equation}\label{eq:keepW}
+                            W_\lambda\subseteq V_\lambda .
+\end{equation}
+Indeed the coordinate bounds on $v^\omega$ enforce~\eqref{eq:capmode}
+on every term of $\omega^j v^\omega_j$, since its bases before
+remodulation were positive. The remodulated sequence solves $P(S)$
+and its state at zero is $b^\omega_0$. At the matching phase
+$\Pi_\lambda b^\omega_0$ lies in $V_\lambda\cap W_\lambda$
+and its first chain coefficient is $m_{\lambda,0}>0$.
+Successive powers of $C-\lambda I$ on this vector span $W_\lambda$
+by triangularity. This proves~\eqref{eq:keepW}. In particular a
+chain of length greater than one retains its generator, even if
+several roots have the same modulus.
+
+\paragraph{Removing a state at a slower positive root.}
+The phase $\omega=1$ forces $a(y)\in W$. By spectral projection each $a(y^\rho)$
+therefore belongs to $W_\rho$ or is zero. Discard terms leading no
+coordinate. Suppose $a(y^\rho)\ne0$ and $\rho$ has a conjugate $\lambda$
+with $|\lambda|>\rho$. As $C|_W$ has rational characteristic polynomial,
+$\lambda$ also occurs on $W$. Project a rational basis of $W$ by $\Pi_\lambda$.
+This projector lies in $\Q(\lambda)$ by splitting off the power of
+$z-\lambda$ in the characteristic polynomial. For every projected vector,
+\eqref{eq:keepW} supplies a lift at $\lambda$ subject to~\eqref{eq:capmode}.
+Once the forbidden coefficient positions are fixed, these are linear
+equations over $\Q(\lambda)$. Solvability over $\C$ implies solvability
+over that field.
+
+Transport the solutions by $\lambda\mapsto\rho$, keeping those same zero
+positions. The transported projections span $W_\rho$, so a real combination
+gives a lift $v$ of $a(y^\rho)$. Every nonzero coordinate of $v$ has
+$r_i\ge|\lambda|>\rho$. Replacing $y^\rho$ by $y^\rho-v$ kills its state
+and keeps every leading pair and coefficient. Repeat at all offending
+rates. All remaining nonzero states satisfy \textup{(b)}, including
+integrality for grid runs. The auxiliary phases and $W$ are used only
+in this proof.
+
+For example take $(S^2+2S-7)(u-v-z)=0$, $\alpha=-1+2\sqrt2$ and
+$(u_j,v_j,z_j)=(5^j+2\alpha^j,5^j,\alpha^j)$. Deleting the entire
+$\alpha$ term would erase $z$. Subtracting $(\alpha^j,0,0)$ makes
+$u-v-z$ zero and leaves every leading coefficient intact.
+
+\subsection{Rational realization and eventual signs}\label{sec:signproof}
+Over $\R$ every affine test on the regular solution is itself regular
+and hence eventually zero or of one strict sign. For finitely many tests
+use a common tail on which all retained coordinates are positive.
+For rational runs let $G_1(z),\ldots,G_s(z)$ be any finite family
+of rational polynomial rows. In particular a rational affine test
+on $(x_j,x_{j+1})$ is such a row on~\eqref{eq:liftedeq}, using
+$\tau$ for the constant. We construct a rational solution for which
+each $G_i(S)u$ has constant sign on a tail, allowing zero as a sign.
+Include the retained coordinate rows in the family. Treat every term
+of zero recurrence state as free and all remaining terms by \textup{(b)}.
+
+\paragraph{Terms with nonzero recurrence state.}
+Fix one term $y^\rho_j=\rho^j p(j)$ of type \textup{(b)}.
+For each row $G$ let $q_G$ satisfy
+\[
+          (G(S)y^\rho)_j=\rho^j q_G(j),\qquad
+          q_G(t)=\sum_\nu G_\nu\rho^\nu p(t+\nu).
+\]
+In the equations for $p$ impose the coefficient identities
+$P(S)y^\rho=0$ and preserve every zero coefficient of every $q_G$.
+These are homogeneous linear conditions over $K=\Q(\rho)$.
+Choose a basis over $K$ of their solution space. In its real span
+at the given embedding lies $p$. We can choose a polynomial
+$\widetilde p$ in that basis with coefficients in $K$ arbitrarily
+close to $p$ at the given embedding and simultaneously as small as
+desired at all other embeddings. Indeed the image of $K$ is dense
+in the product of its real and complex coordinates, taking one from
+each complex conjugate pair. In a power basis this follows from the
+invertible real form of the Vandermonde matrix applied to dense
+rational coefficient vectors. Apply this observation to each basis
+coefficient.
+
+Replace the term by the coordinatewise field trace
+\begin{equation}\label{eq:tracechoice}
+     u^\rho_j=\Tr_{K/\Q}(\rho^j\widetilde p(j))
+        =\sum_{\iota:K\hookrightarrow\C}
+                    \iota(\rho)^j\iota(\widetilde p)(j).
+\end{equation}
+It solves the rational equations. If $q_G=0$, its response vanishes
+identically. Otherwise let $d=\deg q_G$ and $a$ be its leading
+coefficient. No conjugate term can have degree above $d$ in this
+response, by the imposed zero equations. All bases have modulus at
+most $\rho$. Make the error at the identity embedding and the sum
+of the absolute leading coefficients at other embeddings together
+less than $|a|/2$. Then $G(S)u^\rho$ has the sign of $a$ on a tail,
+with magnitude bounded below by a positive multiple of $\rho^j j^d$
+and above by another such multiple. Finitely many rows can be treated
+simultaneously. This argument includes ties in modulus. For a
+common-grid certificate, $\rho$ is an algebraic integer, so after
+clearing the fixed denominators of $\widetilde p$ in a power basis,
+all these trace values are integers.
+
+For example, the two conjugates of $\sqrt2$ have equal modulus.
+The trace of $(\sqrt2)^j$ vanishes at every odd index. Weighting by
+$1+\sqrt2/2$ gives
+\[
+ \Tr_{\Q(\sqrt2)/\Q}\big((1+\sqrt2/2)(\sqrt2)^j\big)
+             =2^{1+\lfloor j/2\rfloor},
+\]
+which is positive at every index and satisfies the same recurrence
+$x_{j+2}=2x_j$.
+
+\paragraph{Free terms and tests that vanish.}
+Let $f$ be the sum of the free terms of the original realization.
+Then $F(S)f=f$. First add $f$ unchanged to the trace terms.
+If a row has nonzero response on $y$, its largest responding rate
+still determines its eventual sign by the preceding bounds.
+Distinct original rates cannot cancel at their leading pair. A row
+with zero response vanishes separately on every term.
+
+For a rational run choose a rational $0<\epsilon<1$ below all
+original rates, avoiding the finitely many common zeros of each
+nonzero polynomial row $G F$. Choose $v\in\Q^k$ such that
+$G(\epsilon)F(\epsilon)v\ne0$ simultaneously for these rows.
+This excludes only finitely many proper hyperplanes. Choose rational
+vectors $b_j$ with
+\[
+          \norm{b_j-f_j-\epsilon^j v}_\infty\le\epsilon^{2j}
+\]
+and replace $f$ by $F(S)b$. The change in each response is
+\[
+            \epsilon^j G(\epsilon)F(\epsilon)v+O(\epsilon^{2j}).
+\]
+It is smaller than every nonzero leading response. When the original
+response is zero, this new term fixes its sign if $GF\ne0$. If
+$GF=0$, the response remains identically zero. Applying $F(S)$ does not affect the scale. The trace part gives
+a positive rational constant scale. Divide by this constant, which
+preserves every sign because constants in affine tests were encoded
+using $\tau$. All retained coordinates are eventually positive and
+every test has an eventual sign. Take one common tail, restore deleted
+zero slacks, and recover $x=x^+-x^-$.
+
+For the common-grid problem only positivity of the retained coordinates
+is needed. Their leading rates are at least one, so their positive
+margins on a tail have a common positive lower bound. Round $f_j$
+on one sufficiently fine rational grid and apply $F(S)$. The error
+is uniformly small because $F$ has finitely many fixed coefficients.
+The output and all trace terms have a joint denominator. This proves
+sufficiency in the third case. If the scale was left unnormalized,
+it is now a positive rational constant, so division by it preserves
+the respective arithmetic conclusion.
+
+\subsection{Polynomial bit sizes}\label{sec:shortcert}
+It remains to show that a short certificate exists whenever the
+test succeeds. The approximations in~\eqref{eq:tracechoice} and the
+rounded trajectory are used only for soundness. They need not be
+written by the verifier.
+
+Fix the retained coordinates, their ordered groups of equal leading
+rates, their degrees, the position of rate one and the choice of
+\textup{(a)} or \textup{(b)} where required. At a single rate
+$\rho$ expand the polynomial equations in the time index.
+Set entries above the designated degrees to zero in its own group,
+and all entries in coordinates led by smaller rates to zero.
+Require each designated leading coefficient to be at least one.
+Independent positive rescaling of rate terms permits this normalization.
+In case \textup{(a)} impose $R(S)y^\rho=0$. These are separate
+linear systems of polynomial size with entries in $\Q[\rho]$ of
+polynomial degree and coefficient bit length. The scale constraint
+is simply the leading pair $(1,0)$, followed by a final rescaling.
+
+In case \textup{(b)} choose a positive root of the characteristic
+polynomial of $C$, factor over $\Q$ and check the modulus condition
+on the roots of its irreducible factor. Test integrality of the monic
+factor when requested. Factoring and root isolation are polynomial
+time~\cite{lll,bpr}. A comparison of a complex modulus with a real
+root uses a fixed number of algebraic parameters. The square of the
+modulus is the product of the root and its complex conjugate.
+
+For the other rates, split signs and add slacks. Feasibility in one
+parameter is constant on open intervals cut out by the roots of
+nonzero minors of the coefficient and augmented matrices. Indeed
+ranks, consistency and signs of basic solutions are fixed there.
+Include zero, one and all fixed rates in the cut set for all blocks.
+Each minor has polynomial degree and bit length by determinant
+expansion. There may be exponentially many cuts, but the distance
+between any two distinct ones is at least $2^{-\poly(L)}$ by root
+separation applied to a pair of defining polynomials. Keep rates at
+cuts and choose the required number of ordered dyadic points of
+polynomial bit length in each intervening interval. Above all cuts
+use integers above the root bound.
+
+At each chosen rate take a basic solution in its own number field.
+Ratios of minors, reduction in the power basis and inversion by the
+rational multiplication matrix give polynomial bit lengths. The
+verifier guesses each rate by an irreducible polynomial and an
+isolating interval, and each coefficient by its power-basis
+coordinates. It checks order, linear identities, signs and the
+applicable mode conditions independently. Neither a joint splitting
+field nor a list of all cuts is needed. This completes the
+$\NP$ upper bounds and the proof of Theorem~\ref{thm:infrun}.

@@ -1,0 +1,704 @@
+\section{Polynomial identities and ranking covers}\label{sec:paths}
+\subsection{Displacements and ordinary paths}
+Over either field put $C=A+B$, $y=x'-x$, and $R=\{(x,y):Cx+By\ge c\}$.
+The displacement obstruction of~\cite[Lemma~5.5]{bdg} is the chain
+\begin{equation}\label{eq:disp}
+        Cx+By_0\ge c,\qquad Cy_{i-1}+By_i\ge0
+                   \quad(1\le i\le d).
+\end{equation}
+For a vector polynomial $Y$, write $Y\succeq_{\rm coeff}0$ if all coefficients of all entries are nonnegative.
+
+\begin{proposition}\label{prop:path}
+For $d\ge1$, a ranking of depth at most $d$ exists if and only if~\eqref{eq:disp} is infeasible. Equivalently, there is $Y$ of degree at most $d$ with
+\begin{equation}\label{eq:rank}
+ (C^\top+zB^\top)Y(z)=0,\qquad Y\succeq_{\rm coeff}0,\qquad c^\top Y(0)>0.
+\end{equation}
+A uniform runtime bound $d\ge0$ holds if and only if a polynomial of degree at most $d$ satisfies
+\begin{equation}\label{eq:time}
+ (A^\top+zB^\top)Y(z)=0,\qquad Y\succeq_{\rm coeff}0,\qquad c^\top Y(1)>0 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Here is an operation we will use twice. With $c_0=1$, $c_j\ge0$ for
+$1\le j\le h\le d$, replace
+\[
+ x\ \longmapsto\ x+\sum_{j=1}^h c_j y_{j-1},\qquad
+ y_i\ \longmapsto\ \sum_{j=0}^h c_j y_{i+j}\quad(0\le i\le d-h).
+\]
+The first inequality gains a sum of homogeneous inequalities and all others
+remain homogeneous combinations. If a tuple exists, its first gradient $a$
+satisfies $a^\top y_0\le-1$ and $a^\top y_j\le0$ for $j>0$ by recession.
+Use $h=1$ and large $c_1$. The shorter chain now satisfies the extra guard
+$f_1(x)\le-1$ and its homogeneous copies. The remaining tuple ranks this
+restriction. Iterating leaves an edge ranked by zero functions.
+
+Conversely, apply Farkas' lemma to~\eqref{eq:disp} with multipliers
+$\lambda_0,\ldots,\lambda_d$. Cancellation in $x,y_0,\ldots,y_d$ gives
+exactly the coefficients of~\eqref{eq:rank} for $Y=\sum_i\lambda_i z^i$.
+Normalize $c^\top\lambda_0=1$ and set
+\[
+ f_i(x)=-\lambda_{i-1}^\top Bx+1-c^\top\lambda_i\quad(1\le i\le d).
+\]
+Multiplying the edge inequality by the successive blocks gives
+$\Delta f_1\ge1$, $f_{i-1}(x)+\Delta f_i\ge1$ for $i>1$, and
+$f_d(x)\ge1$. Choose the first nonnegative component.
+For $d+1$ ordinary edges the blocks use $A$ in place of $C$ and
+all right sides are $c$, giving~\eqref{eq:time}. Fixed-length feasibility
+and normalized certificates are rational by linear programming.
+\end{proof}
+
+\subsection{Finite covers by linear ranking functions}\label{sec:cover}
+
+A proof by cases may choose a different affine function at every edge,
+with no prescribed order among the cases. For an affine $f$ write
+\[
+ T_f=\{(x,x'):f(x)\ge0,\ \Delta f(x,x')\ge1\}.
+\]
+Write $P_K=P\cap K^{2n}$ and let $P_K^+$ consist of endpoint pairs of
+nonempty finite paths. A finite cover of $P_K^+$ by relations $T_f$ is
+a linear-ranking-function based disjunctive transition invariant
+(LRF-DTI) in the sense of~\cite[Definition~5.4]{termSurvey}.
+\begin{theorem}[One-step covers]\label{thm:cover}
+For $K=\Q$ or $\R$ the following conditions are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $P_K\subseteq\bigcup_{i=1}^k T_{g_i}$ for finitely many affine functions.
+\item $P_K$ has a finite-depth \MPR{}.
+\item $P_K^+$ admits an LRF-DTI.
+\end{enumerate}
+For $k\ge1$ in \textup{(i)}, depth at most $3^k$ suffices in
+\textup{(ii)}. This holds even if the covering functions have real
+coefficients. The tuple in \textup{(ii)} can be taken rational.
+\end{theorem}
+Only the first edge carries the constant $c$. This is why the next
+lemma fixes the first coefficient.
+
+\begin{lemma}[Signs on a shorter sequence]\label{lem:filter}
+Let $m\ge2$ and let $s_0,\ldots,s_{3m-3}$ be real.
+There are coefficients $c_0=1$, $c_j\ge0$ for $1\le j\le2m-2$
+such that
+\[
+                 t_i=\sum_{j=0}^{2m-2}c_j s_{i+j}\qquad(0\le i<m)
+\]
+consists of a prefix of one strict sign followed by zeros. Either part
+may be empty. The coefficients can be chosen rational for rational data.
+\end{lemma}
+\begin{proof}
+Let $w_j=(s_j,\ldots,s_{j+m-1})$ for $0\le j\le2m-2$.
+If their cone meets either strict constant-sign orthant, add a small
+positive multiple of $w_0$ and normalize its coefficient to one.
+Otherwise, separating from each orthant gives nonzero polynomials $a,b$
+of degree $<m$ with nonnegative coefficients and
+$a(S)s\ge0\ge b(S)s$ through index $2m-2$, where $S$ is forward shift.
+Applying the other operator to each inequality gives $(ab)(S)s=0$
+through index $m-1$. Write $ab=z^\ell p$ with $p(0)>0$. Then
+$v=p(S)s$ vanishes on $[\ell,\ell+m-1]$. Use
+\[
+ c(z)=\frac{p(z)}{p(0)}\sum_{j=0}^{\ell}M^j z^j .
+\]
+If $q<\ell$ is the last nonzero index before that block, the leading
+term at $i\le q$ has sign $v_q$ and later outputs vanish. If no $q$
+exists all outputs vanish. A large integer $M$ suffices. The separating
+vectors or strict combinations can be rational for rational input by LP.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cover}]
+If $D_K>3^k$, start with $3^k+1$ displacements in~\eqref{eq:disp}.
+For each covering gradient $a_i$, apply Lemma~\ref{lem:filter} to
+$(a_i^\top y_j)_j$ and use its coefficients in the chain operation.
+Earlier sign properties persist since a zero has only zeros after it
+and $c_0=1$. Each round sends $3m-2$ entries to $m$, leaving two,
+$z_0,z_1$, and a source $x_*$. Thus $(x_*+t z_0,z_0+t z_1)\in R$
+for $t\ge0$. If $a_i^\top z_0<0$, the function is negative at the
+source for large $t$. Otherwise $a_i^\top z_1\ge0$ and it cannot
+decrease. One $t$ defeats the entire cover. Even with real gradients,
+the uncovered real edge gives a rational one by density and closedness
+of the finite union.
+
+Conversely, choose a phase on each edge of a nonempty path. The component of
+least chosen index decreases on every edge. It is nonnegative at a
+source where chosen, hence at the start. This covers $P_K^+$, which contains $P_K$.
+\end{proof}
+
+\begin{corollary}\label{cor:covercomplex}
+Deciding whether a finite one-step cover by linear ranking functions
+exists, or whether an LRF-DTI exists, is $\coNP$-complete over either
+field. Both problems are in $\PT$ in fixed dimension and for
+explicit deterministic affine updates.
+\end{corollary}
+\begin{proof}
+Apply Theorems~\ref{thm:results} and~\ref{thm:cover}.
+\end{proof}
+
+The field assumption matters. Over the integers $0\le x\le1$,
+$x'=1-x$ has a two-cycle. Its two edges are covered by
+$T_x$ and $T_{-x}$, as in~\cite[Section~5.9]{termSurvey}.
+Over the fields the fixed point $1/2$ rules out such a cover.
+
+\section{A criterion for an unspecified degree}\label{sec:criterion}
+Clear denominators in each input row by a positive multiplier $d_i$.
+Replacing $Y_i$ by $Y_i/d_i$ preserves both identities, objectives,
+support and degree. Write the resulting pencil as $L_0+zL_1$. Temporarily fix a nonempty support $J$ of polynomial entries, deleting the other columns and the corresponding entries of $c$. Put $s=|J|$. Under the change of variables
+\begin{equation}\label{eq:bern}
+ t=\frac{z}{1+z},\qquad L(t)=(1-t)L_0+tL_1,\qquad
+ F(t)=(1-t)^dY\left(\frac{t}{1-t}\right),
+\end{equation}
+the identity becomes $LF=0$. The coefficients of $F$ in the degree-$d$ Bernstein basis $B_{d,i}(t)=\binom di t^i(1-t)^{d-i}$ are the coefficients of $Y$ divided by the corresponding binomial coefficients. Hence each supported coordinate is strictly positive throughout $(0,1)$. The objectives become $c^\top F(0)>0$ and $c^\top F(1/2)>0$ respectively.
+
+\subsection{Removing accidental rank drops}
+Select $r$ original rows of $L$ forming a basis over $\Q(t)$ and stack them as $D(t)$. Here $r$ is the generic row rank. If $r=s$ no certificate exists on this support. Otherwise set
+\[
+ a=\det(DD^\top),\qquad
+ N=aI-D^\top\operatorname{adj}(DD^\top)D .
+\]
+When $r=0$, take $a=1$, $N=I$. Let $g$ be a greatest common divisor of the entries of $N$, and write $K=N/g$, $h=a/g$, $Q=hI-K$.
+
+\begin{lemma}\label{lem:saturate}
+We may choose signs so that $h$ is a polynomial positive on the entire real line. At every real $t$,
+\[
+ LK=0,\quad \im K(t)=\ker Q(t),\quad \rank Q(t)=r .
+\]
+The values at $t$ of polynomial solutions of $LF=0$ over $\R$ are exactly $\im K(t)$.
+\end{lemma}
+\begin{proof}
+At generic points $N/a$ is the orthogonal projector onto the kernel. Thus $\operatorname{tr}N=(s-r)a$ and $K^2=hK$ as identities. The trace gives $g\mid a$. At a real zero of $h$, symmetry and $K^2=0$ would make every entry of $K$ vanish, contradicting coprimality over $\Q$ by the univariate B\'ezout identity. Choose the sign of $g$ so $h>0$. The projector $K/h$ has trace $s-r$ everywhere. The identity $KF=hF$ holds generically for every polynomial solution, hence everywhere. Conversely $K(t)v/h(t_0)$ realizes any $v\in\im K(t_0)$ at $t_0$.
+\end{proof}
+
+\begin{example}[Two distinct boundary errors]\label{ex:errors}
+For $x'=x-1$ represented by opposite rows, the runtime pencil is $(1-z,z-1)$ with $c=(1,-1)^\top$. At $z=1$ its pointwise kernel contains $(2,1)^\top$. Polynomial solutions have equal entries, so the objective vanishes. The extended projector removes this spurious direction.
+
+A second obstruction persists at constant rank. For $x'=x+1,\ x'\ge0$ order the rows as $x'-x\ge1,\ x'\ge0,\ x-x'\ge-1$. Then the transformed ranking pencil is $(t,1,-t)$ with $c=(1,0,-1)^\top$. The vector $e_1$ is an extendible kernel value at zero. However every nonnegative kernel vector for $t>0$ satisfies $v_1-v_3=-v_2/t\le0$. A test at zero alone gives the wrong answer.
+\end{example}
+
+\subsection{Local feasibility and the objective}
+Set
+\[
+ P_t=\{v\in\R^s:v\ge0,\ Q(t)v=0,\ \ones^\top v=1\},
+ \qquad \phi(t)=\max_{v\in P_t}c^\top v .
+\]
+An empty fiber fails an objective test. A fiber that stays empty just to the right of zero fails the limit test.
+
+\begin{theorem}[Polynomial kernel criterion]\label{thm:local}
+Assume $r<s$. There is a certificate of some finite degree with support exactly $J$ if and only if both of the following conditions hold.
+\begin{enumerate}[label=\textup{(\Roman*)}]
+\item Every $P_t$ for $0<t<1$ contains a vector positive in every coordinate.
+\item In the ranking problem $\lim_{t\downarrow0}\phi(t)>0$. In the runtime problem $\phi(1/2)>0$.
+\end{enumerate}
+If the input rows have integer entries of bit length at most $b$ after positive row scaling, the degree may be chosen at most $2^{\poly(n,b,\log(m+1))}$. For fixed $n$ it may be chosen at most $2^{O_n(b+\log(m+1))}$.
+\end{theorem}
+\begin{proof}[Necessity]
+Normalize $F$ by its coordinate sum. Lemma~\ref{lem:saturate} gives (I).
+At the required point the sum is nonzero and the normalized objective
+is positive. The limit in (II) exists since the optimum is bounded and
+piecewise rational by LP bases.
+\end{proof}
+
+\subsection{From local solutions to one polynomial}\label{sec:patch}
+Let $H$ denote a bound of the form in Theorem~\ref{thm:local}.
+It can absorb a fixed number of products and powers of degree $\poly(n)$.
+Write $\eta(t)=\max_{v\in P_t}\min_i v_i$.
+
+\begin{lemma}[Uniform estimates]\label{lem:height}
+After a common integral normalization, $K,h,Q$ have degree $O(n)$ and
+height at most $H$. For each fixed basis of either linear program,
+the basic coordinates and objective value are rational functions of
+$t$ wherever the basis is nonsingular. On nonempty fibers the optima
+$\phi$ and $\eta$ are piecewise rational. Each numerator and denominator
+has degree $\poly(n)$ and height at most $H$. The same bounds hold
+for the individual feasibility, comparison and derivative tests.
+\end{lemma}
+\begin{proof}
+Gram entries sum at most $m$ products. An order-$l$ determinant of entries
+of degree $d$ and height $B$ has height at most $l!(d+1)^l B^l$.
+Cancelling a primitive factor costs only a polynomial power by expanding
+over its roots and using the root bound. For $\eta$ write
+$v=w+\eta\ones$, $w,\eta\ge0$. Both LPs use at most $r+1\le n+1$
+independent equations. Cramer's rule, substitution in the remaining
+rows, cross multiplication and differentiation give the claimed bounds.
+Partition the parameter interval at the zeros of the nonzero basis
+determinants, feasibility tests and pairwise comparisons. On each
+open piece with nonempty fibers a single optimal basis suffices for
+each program. At a cut point use a basis valid there.
+\end{proof}
+
+Basis changes can occur in the interior. For $0<t<1$, the pencil
+$L(t)=(1-t,-t)$ has $P_t=\{(t,1-t)\}$, so $\eta(t)=\min(t,1-t)$.
+For $L(t)=(1-t,-t,-(1-t))$, the endpoints of $P_t$ are
+$(t,1-t,0)$ and $(1/2,0,1/2)$. With $c=(2,-1,-2)^\top$ this gives
+$\phi(t)=\max(3t-1,0)$.
+
+Two consequences will be used throughout. All nonzero tests have stable
+sign on open endpoint intervals of length $H^{-1}$ by factoring out their
+first power in $t$ or $1-t$. Also a continuous positive optimum on a
+closed interior interval with rational endpoints of height $\le H$ is
+at least $H^{-1}$ after enlargement. Indeed, after cancellation it suffices
+to check piece boundaries, critical points and constant pieces. At a test
+root $\alpha$, a nonzero polynomial value has modulus at least $H^{-1}$ by
+taking the integral resultant with the primitive minimal polynomial and
+bounding all other factors by the root bound. Denominators are at most
+$H$. The same argument bounds $\min_{[0,1]}h$ from below~\cite{bpr}.
+
+\paragraph{Endpoints.}
+Assume (I)--(II). Near zero take fixed optimal bases $v_+,v_c$ for
+$\eta,\phi$. Use $v_c+t v_+$ for ranking and $v_+$ for runtime.
+The vector is bounded, strictly positive for small $t>0$ and in the
+kernel. Clear the at most two basis determinants, cancelling powers of
+$t$ first and taking the denominator positive at zero. The result $p^0$
+satisfies $Lp^0=0$ identically and preserves the strict ranking objective.
+Use $v_+$ alone near one to get $p^1$. In the respective local variable
+each entry has the form $\sum_{j=a}^D c_j t^j$, $c_a>0$, for a common
+$D=\poly(n)$ also covering $K$. The height bounds let us choose
+$\rho=2^{-j}<1/10$, $2^j\le H$, with
+\begin{equation}\label{eq:endtol}
+ \sum_{j>a}|c_j/c_a|(3\rho)^{j-a}\le 1/2
+\end{equation}
+for every entry at either end.
+
+\paragraph{One grid.}
+On $[\rho,1-\rho]$ we have $\eta\ge H^{-1}$. Indeed $\eta$ is continuous
+by compactness for the upper limit and by projecting a positive optimizer
+with $K/h$ and renormalizing for the lower limit. Use a uniform dyadic
+grid on $[0,1]$ containing $\rho$. At nodes $u\le\rho$ set $p_u=p^0$,
+and at $u\ge1-\rho$ use $p^1$. At every other node choose an optimizer
+$v(u)$ of $\eta(u)$ and set $p_u(t)=K(t)v(u)$, so $p_u(u)=h(u)v(u)$.
+For runtime at $1/2$ use a $\phi$-optimizer mixed with a small
+positive fraction of $v(1/2)$ so that both
+coordinates and objective have margin $H^{-1}$. This is possible by the
+height bound and $|c^\top v|\le\|c\|_\infty$.
+
+Choose the mesh at most $\rho/2$ and sufficiently small that each interior
+node polynomial keeps half its margin up to either neighbor. Derivatives
+are bounded by $H$, so inverse mesh at most an enlarged $H$ suffices.
+Interpolate linearly in $u$ between adjacent polynomials.
+For local distance $t\in[\rho/2,3\rho]$ from either endpoint,
+\eqref{eq:endtol} bounds its endpoint entry below by
+$c_a(\rho/2)^a/2\ge H^{-1}$ after enlargement. Thus
+\begin{equation}\label{eq:family}
+ Lp_u=0,\quad p_u(t)=\sum_{i=0}^D B_{D,i}(t)b_i(u),\qquad
+ p_u(u)\ge H^{-1}\ones\quad(\rho/2\le u\le1-\rho/2).
+\end{equation}
+Here $b_i$ and their Lipschitz constants are bounded by $H$ by change
+of basis and the mesh bound.
+
+\begin{lemma}[Averaging]\label{lem:bern}\label{sec:average}
+For sufficiently large $N\le H$ after enlargement,
+$F_N(t)=\sum_{k=0}^N B_{N,k}(t)p_{k/N}(t)$ has nonnegative Bernstein
+coefficients in degree $M=N+D$, full support and the required objective.
+\end{lemma}
+\begin{proof}
+For $\xi=l/M$ the product rule gives
+\begin{equation}\label{eq:hyp}
+ \beta_l=\sum_i\frac{\binom Di\binom N{l-i}}{\binom Ml}
+                  b_i((l-i)/N),\qquad
+ \|\beta_l-p_\xi(\xi)\|_\infty\le HD/N+HD(D-1)/M ,
+\end{equation}
+summing over valid indices. Replacing the argument by $\xi$ costs
+$HD/N$. The weights count successes in $D$ draws without replacement
+from $M$ objects with $l$ successes. Sampling with replacement gives
+$B_{D,i}(\xi)$ and differs only on a collision, of probability at most
+$\binom D2/M$. This proves the estimate and strict positivity in the
+middle band for large $N$.
+
+For $\xi<\rho/2$ take $D/N<\rho/2$. All terms then use $p^0$, so each
+entry is just its elevated coefficient $\sum_{j=a}^D c_j(l)_j/(M)_j$
+with falling factorials. It is zero for $l<a$. Otherwise the absolute
+tail relative to the leading term is at most
+$\sum_{j>a}|c_j/c_a|\xi^{j-a}\le1/2$. Reflect at the other end.
+Finally $F_N(0)=p^0(0)$ and the runtime objective at $1/2$ has error
+at most $\|c\|_1 H/(2\sqrt N)$ by binomial variance and Lipschitz
+continuity. All required choices are polynomial in the previous $H$.
+\end{proof}
+
+\begin{proof}[Sufficiency in Theorem~\ref{thm:local}]
+Each summand is in the kernel. Inverting~\eqref{eq:bern} gives coefficients
+$\binom Ml\beta_l$. Rational feasibility at this degree preserves the
+objective and positive coefficient sum in each coordinate.
+\end{proof}
+
+\subsection{Deciding without enumerating supports}\label{sec:decision}
+\begin{theorem}\label{thm:upper}
+Finite depth and constant runtime over either field belong to $\coNP$, and to $\PT$ in fixed dimension
+or for explicit deterministic affine updates.
+\end{theorem}
+\begin{proof}
+Start with all columns and recompute the projector after each deletion.
+Empty support or full column rank rejects. By separation, failure of (I)
+has a witness
+\begin{equation}\label{eq:sep}
+ 0<t<1,\qquad d\ge0,\quad\ones^\top d=1,\quad K(t)^\top d=0 .
+\end{equation}
+A certificate padded with zeros belongs at $t$ to $\im K(t)$, so its
+entries with $d_i>0$ vanish there. Every nonzero entry is positive
+throughout the interior. Thus any index with $d_i>0$ can be deleted. If (I) holds, (II) decides by
+Theorem~\ref{thm:local}. Failure of (II) excludes even smaller supports
+by normalization, independently of (I).
+
+A negative certificate gives at most $m$ deletions. A basic solution
+of~\eqref{eq:sep} uses minors of order at most $m$ with polynomial
+degree and bit size. Thus $t$ may be a test root or a rational sample
+between consecutive roots, with polynomial encoding by pairwise root
+separation~\cite{bpr}. Verify in one algebraic extension per step.
+Projectors use polynomial matrix operations and univariate gcds.
+
+For runtime check the final LP at $1/2$. For ranking the determinant
+bounds give a polynomial-bit dyadic point in the initial sign interval
+for all rank, feasibility and comparison tests. Solve there, rejecting
+infeasibility, and select an optimal vertex by successive minimizations.
+Extend its positive columns to a basis on independent rows. The fixed
+signs keep this basis optimal down to zero, where the lowest powers
+give the objective limit. The verifier never needs a proof of (I).
+
+For fixed $n$ enumerate the $m^{O(n)}$ bases for $\eta$ and check
+positivity at roots and between them, solving~\eqref{eq:sep} at a
+failure~\cite{adler}. For $x'=Tx+b$ the opposite update rows survive
+every deletion since their pair has a constant positive dependence.
+Off the roots of $\det(zI-T)$ for runtime or $\det(zI-(T-I))$ for
+ranking, choose positive guard weights, solve for signed update weights
+and add a common offset in each pair. This gives (I) at a full-rank
+point. Only the at most $n$ positive roots need algebraic LP tests.
+\end{proof}
+
+\section{Integer rankings and uniform runtime}\label{sec:hard}
+\subsection{Lower bounds from a cone of transitions}
+
+\begin{lemma}[Paths in a cone]\label{lem:cone}
+Let $\mathcal H$ be a rational polyhedral cone of pairs $(X,Y)$ with a coordinate $h$ satisfying $h(Y)\ge h(X)\ge0$, and let $R=\mathcal H\cap\{h(X)\ge1\}$ be nonempty. For $P=\{(X,X'):(X,X'-X)\in R\}$ we have
+\[
+              D_{\Q}(P)=D_{\R}(P)=D_{\Z}(P)=T_{\Q}(R).
+\]
+\end{lemma}
+\begin{proof}
+Since $\rec R=\mathcal H$, a displacement chain consists of an $R$-edge
+followed by cone edges. Monotonicity of $h$ makes this exactly an $R$-path.
+For integer depth, clear denominators of the whole path by a common positive
+factor. The first edge becomes integral, and every later integral cone
+edge is a recession direction of the integer hull by addition and
+interpolation. The displacement change is unimodular. Apply
+Proposition~\ref{prop:path} to the hull and the depth-preserving
+transfer~\cite[Corollary~5.4]{bg}. Restriction gives the reverse bound.
+\end{proof}
+
+\begin{theorem}\label{thm:lower}
+Finite depth in all three domains and constant runtime over either field
+are $\coNP$-hard.
+\end{theorem}
+\begin{proof}
+Use $R$ from Proposition~\ref{prop:gap-hardness}. A yes instance has
+an infinite integral path. On a no instance all real lengths are
+bounded. This proves the runtime lower bounds directly.
+The cone in Section~\ref{sec:boolean} satisfies
+$h'=h+q\ge h\ge0$. Apply Lemma~\ref{lem:cone} to turn finiteness
+of the runtime of $R$ into finiteness of the depth of the
+displacement loop $P$ in all three domains. If $R$ is empty,
+the empty loop also has finite depth.
+\end{proof}
+
+\subsection{One small set of generators}\label{sec:integer}
+Write $P_I=\conv(P\cap\Z^{2n})$. The integer depth equals the field depth
+of $P_I$ by~\cite[Corollary~5.4]{bg}.
+
+\begin{lemma}\label{lem:small}
+For nonempty $P_I$ we have $P_I=\conv V+\rec P$ for finitely many integer
+edges of polynomial bit length, or $O_n(L)$ bits for fixed $n$.
+For each nonempty member of $\{P_I,P\}$ one can retain at most $2n+1$ point generators
+and the recession cone without changing depth.
+\end{lemma}
+\begin{proof}
+Take small rational point generators and integral rays for $P$, including
+both signs of lineality, by minor bounds~\cite{schrijver}. In an integer
+edge use at most $2n$ rays by conic Carath\'eodory. Subtract integer
+parts of their coefficients. The remaining integer edge lies in a box
+of the stated bit size. Take all such points as $V$. Conversely,
+interpolating between floors and ceilings adds every nonnegative real
+combination of these rays to the hull.
+
+In~\eqref{eq:disp} only the first edge uses the bounded part, hence at
+most $2n+1$ points. For finite depth $d>1$ retain those of a chain with
+parameter $d-1$. For infinite depth a fixed list works for unbounded
+lengths by finiteness. Restriction cannot increase depth, and at depth
+one any point suffices.
+\end{proof}
+
+\begin{theorem}\label{thm:integer}
+The unrestricted-depth problem over $\Z$ belongs to $\coNP$. For fixed dimension it belongs to $\PT$, and the degree bounds of Theorem~\ref{thm:local} give the depth bounds of Theorem~\ref{thm:results} also over $\Z$.
+\end{theorem}
+\begin{proof}
+To certify infinite depth guess the integer edges $p_i$ of
+Lemma~\ref{lem:small} and use Theorem~\ref{thm:upper} on the small relation
+\[
+ \beta\ge0,\quad\ones^\top\beta=1,\quad\beta'=\beta,\qquad
+ (x,x')-\sum_i\beta_i p_i\in\rec P .
+\]
+The auxiliary displacement and its homogeneous successors are zero,
+so chains project and lift exactly for the chosen generators.
+For the size bound, dualizing the homogenized generators gives rows
+by minors of order at most $2n+1$. Row bit lengths and the logarithm
+of the number of distinct rows thus obey the same bit estimates.
+Apply Theorem~\ref{thm:local}. In fixed dimension compute the integer
+hull inside the box~\cite{how}, add back $\rec P$ if nonempty and use
+the fixed-dimensional test.
+\end{proof}
+
+\subsection{Uniform runtime over the integers}\label{sec:inttime}
+
+Convexifying single edges can introduce arbitrarily long paths that have no integral realization. We instead retain a finite alphabet of right-hand sides. The main point is to bound the arithmetic information needed to join consecutive edges, even if their coordinates are unbounded.
+
+\begin{theorem}[Integer finiteness]\label{thm:inttime}
+Deciding $T_{\Z}<\infty$ is $\PSPACE$-complete. Hardness holds for some fixed state dimension and fixed number of inequalities, even for bounded transition polyhedra. If finite, $T_{\Z}\le2^{\poly(L)}$, and for fixed $n$ the bound is $2^{O_n(L)}$.
+\end{theorem}
+
+\subsubsection{Bounded slacks in a long path}
+Clear row denominators and put $M(z)=A+zB$. Let $J$ be the union of
+supports of $Y\succeq_{\rm coeff}0$ with $Y^\top M=0$. Membership of
+$i$ is just~\eqref{eq:time} with $c=e_i$, decidable in polynomial space.
+Adding witnesses realizes the union.
+
+\begin{lemma}[Central slacks]\label{lem:slacks}
+There are integers $D_0,U_0\le 2^{\poly(L)}$, bounded by $2^{O_n(L)}$ for fixed $n$, with the following properties.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item After discarding $D_0$ edges at each end of any path, every remaining slack on $J$ lies in $[0,U_0]$.
+\item For any fixed length, every integer path satisfying just the inequalities on $J$ can be changed to an integer path of that length satisfying all rows.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+If $J\ne\varnothing$, (I) holds there. At $1/2$ let
+$\epsilon=\eta(1/2)/2>0$ as in Section~\ref{sec:patch}. By
+Lemma~\ref{lem:height} this rational has polynomial bit length, or
+$O_n(L)$ at fixed $n$. For each $i\in J$ the runtime objective
+$e_i-\epsilon\ones$ passes (II). By Theorem~\ref{thm:local} take a witness
+$\sum_{a=0}^{D_0}\lambda_a z^a$ of total mass one, padding with zeros.
+Some $(\lambda_b)_i\ge\epsilon/(D_0+1)$. In any window the slacks
+$s_j=Ax_j+Bx_{j+1}-c$ satisfy
+\[
+ 0\le\sum_a\lambda_a^\top s_{j+a}=-\sum_a\lambda_a^\top c
+ \le\|c\|_\infty .
+\]
+Align $b$ with each retained edge, giving
+$U_0=\lceil(D_0+1)\|c\|_\infty/\epsilon\rceil$.
+
+For (b) stack all homogeneous constraints as $Gx\ge0$. For an occurrence
+outside $J$, $Gx\ge e_{\rm occurrence}$ is feasible. Otherwise Farkas
+multipliers packed as in Proposition~\ref{prop:path} put the row in $J$.
+Sum such rational paths, clear denominators and add a sufficiently
+large integral multiple to the given path. This also handles empty $J$.
+\end{proof}
+
+\subsubsection{One modulus for every finite prefix}
+Keep only rows in $J$, set $s=|J|$ and write $\sigma$ for forward shift.
+We first factor $M$ over $\Q[z]$. The same factorization will separate
+the recurrence part of an infinite execution in Appendix~\ref{sec:infinite}.
+
+\begin{lemma}[A polynomial row basis]\label{lem:rowbasis}
+For an integral $s\times n$ pencil $M$ of generic rank $r$ one can compute matrices
+\[
+ E=UM,\qquad M=VE,\qquad
+ E\in\Z[z]^{r\times n},\quad U\in\Z[z]^{r\times s},
+ \quad V\in\Q[z]^{s\times r},
+\]
+where $E$ has independent rows over $\Q(z)$, $\deg E,\deg V\le1$ and $\deg U\le n$. The computation is polynomial time. Coefficients have polynomial bit length and $O_n(L)$ bits for fixed $n$.
+\end{lemma}
+\begin{proof}
+Let $W_d$ be the constant rows $fM$ attainable with $\deg f\le d$.
+Splitting off $f(0)$ gives
+\[
+ W_{-1}=0,\qquad W_d=\{aA:a\in\Q^{1\times s},\ aB\in W_{d-1}\}.
+\]
+These nested spaces stabilize by $d=n$ since equality persists. Begin
+$E$ with a basis of $W_n$ and append rows of $M$ whose slopes form a
+basis of the row space of $B$ modulo $W_n$. Independence of the leading
+vectors implies polynomial row independence. Subtracting combinations
+of the appended rows and $z$ times constant rows cancels each original
+slope, leaving a constant in $W_n$. This gives $V$ and also $UV=I$.
+
+For $U$ solve directly for degree-$n$ multipliers annihilating all
+positive powers of $fM$. There are at most $n(n+1)$ equations. Clearing
+a pivot determinant gives integral nullspace generators with at most
+$n(n+1)+1$ entries each. Select independent constant images and solve
+for $V$ in dimension at most $n$. Minor bounds give both bit estimates.
+\end{proof}
+
+\begin{lemma}[Finite integer lifting]\label{lem:modulus}
+Let $P_0=I_s-VU$ for the matrices of Lemma~\ref{lem:rowbasis}. Choose any nonzero maximal minor of $E$ and let $C$ be the positive gcd of its coefficients. For rank zero take $C=1$. Suppose an infinite word $b_j\in\Z^s$ satisfies
+\begin{equation}\label{eq:res}
+ P_0(\sigma)b=0,\qquad
+ A r_j+B r_{j+1}\equiv b_j\pmod C\quad(j\ge0)
+\end{equation}
+for some sequence of residues $r_j\in(\Z/C\Z)^n$. Then for each $\ell$ there are integer $x_0,\ldots,x_\ell$ with $Ax_j+Bx_{j+1}=b_j$ for $0\le j<\ell$. Conversely any finite integer realization satisfies the residue tests and every identity whose window fits. The modulus has polynomial bit length and $O_n(L)$ bits in fixed dimension.
+\end{lemma}
+\begin{proof}
+Necessity follows from $P_0M=0$. The determinant bound gives the size of
+$C$, and at rank zero $b=0$. Otherwise write $\det E_I=Cp$ for the
+chosen column set $I$. The primitive polynomial $p$ maps integer inputs
+onto every finite output block under $\sigma$. Indeed its first $a$
+shifts $p,zp,\ldots,z^{a-1}p$ remain independent modulo every prime,
+so the image has index one by Smith normal form.
+
+Lift residues arbitrarily to $\widehat r$ and put
+$d=(b-M(\sigma)\widehat r)/C$. This word is integral and $d=VU d$,
+with polynomial operators evaluated at $\sigma$. Choose integral $w$
+with $p w=Ud$ through time $\ell$, and set
+$y_I=\operatorname{adj}(E_I)w$, $y_{\bar I}=0$. Then $Ey=C Ud$
+through $\ell$, so $My=VEy=Cd$ through $\ell-1$ since $\deg V\le1$.
+Thus $\widehat r+y$ realizes the requested prefix.
+\end{proof}
+
+\begin{proof}[Upper bound in Theorem~\ref{thm:inttime}]
+For $J=\varnothing$, Lemma~\ref{lem:slacks}(b) gives every length.
+Otherwise take the alphabet
+$\mathcal B=(c+[0,U_0]^s)\cap\Z^s\cap\im[\,A\ B\,]$.
+At most $2n$ coordinate projections distinguish points in that image,
+so $|\mathcal B|\le(U_0+1)^{2n}$. With $a=n+1\ge\deg P_0$ take vertices
+\[
+ (r_j,b_j,\ldots,b_{j+a-1})\in(\Z/C\Z)^n\times\mathcal B^a,
+ \qquad S=C^n(U_0+1)^{2na}.
+\]
+An edge shifts the window, guesses the new letter and residue, and
+checks~\eqref{eq:res} at $j$. A path of length $2D_0+a+S$ gives after
+trimming $S+1$ vertices, hence a cycle. Conversely repeat a cycle,
+lift any finite prefix by Lemma~\ref{lem:modulus} and restore omitted
+rows by Lemma~\ref{lem:slacks}. This proves the cutoff. A vertex and a
+counter to $S$ use polynomial space, even with a larger effective
+upper bound on $U_0$. Guess a nonempty return walk and use
+$\mathsf{NPSPACE}=\PSPACE$ and closure under complement.
+\end{proof}
+
+For example $2x+2x'=1$ fails modulo two. Conversely $4x'-x=1$
+lifts backwards to every finite length but all real orbits converge
+to $1/3$. A cycle need not give one infinite integer execution.
+
+\begin{proof}[Hardness in Theorem~\ref{thm:inttime}]
+Use the bounded simulation of~\cite[Theorem~4]{cycles}. Fix a deterministic
+polynomial-space decider for a $\PSPACE$-complete language. Encode the
+two sides of the tape in base $b$ with blank zero, nearest digit lowest,
+$0\le L,R<b^s$ for a sufficient polynomial space bound $s$. Retain control
+$q$, scanned digit $a$ and a counter $0\le h\le H=1+|Q|b^{2s+1}$. Each
+ordinary step requires positive count and decrements it. Acceptance resets
+to the full input configuration with count $H$. Rejection has no successor.
+
+Impose the boxes, divisions and selector encoding at both endpoints.
+Use $L=bL_0+\ell$, $R=bR_0+r$, $L_0,R_0\ge0$ and digits in $[0,b-1]$. A right move writing $c$ uses
+$L'=bL+c$, $R'=R_0$, $a'=r$, and a left move is symmetric. A stationary
+move keeps both sides and sets $a'=c$. Encode $(q,a,\ell,r)$ by one selector per possible
+tuple, each in $[0,1]$, summing to one and reproducing the tuple by
+weighted sum. For each instruction row $f\le0$ impose
+$f\le B_f(1-\delta)$ with its source selector $\delta$ and a box bound
+$B_f$ on violations. Use an inconsistent active row for rejection and
+replace strict integral bounds by weak ones. Integer selectors and
+quotients are unique, so the fixed-size system is bounded and deterministic
+on integers with polynomial-bit data.
+
+An infinite path must reset and thereafter simulate the actual computation.
+Conversely acceptance repeats since a halting computation cannot repeat
+a configuration and $H$ suffices. On a finite graph this is unbounded
+runtime. Complementing gives the claim.
+\end{proof}
+
+\section{Sharp bounds and the joint spectrum}\label{sec:sharp}
+\begin{theorem}\label{thm:sharp}
+For rational $a\ge1$, $b\ge0$, consider
+\begin{equation}\label{eq:pairs}
+ y\ge1,\quad 0\le x\le by,\qquad (x',y')=(ax-y,ay).
+\end{equation}
+Over either field $D=\lfloor(a-1)b\rfloor+1$ and $T=\lfloor ab\rfloor+1$.
+For $a=2$, $b=M$ a positive integer, all three domains have
+$(D,T)=(M+1,2M+1)$.
+\end{theorem}
+\begin{proof}
+Each step subtracts $1/a$ from $x/y$. Starting at $(b,1)$ is optimal,
+including the last step with legal source. The displacement update uses
+$g=a-1$ in place of $a$. For $g>0$ the $k$ homogeneous sources
+of~\eqref{eq:disp} have ratios $x/y-j/g$, $1\le j\le k$, feasible
+exactly when $k\le gb$. For $g=0$ even the first displacement $(-y,0)$
+fails. At $(a,b)=(2,M)$ the optimal path is integral and the graph is
+integral since the guard is the segment with endpoints $(0,1),(M,1)$
+plus the cone on those points. Apply integer-hull transfer.
+
+An explicit optimal tuple is
+\[
+             f_j=(M+1)x-M(M+1-j)y,\qquad 1\le j\le M+1.
+\]
+The last entry is nonnegative. The first nonnegative entry and every earlier entry are at most $My$, since adjacent entries differ by $My$ and $f_1\le My$. Hence each of their differences is $(M+1)y-f_j\ge y\ge1$.
+\end{proof}
+
+\paragraph{Dual witnesses of minimum degree.}
+Write $g=1$ for~\eqref{eq:rank} and $g=2$ for~\eqref{eq:time}. Put $N=gM+1$. In the order $x\ge0,\ My-x\ge0,\ y\ge1$ let the guard multipliers be $L_x,U_x,V_y$. Use signed multipliers $D_x,D_y$ for $x'-2x+y=0,\ y'-2y=0$. The two kernel equations are
+\[
+ L_x-U_x+(z-g)D_x=0,\qquad
+ MU_x+V_y+D_x+(z-g)D_y=0 .
+\]
+They have the solution
+\begin{align*}
+ L_x&=(z/g)^N,\quad U_x=1,\quad V_y=1/g,\\
+ D_x&=-\sum_{j=0}^{N-1}\frac{z^j}{g^{j+1}},\qquad
+ D_y=\sum_{j=0}^{N-2}\frac{(N-1-j)z^j}{g^{j+2}} .
+\end{align*}
+Both identities telescope, using $M+1/g=N/g$. Assign $-D_x$ to the negative $x$-row and $D_y$ to the positive $y$-row. In each case the objective value is $1/g>0$ and the witness has
+degree $N=gM+1$. This is the minimum possible degree by
+Theorem~\ref{thm:sharp} and Proposition~\ref{prop:path}.
+Positive rescaling can increase the objective value arbitrarily.
+
+Taking $M=2^k$ and adjoining fixed zero coordinates gives the lower
+bounds of Theorem~\ref{thm:results} in every fixed dimension $n\ge2$.
+
+Write $\overline{\N}_+=\{1,2,\ldots\}\cup\{\infty\}$. We require the transition relation to be nonempty in the domain under consideration. The convention for a loop with no edges is irrelevant to this classification.
+
+\begin{theorem}[Joint spectrum]\label{thm:pairs}
+The possible pairs $(D,T)$ are exactly
+\[
+\begin{array}{ll}
+ \{(d,t)\in\overline{\N}_+^2:d\le t\} & \text{over $\Q$ and $\R$},\\[2pt]
+ \overline{\N}_+^2 & \text{over $\Z$}.
+\end{array}
+\]
+Every finite pair over the fields is realized by a deterministic linear update in two variables. Every integer pair has a deterministic integer affine realization with an integral transition polyhedron in at most four variables. The encoding length is $O(1+\log(d+1)+\log(t+1))$, omitting infinite parameters.
+\end{theorem}
+
+\begin{proof}
+Over either field a runtime witness $Y(z)$ gives the depth witness
+$Y(1+z)$ by the binomial theorem and~\eqref{eq:rank}--\eqref{eq:time}.
+For $1\le d\le t<\infty$, take $b=t-d+1/2$, $a=1+(d-1)/b$ in
+Theorem~\ref{thm:sharp}.
+
+\smallskip\noindent\emph{Finite depth.}
+Depth one uses $x'=x-1$, $x\ge1$, adding $x\le t$ for finite $t$.
+For $d\ge2$ put $M=d-2$ and take
+\begin{equation}\label{eq:slack}
+ y\ge1,\quad s\ge0,\quad 0\le x\le My+Ks,\qquad
+ (x',y',s')=(2x-y,2y,s).
+\end{equation}
+Use $K=1$ for $t=\infty$. For finite integer runtime $t$ take $K=t+1$
+and append
+\begin{equation}\label{eq:timer}
+                   0\le u\le (t-1)Ks,\qquad u'=u+Ks-1 .
+\end{equation}
+In both cases the first displacement loses $s$. A chain of parameter
+$k\ge1$ requires $0\le x-jy\le My$ for $1\le j\le k$, so $k\le M+1$.
+Equality holds at $(M+1,1,1/K)$ with $u=0$ if present, since its timer
+displacement stays zero. The guard is integral. Indeed split $x$ into
+contributions from $[0,M]$, $[0,M(y-1)]$ and $[0,Ks]$. The first gives
+the base segment at $y=1,s=0$, the second its two rays, and the last
+gives rays at $s=1$ with $x$ and optional $u$ independently at interval
+endpoints. All generators and the update are integral. Thus even the
+fractional chain proves $D_\Z=d$ by transfer.
+
+Starting at $(L,1,L2^L)$ gives $x_j=2^j(L-j/2)$, $y_j=2^j$,
+legal through $j=L-1$. With a timer take $L=t,u=0$. For integral $s=0$
+the timer allows one step, while for $s\ge1$ it allows at most
+$1+\lfloor(t-1)Ks/(Ks-1)\rfloor=t$, attained from zero.
+
+\smallskip\noindent\emph{Infinite depth.}
+For finite integer runtime $t$, use
+\[
+ 0\le u\le t-1,\quad 0\le v\le1,\qquad
+ (u',v')=(u+2v-1,v).
+\]
+At integer sources $v=0,1$ the motion is by $-1,+1$ respectively, giving $T=t$. Even the first component of a ranking would need its $u$-coefficient to be both at least one and at most minus one. The box and its graph are integral. Finally the identity loop realizes $(\infty,\infty)$ on every domain.
+\end{proof}
+For instance $d=100,t=1$ forces $u=0$ and $u'=2s-1\ne0$ on integer
+edges, yet $s=1/2$ in the hull preserves all $99$ homogeneous sources.
+
+\begin{corollary}[One variable]\label{cor:dimone}
+In one state variable a nonempty loop has $D=1$ or $D=\infty$ in all three domains. Thus two is the minimum dimension needed for any finite depth greater than one.
+\end{corollary}
+\begin{proof}
+Pass to the integer hull when appropriate. A fixed point rules out any ranking. Otherwise the displacements of a convex relation have one strict sign, say positive after reflection. Every recession displacement is then nonnegative. If the chain for depth one exists, its homogeneous edge is $(y_0,y_1)$ with $y_0>0$, $y_1\ge0$. Multiplying this edge successively by powers of $y_1/y_0$ extends the chain indefinitely, including the case $y_1=0$. Otherwise depth one suffices. The family in Theorem~\ref{thm:sharp} realizes every larger finite depth.
+\end{proof}

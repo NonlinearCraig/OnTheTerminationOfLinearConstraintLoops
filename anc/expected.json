@@ -1,0 +1,15 @@
+{
+  "depth_and_path_cases": 256,
+  "dual_coefficient_checks": 25280,
+  "first_phase_samples": 49920,
+  "bernstein_coefficients": 44965,
+  "product_bounds": 8450,
+  "field_pairs": 2080,
+  "timer_samples": 4160,
+  "four_variable_pairs": 4032,
+  "stack_words": 510,
+  "lifted_steps": 3586,
+  "normalized_drift_checks": 1250,
+  "periodic_formulas": 64,
+  "matching_times": 166
+}

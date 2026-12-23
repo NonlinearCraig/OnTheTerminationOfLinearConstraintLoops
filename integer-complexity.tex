@@ -1,0 +1,323 @@
+\section{The exact complexity over the integers}\label{sec:integer-complexity}
+The cycle witnesses of Section~\ref{sec:integer-termination} can
+be enumerated. For the upper bound we show that an infinite integer run
+exists exactly when one start supports paths of every finite length. We then construct a family attaining the resulting
+upper bound without any integer cycles.
+
+\input{fixed-start.tex}
+
+\begin{proposition}[Integer upper bounds]\label{prop:integer-upper}
+Integer nontermination belongs to $\Sigma^0_2$, and integer
+termination belongs to $\Pi^0_2$.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:compact-integer}, integer nontermination is
+equivalent to $\exists z\in\Z^n\,\forall N\in\N\, F_P(z,N)$.
+Encode the vector by a natural number and test $F_P$ by integer
+linear feasibility. The complement gives the second assertion.
+\end{proof}
+
+\subsection{The lower bound from repeated finite simulations}\label{sec:trials}
+\begin{theorem}[One varying coefficient]\label{thm:arith-integer}
+There is a family of integer systems $Ax+Bx'\ge c$ with all data
+fixed except one matrix entry $p\in\N$ such that nontermination over
+$\Z$ is $\Sigma^0_2$-complete as a property of $p$. Every member of
+the family has all of the following properties.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Each integer state has at most two integer successors.
+\item There are arbitrarily long finite integer paths, two integer
+transitions with opposite nonzero displacements, and no integer cycle.
+\item For every $q\ge2$ there is a constant run on $q^{-1}\Z^n$.
+\end{enumerate}
+\end{theorem}
+
+We allow a computation to stop voluntarily after a finite prefix,
+then force the numbers of simulated steps in successful trials
+to be unbounded along every infinite path.
+
+Fix a universal deterministic register machine $M_*(p,e)$, with
+nonnegative registers and the same two instruction types. The set
+\begin{equation}\label{eq:source2}
+ \{p:\exists e\in\N\ \ M_*(p,e)\text{ runs forever}\}
+\end{equation}
+is $\Sigma^0_2$-complete. For membership, quantify universally over
+finite simulation times after choosing $e$. For hardness, given a
+computable predicate $R(u,e,j)$, effectively form the code $p$ of
+a program which, on input $e$, inspects $j=0,1,\ldots$ and halts
+at the first failure of $R(u,e,j)$. This represents any predicate
+$\exists e\,\forall j\,R(u,e,j)$~\cite{soare}.
+For clarity, a fixed universal tape machine can be implemented with
+a fixed number of these registers. Store the scanned symbol in the
+control and the two tape halves as stacks with nonzero digits in a
+fixed base, top digit least significant. Push by multiplication by
+the base and addition of a digit. Pop by division with remainder,
+taking a blank from an empty stack. Repeated decrements, an empty
+scratch register and a remainder in finite control perform each
+operation. Unary inputs can be written by decrementing the two input
+registers. This gives one fixed program for all $p,e$.
+
+\subsection{Switching from growing to equal lengths}\label{sec:constant}
+We now need a constant capacity during two identical subroutines.
+Let $\delta_1,\delta_2,\delta_3\in\{0,1\}$ be the planned capacity
+increments for this slot and the next two. Replace~\eqref{eq:four}
+by the following rule, with $A$ and $B$ still taking accelerations
+$1$ and $-2$ throughout.
+\begin{equation}\label{eq:bridge}
+\begin{array}{c@{\qquad}l@{\quad}l}
+\toprule
+ &\text{entry}&\text{acceleration}\\
+\midrule
+ A&H(n,n)&1\\
+ B&H(n+\delta_1,\delta_1)&-2\\
+ C&H(\delta_1+2\delta_2,0)&
+        1\text{ except }-2\text{ on the last }\delta_2\text{ steps}\\
+ D&(0,0)&
+        0\text{ except }1\text{ on the last }\delta_2+2\delta_3\text{ steps}\\
+\bottomrule
+\end{array}
+\end{equation}
+The extra quota unit and the usual complement bonus become
+$\delta_1$. For $n\ge4$ the first step of $D$ still has acceleration
+zero. At the forced end $B$ has taken all $n+\delta_1$ negative
+steps counting its preparation. Clock $C$ has taken
+$\delta_1+2\delta_2+n-\delta_2=n+\delta_1+\delta_2$ positive steps,
+then $\delta_2$ negative steps. Clock $D$ has taken
+$\delta_2+2\delta_3$ positive steps from rest. Thus the rule
+rotates correctly.
+
+Use $(1,1,1)$ until a designated last growing pair with triples
+$(1,1,0)$ and $(1,0,0)$, then $(0,0,0)$ throughout. The pair is
+mandatory after clearing. No prediction of a future branch is needed.
+At constant capacity the entries are $H(n,n),H(n,0),(0,0),(0,0)$.
+One operation now takes two slots of length $n$, with no bonuses.
+The zero test subtracts and restores exactly $n$ units. Exchanging
+$c,r$ also tests $r=0$ at constant capacity. Finish with three
+slots using the same masks $ABC,AB,A$ as before, now applied
+to~\eqref{eq:bridge}. In particular $C$ still takes $n$ positive
+steps in the first finishing slot.
+
+\subsection{Loading the program with one varying coefficient}\label{sec:loading}
+Keep a nonnegative integer $B_*$ constant along the whole run.
+Use machine input registers $a$ for the program number and $f$ for
+the input, and two additional registers $\alpha,c$ with complements.
+Impose the common guard $\alpha\le B_*$. We encode $p$ using a single source inequality and two selector equations,
+\begin{equation}\label{eq:single}
+        c-a\le p w,\qquad
+        w=\sum_g\omega_g s_g,\qquad w'=\sum_g\omega_g s'_g .
+\end{equation}
+The signed coordinate $w$ is separate from $Y$ in~\eqref{eq:edgecode}.
+It is determined solely by the selectors. Here $g$ indexes edges
+and $\omega_g\in\{1,-1\}$. Only the source carries the inequality.
+Thus exactly one entry of the input matrix depends on $p$.
+The next selector already determines $w'$, preserving the branching
+bound. In this construction an operation always takes a pair of
+slots. Changes to several distinct pairs of counter coordinates
+can be made simultaneously.
+
+Begin each trial with the eight preparation steps. The following
+operations are all growing pairs.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Choose $e$ by incrementing $f,\alpha$ together $e$ times,
+then take one idle operation. Choose $d$ by incrementing $c$ alone
+$d$ times, then take another idle operation. Each choice is a loop
+with a binary decision to continue or leave.
+\item Repeatedly transfer one unit from $c$ to $a$, or claim $c=0$
+by a zero test and enter the machine. Set $\omega_g=-1$ only on
+the first edge of this particular zero test in each phase copy.
+Every other edge, including later tests in the clearing routine,
+has sign $+1$.
+\item At a machine label either exit the simulation by one idle
+operation or take one idle operation to a private instruction vertex
+and execute that instruction. A halting label only permits exit.
+The private vertex has at most two choices. After $t$ executed
+instructions this stage has used $2t+1$ operations.
+\item Clear every register, including the auxiliaries, in a fixed
+order. For each register use a decrement loop and leave by a zero
+test. Then execute the designated last growing pair, an idle operation.
+\end{enumerate}
+In a trial starting at an exact $P$ on an infinite run, the first
+edge of the second idle separator gives $d\le p$. The test that
+ends the transfer must be truthful, so $c=0$ and $a=d$ there.
+Its first edge requires $-d\le-p$, forcing $d=p$. In fact after
+$j\le d$ transfers that edge would require $p\le 2j-d\le d\le p$.
+Conversely, with
+$d=p$ every transfer satisfies the ordinary inequality and the
+special edge satisfies equality. For the rest of this trial $c$ stays zero and
+$a\ge0$. The machine only uses its own registers. During all growing
+pairs each counter increases at most once per operation, so there is
+always room for a genuine increment.
+
+Let $r_*$ be the total fixed number of registers, including scratch
+registers for the next stage. If their sum before clearing is $s$,
+then $s\le2e+p+t$. The capacity on entering the constant part is
+\begin{equation}\label{eq:capacity}
+ n=4+2\bigl(e+1+p+1+p+1+2t+1+s+r_*+1\bigr).
+\end{equation}
+Indeed clearing takes $s+r_*$ operations. Thus at fixed $p,e$ we
+have $n=\Theta(1+t)$. At the start of the next stage every counter
+is zero and every complement is $n$.
+
+\subsection{Forcing unbounded computation prefixes}\label{sec:pulses}
+\paragraph{Two runs of equal length.}
+At constant capacity let $D_0$ be one idle operation. To execute
+$D_{k+1}$, start a fresh scratch counter at zero. Increment it and
+execute $D_k$, repeating until its complement is zero. Verify that
+exit by testing the complement. Then decrement the counter to zero
+and verify this exit by testing the counter. Use separate registers
+at the three levels, distinct from $a,c,\alpha$, and private copies
+of the control for each call site and each of the two runs. A
+premature exit fails its test and continuing past a boundary would
+make a coordinate negative. Induction shows that a completed call
+on an infinite path restores all pairs and takes exactly $L_k$
+operations for $D_k$, where
+\[
+ L_0=1,\qquad L_{k+1}=nL_k+2n+2.
+\]
+Execute $D_3$ twice in immediate succession. Each run takes
+\begin{equation}\label{eq:pulse}
+ T(n)=2nL_3=2n(3n^3+4n^2+4n+2)
+\end{equation}
+edges. Finish with three slots of length $n$ using the clock masks
+specified above. In the first slot subtract one from every register
+complement at every step. Pay no complement bonuses in these three
+slots. Transfer the active quota to the other quota without a bonus
+in each of the first two slots and drain it in the third.
+On an infinite continuation from an exact $P$, the clocks, quotas,
+registers and complements are therefore all zero on arrival at $Q$.
+This is the only route from the trial to $Q$.
+
+\paragraph{Charging for repeated trials.}
+Retain~\eqref{eq:budgets} with $W$ as before, using all the register
+pairs. The coordinates $B_*,w$ and the next two coordinates are
+excluded from $X$. Add a signed velocity $b$ and a nonnegative
+position $Z$. On every edge impose
+\begin{equation}\label{eq:trial-speed}
+ Z'=Z+b,\qquad b'=b+\epsilon_g,\qquad
+ \epsilon_g=
+ \begin{cases}
+  1&\text{during the first }D_3,\\
+  -1&\text{during the second }D_3\text{ or on }Q\to P,\\
+  0&\text{otherwise}.
+ \end{cases}
+\end{equation}
+Both runs include every edge of every slot. Position reads the old
+velocity. Consider rounds starting at an exact $P$
+on an infinite continuation, or rounds built with the prescribed
+lengths and truthful tests. Count through the next return edge,
+including waits at either end. If the initial velocity is
+$b_i$ and the length is $\ell_i$, the exact changes are
+\begin{equation}\label{eq:area}
+ b_{i+1}=b_i-1,\qquad
+ Z_{i+1}-Z_i=b_i\ell_i+T(n_i)^2 .
+\end{equation}
+Indeed the excess velocities read during the two runs are
+$0,\ldots,T-1$ and $T,\ldots,1$. Everywhere else in the round the
+excess is zero. Thus the loss of $Z$ on any prefix of the round
+is at most $|b_i|\ell_i$.
+
+\begin{lemma}[Correctness of the repeated simulations]\label{lem:trials}
+The resulting polyhedron admits an infinite integer path exactly
+for the parameters in~\eqref{eq:source2}.
+\end{lemma}
+\begin{proof}
+Suppose every input $e$ halts for this $p$. On an infinite path
+Lemma~\ref{lem:visits} forces infinitely many exact visits to both
+vertices. Starting at an exact $P$, each departure must reach $Q$
+and then return. Lemma~\ref{lem:forced} and the tests imply that
+each trial is a genuine prefix followed by clearing, two calls
+and finishing. In particular its first arrival at $Q$ is exact,
+and the next return preserves $X=0$. Since $B_*$ is fixed throughout
+this path, the input $e$ may change between rounds but always lies in
+the same finite set $\{0,\ldots,B_*\}$. Its members have a common
+finite bound on their halting times. Equations~\eqref{eq:capacity}
+and~\eqref{eq:pulse} give a common bound $T_*$ for the two runs.
+The velocity never exceeds $b_i+T_*$ in round $i$, even with
+arbitrarily long waits. By~\eqref{eq:area} it eventually stays
+below zero, contradicting $Z\ge0$.
+
+Conversely, fix $e$ for which the machine never halts. Take
+$B_*=e$ and start at an exact $P$ with $b_1=0$. In round
+$i=1,2,\ldots$ always choose this $e$, load $p$ and simulate
+exactly $i$ instructions. We check that \emph{one} choice of finite
+initial reserves suffices at every intermediate step.
+
+Set $C=20+6e+6p+2r_*$ and $K=19(28+3r_*)C^6$.
+With $t=i$ and $s\le2e+p+i$, equation~\eqref{eq:capacity}
+gives $i\le n_i\le Ci$. Write $n=n_i$. Since $n\ge4$,
+\eqref{eq:pulse} yields $6n^4\le T(n)\le9n^4$.
+Counting preparation, growing slots, the two calls, finishing
+and return, the number of nonwaiting steps is
+\[
+  9+\sum_{j=4}^{n-1}j+2T(n)+3n\le 19n^4 .
+\]
+Each clock position is at most $2n^2$ by the formula for $H$ and
+the discharge calculation. The two quotas together have at most
+$n$ units, and each register pair has at most $n$. Hence
+$W\le(9+r_*)n^2$. Each budget loses at most $1+3W$ in a step,
+so the sum of its losses on nonwaiting steps is at most
+$19(28+3r_*)n^6\le Ki^6$. This also bounds the nonwaiting length.
+
+Wait $2Ki^6$ times at $P$ before departure and as many times at
+$Q$ before returning. By Lemma~\ref{lem:visits} each budget gains
+$4Ki^6$ at one endpoint and spends $2Ki^6$ at the other.
+Its net gain is at least $Ki^6$, and its loss on any prefix is at
+most $3Ki^6$. Also $\ell_i\le5Ki^6$ and $b_i=1-i$. From
+\eqref{eq:pulse} and~\eqref{eq:area},
+\[
+ \Delta Z_i\ge36i^8-5Ki^7,\qquad
+ \text{loss of $Z$ on any prefix of round $i$}\ \le 5Ki^7 .
+\]
+The planned increments do not depend on the initial budgets or
+position. The preceding rounds therefore accumulate at least a positive
+constant times $i^7$ in each budget and $i^9$ in position, for all
+sufficiently large $i$. These dominate the respective prefix losses.
+Take initial values covering the finite deficits of the remaining
+prefixes. All numerical and control constraints now hold on one
+infinite path.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:arith-integer}]
+The graph, the list of registers and the phase copies are fixed.
+All numerical updates except the selector definitions have a common
+linear part and edge-dependent constants. Equations~\eqref{eq:edgecode}
+and~\eqref{eq:single} give a single closed polyhedron, with only the
+coefficient of $w$ in the source inequality varying. Every choice
+uses at most two outgoing edges. By Lemma~\ref{lem:trials} the
+nontermination parameters form a $\Sigma^0_2$-hard set. Taking
+complements gives the corresponding $\Pi^0_2$ lower bound.
+
+To obtain the additional properties simultaneously, before encoding
+add one isolated vertex $R$ with two loops. Use the ordinary base
+updates with zero offsets, $\epsilon_g=0$ and $\omega_g=1$ there.
+For $d=(2,-1)$ the two budget changes on these loops are
+$-d-3W(1,1)$ and $-2d-3W(1,1)$. This leaves the common linear part
+unchanged. An integer path in this component cannot be infinite
+since $U_1$ drops by at least two on every edge. Thus every infinite
+integer path lies in the original component, where
+Lemma~\ref{lem:visits} applies.
+
+With $X=0$, $w=1$, $B_*=b=Z=0$ and sufficient budgets, a wait at
+$P$ and the first loop at $R$ give two integer edges with opposite
+full displacements. Each keeps its own selector fixed. No affine function can
+decrease strictly on both edges. Arbitrarily many finite waits at
+$P$ give unbounded path lengths. For $q\ge2$ write
+$q=2u+3v$ with $u,v\in\N$. Give the wait at $P$ and the two loops
+at $R$ the constant selector weights
+\[
+        (u+2v)/q,\qquad u/q,\qquad v/q
+\]
+respectively, setting all other selectors to zero. With $w=1$ and
+all remaining numerical coordinates zero, the changes cancel and
+every row holds. This gives the required constant path.
+Finally, the isolated component has no integer cycle because
+$U_1$ decreases at every step there. Repeating an integer cycle
+in the main component would force infinitely many exact
+visits by Lemma~\ref{lem:visits}. From an exact visit to $P$ onward,
+every completed round lowers the velocity on return by one.
+This is impossible on a path with only finitely many states.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:termination}\textup{(i)}]
+Proposition~\ref{prop:integer-upper} gives the upper bounds and
+Theorem~\ref{thm:arith-integer} gives the matching lower bounds.
+\end{proof}

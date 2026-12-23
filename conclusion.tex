@@ -1,0 +1,62 @@
+\section{Conclusions and remaining questions}\label{sec:end}
+
+\begin{proof}[Proof of Theorem~\ref{thm:results}]
+Theorem~\ref{thm:termination} proves the first row.
+Corollary~\ref{cor:int-gap} and Theorem~\ref{thm:gaps} prove
+the second. Theorems~\ref{thm:local}, \ref{thm:upper},
+\ref{thm:lower}, \ref{thm:integer} and~\ref{thm:inttime} give
+the two finiteness rows and upper bounds, with sharpness by
+Theorem~\ref{thm:sharp}. Theorems~\ref{thm:binary}
+and~\ref{thm:tiling} give the last two rows.
+\end{proof}
+
+\paragraph{The termination problem.}
+For the three domains in Open Problem~2 of~\cite{termSurvey}, a
+single conjunction gives two different kinds of decision problem.
+Over either field, every nonterminating loop has a polynomially
+checkable witness. Over the integers, neither termination nor
+nontermination is computably enumerable. This distinction survives
+even when there are at most two integer successors and a single
+coefficient carries the input. The family in Theorem~\ref{thm:arith-integer}
+has the properties in the first assertion of Proposition~\ref{prop:isolate}.
+It has $D_\Z=T_\Z=\infty$ and a constant execution on every grid
+$q^{-1}\Z^n$ with $q\ge2$. It also has no integer cycle.
+The bounded version of the proposition is separate. For bounded
+transition polyhedra, integer termination with $D_\Z=\infty$ is
+$\PSPACE$-complete by Corollary~\ref{cor:boundedgap}.
+
+\paragraph{Limits of the reduction.}
+The proof uses nondeterministic choices. In particular it leaves
+the decidable case of explicit integer affine assignments
+\cite{hosseini} intact. The fixed dimension in
+Theorem~\ref{thm:arith-integer} comes from a universal machine.
+It gives no threshold for the smallest dimension at which the
+general problem becomes undecidable. The fixed-size construction
+allows an unbounded coefficient. The small-coefficient result in
+Appendix~\ref{sec:three} allows the dimension to grow.
+
+\paragraph{An arithmetic question about finite horizons.}
+It remains open whether $\mathcal A\in\NP\cap\coNP$.
+By Theorems~\ref{thm:arith} and~\ref{thm:sqrt} this would make
+both affine comparisons $\NP$-complete and put signed square-root
+comparison in $\NP\cap\coNP$.
+
+\paragraph{Strict guards.}
+The free-start runtime decisions over $\Q,\R$ extend to mixed strict and weak rows. Introduce a scale coordinate $a'=a\ge1$, multiply every right-hand side by $a$, and add one to the scaled right-hand side in each strict row. For a given nonempty finite path, choose a single $a$ large enough that all its positive strict margins become at least one after scaling. Multiply every state of that path by this $a$. Conversely division by $a$ recovers a path in the original relation. This preserves all finite lengths and affine determinism. It supplies no uniform strict margin along an infinite path. For integer states a strict integral row is simply a weak row with its right-hand side increased by one.
+
+
+\paragraph{Reproducibility.}
+The accompanying programs compare bounded searches in the two
+clock constructions with direct machine execution. They check
+Example~\ref{ex:false-return}, constant capacity, sample integer
+cycles, the trial estimates and the choice of integer scale in
+Section~\ref{sec:init}. Finite checks for ranking and runtime include
+exact arithmetic queries to Z3~\cite{z3}. The proofs are independent
+of these experiments.
+
+\paragraph{Use of generative AI.}
+ChatGPT (OpenAI) assisted in developing examples and proofs,
+testing constructions, and drafting and revising the manuscript,
+including the integer arguments in
+Sections~\ref{sec:integer-termination} and~\ref{sec:integer-complexity}
+and Appendix~\ref{sec:three}.
