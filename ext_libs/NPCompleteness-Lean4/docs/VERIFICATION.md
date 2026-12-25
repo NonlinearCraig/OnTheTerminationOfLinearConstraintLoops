@@ -1,0 +1,85 @@
+# Verification record
+
+The checks below were run by Claude Opus 5.5 on Linux, from a clean build directory, with
+`scripts/palomar_dryrun.sh --paranoid`. They are the steps of Palomar's
+mechanical verification, run locally.
+
+## What was checked
+
+The Lean sources, Lake files and Comparator configuration had this fingerprint (recompute with
+the command below; documentation changes do not affect it):
+
+```sh
+git ls-files -- '*.lean' lakefile.toml lake-manifest.json lean-toolchain comparator.json \
+  | sort | xargs sha256sum | sha256sum
+# 8c8644fc082c465e9a07e160708bc53d5d37e325d85fb5ba0dd2116d074713a1
+```
+
+| File | SHA-256 |
+| --- | --- |
+| `Challenge.lean` (464 lines, 19,508 bytes) | `006a77edd775869a4bcb712a68b3763aff48319ba62cf1659f49794057fdb6d5` |
+| `Solution.lean` | `2121d213a5df53ebf279da116a461b02efb81ed60a23776187ae2feb1230d2b5` |
+| `comparator.json` | `9a326941839c8ed4a435d7ddb263d280bbdbcbbca21c6e7b20b7420dadfa62c8` |
+
+## Tools
+
+Lean `leanprover/lean4:v4.35.0-rc2` (commit `11acb17ec6b07a8f9e9173e6845197929540936b`),
+installed by elan, with bubblewrap and Python 3. SHA-256 of the executables used:
+
+| Tool | SHA-256 |
+| --- | --- |
+| `lean` | `bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38` |
+| `lake` | `8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1` |
+| `leanexport` | `c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954` |
+| `leanchecker` | `9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29` |
+| `leanchecker-paranoid` | `ccd20c9ba4ad795e0969b9cd2dc386e58e4d885f7dcde6ce9d32101634ccb744` |
+| `lean4lean` | `baaec030a70c78562ced2c75866ab0d2410e81ce680b835179ed16570ad5ef97` |
+| `nanoda_bin` | `8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8` |
+| `con-leche` | `a6380d68b4fb364189821dd4692569c11536de0a1e3aaefea06028c0d67bb193` |
+| `con-ron` | `4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef` |
+
+The digests of `lean`, `lake`, `leanexport`, `leanchecker`, `nanoda_bin` and `con-ron` are the
+ones Palomar's public registry records for its own runs on this Lean release, so the same builds
+of these tools were used.
+
+## Results
+
+| Step | Command | Result |
+| --- | --- | --- |
+| Preflight | `python3 scripts/check_submission.py` | passed |
+| Build | `lake build` | 156 jobs, no errors and no warnings; `Audit.lean`: 7,211 `Complexity` declarations use only `propext`, `Classical.choice`, `Quot.sound` |
+| Statement | `lake build Challenge` | builds; the only warnings are the eight deliberate `sorry`s |
+| Replay | `lake check` | Lean's kernel accepts the solution; axioms `propext`, `Quot.sound`, `Classical.choice` |
+| Comparator | `lake comparator --config comparator.json --paranoid` | "Your solution is okay!" |
+
+In the Comparator run, which builds and exports both modules inside the bubblewrap sandbox
+without network access, these kernels each accepted the exported proof of both theorems:
+NanoDa, Lean's kernel in paranoid mode (`leanchecker-paranoid`), lean4lean, con-leche, con-ron,
+and Lean's default kernel. This covers all eight compared theorems: NP-completeness of SAT,
+3-SAT, exactly-3-SAT, (≤1,≤2)-SAT, binary-index SAT, planar 3-SAT and Lichtenstein's planar
+3-SAT, and `inNP_iff_nondeterministicPolyTime`. The whole run took about eleven minutes.
+
+`#print axioms` prints `[propext, Classical.choice, Quot.sound]` for each of the eight compared
+theorems.
+
+## Continuous integration
+
+The workflow `.github/workflows/verify.yml` runs the same steps on GitHub's `ubuntu-22.04`
+runner on every push.
+
+## Downstream reuse with Mathlib
+
+Later Palomar entries can reuse the statement. A Challenge importing all of Mathlib (tag
+v4.35.0-rc2) copies the whole definition block of `Challenge.lean` verbatim (including the
+hypermap definitions of planarity) and states the NP-completeness of exactly-3-SAT, (≤1,≤2)-SAT,
+binary-index SAT and both planar versions, the NP-hardness of 3-SAT, and
+`InNP L ↔ NondeterministicPolyTime L`; its Solution proves them from the library, and Comparator
+accepts.
+
+## Reproducing
+
+```sh
+scripts/palomar_dryrun.sh --paranoid     # logs in .lake/dryrun/
+```
+
+The GitHub workflow `.github/workflows/verify.yml` runs the same steps on every push.

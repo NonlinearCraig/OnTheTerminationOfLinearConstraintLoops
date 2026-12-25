@@ -62,7 +62,7 @@ theorem finite_tests :
       ∃ y ∈ Set.range pick, L y ≤ L z from aux _ x hx le_rfl
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro z hz count
     let i : masks := ⟨openRows z,z,hz,rfl⟩
     rcases le_or_gt (L (pick i)) (L z) with le|gt

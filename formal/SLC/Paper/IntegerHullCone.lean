@@ -104,7 +104,7 @@ theorem expansion (height : ∀ i j, (M i j).natAbs ≤ H)
     aux _ x ok (card_le_univ _)
   intro m
   induction m using Nat.strong_induction_on with
-  | h m ih =>
+  | ind m ih =>
     intro z hz bound
     by_cases zero : z = 0
     · exact ⟨Empty,inferInstance,Empty.elim,Empty.elim,by simp,fun j => Empty.elim j,

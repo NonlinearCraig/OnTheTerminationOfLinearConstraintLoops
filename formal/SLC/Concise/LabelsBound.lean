@@ -36,7 +36,7 @@ theorem real_implies_integer (h : RealDeviation P M) : Deviations P M := by
   let F : Vec n →+ ℤ := AddMonoidHom.mk' (fun a => M a i)
     (by intro u v; exact congrFun (map_add M u v) i)
   have eq : M x i = ∑ j, M (Rows.unitVec j) i * x j := by
-    simpa only [mul_comm] using expansion F x
+    simpa only [F, AddMonoidHom.mk'_apply, mul_comm] using expansion F x
   rw [eq]
   exact_mod_cast ((hC _ _ pair i).trans hD.le)
 

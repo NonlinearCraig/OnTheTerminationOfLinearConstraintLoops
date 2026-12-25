@@ -1,5 +1,5 @@
 import SLC.Paper.Chain
-import Mathlib.Data.Real.Archimedean
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Integer
 
 /-!

@@ -57,12 +57,12 @@ theorem rational_box (finite : Isolation.Bounded K P) (pos : 1 ≤ H) (h : Box.H
   · apply scaled_bound s w nn mass (fun j => (v j).1 i) (fun j => (ok j).2.1.1 i)
       (fun j hj => congrFun (zero j hj).1 i)
     have p := congrFun (congrArg Prod.fst sum) i
-    simp only [Prod.fst_sum,Prod.smul_fst,sum_apply,Pi.smul_apply,smul_eq_mul] at p
+    simp only [Prod.fst_sum,Prod.smul_fst,Finset.sum_apply,Pi.smul_apply,smul_eq_mul,liftPair,castVec] at p
     exact p
   · apply scaled_bound s w nn mass (fun j => (v j).2 i) (fun j => (ok j).2.1.2 i)
       (fun j hj => congrFun (zero j hj).2 i)
     have p := congrFun (congrArg Prod.snd sum) i
-    simp only [Prod.snd_sum,Prod.smul_snd,sum_apply,Pi.smul_apply,smul_eq_mul] at p
+    simp only [Prod.snd_sum,Prod.smul_snd,Finset.sum_apply,Pi.smul_apply,smul_eq_mul,liftPair,castVec] at p
     exact p
 
 /-- Integer box obtained directly from the dimension and coefficient height. -/

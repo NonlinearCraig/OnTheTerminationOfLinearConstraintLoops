@@ -23,8 +23,9 @@ private theorem rank_of_square (U : Matrix (Fin s) (Fin s) B)
       change (a⁻¹ • U) *ᵥ U *ᵥ x = U *ᵥ x
       rw [smul_mulVec, mulVec_mulVec, sq, smul_mulVec, inv_smul_smul₀ ne]
   have e := proj.trace
-  rw [trace_toLin'_eq, trace_smul, smul_eq_mul, tr, inv_mul_cancel_left₀ ne] at e
-  exact Nat.cast_injective (R := B) e.symm
+  rw [trace_toLin'_eq, trace_smul, smul_eq_mul, tr, inv_mul_cancel_left₀ ne,
+    Matrix.finrank_range_mulVecLin] at e
+  exact (Nat.cast_injective (R := B) e).symm
 
 variable {F : Type} [Field F] {D : Matrix (Fin r) (Fin s) F[X]} {g h : F[X]}
     {K : Matrix (Fin s) (Fin s) F[X]}

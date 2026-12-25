@@ -86,6 +86,7 @@ theorem shared_rank {a b : ℚ} (ha : 1 ≤ a) (hb : 0 ≤ b) (d : ℕ) :
       have f := explicit (k := k) (a := (a : ℝ)) (b := (b : ℝ))
         (C := (C : ℝ)) (r := (r : ℝ))
         (by exact_mod_cast ha) (by exact_mod_cast hr) (by exact_mod_cast hc) (by exact_mod_cast hs)
-      simpa only [component,Rat.cast_mul,Rat.cast_neg,Rat.cast_sub,Rat.cast_natCast] using f
+      unfold component at f
+      simpa only [Rat.cast_mul,Rat.cast_neg,Rat.cast_sub,Rat.cast_natCast] using f
 
 end SLC.Sharp

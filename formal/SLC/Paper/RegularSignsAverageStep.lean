@@ -47,7 +47,7 @@ theorem Good.step {m : ℕ} {A : Obs} (good : Good m A) (he : 0 < η) (hb : 0 < 
     have lim (j) : Tendsto (fun n => X n j) atTop (𝓝 (avg η β (f d) j)) := by
       have eq : (fun n => X n j) = fun n => η * part β (f d) (j+1) n := by
         funext n
-        simp only [X,sum_apply,Pi.smul_apply,smul_eq_mul,lag_apply,part,mul_sum,mul_assoc]
+        simp only [X,Finset.sum_apply,Pi.smul_apply,smul_eq_mul,lag_apply,part,mul_sum,mul_assoc]
         exact sum_congr rfl fun i _ => by rw [show j + (i+1) = j+1+i by omega]
       rw [eq]
       exact ((ok d).limit hb (j+1)).const_mul _
@@ -66,7 +66,7 @@ theorem Good.step {m : ℕ} {A : Obs} (good : Good m A) (he : 0 < η) (hb : 0 < 
       ⟨0,mem_range.mpr hN⟩
   · intro x y lim
     simp only [LinearMap.sum_apply,U,LinearMap.smul_apply,LinearMap.comp_apply,smul_eq_mul]
-    refine tendsto_finset_sum _ (fun i _ => Tendsto.const_mul _ (Tendsto.const_mul _ ?_))
+    refine tendsto_finsetSum _ (fun i _ => Tendsto.const_mul _ (Tendsto.const_mul _ ?_))
     exact good.lim (fun n => lag (i+1) (x n)) (lag (i+1) y) fun j => lim (j+(i+1))
   · simp only [LinearMap.sum_apply,LinearMap.smul_apply,smul_eq_mul]
     exact val d

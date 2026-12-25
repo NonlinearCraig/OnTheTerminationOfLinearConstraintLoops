@@ -108,7 +108,6 @@ private def linkRows : Rows (m+d) v where
       change flow G.dst ((unpack p.1).1 + (unpack q.1).1) u -
         flow G.src ((unpack p.2).1 + (unpack q.2).1) u = _
       rw [flow_add, flow_add]
-      dsimp only
       omega)
   rhs _ := 0
 

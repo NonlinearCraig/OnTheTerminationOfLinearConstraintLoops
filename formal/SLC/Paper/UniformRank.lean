@@ -20,8 +20,10 @@ theorem rank_add (A B : Matrix I J F) : (A+B).rank ≤ A.rank + B.rank := by
     change (A+B) *ᵥ x ∈ _
     rw [add_mulVec]
     exact Submodule.mem_sup.mpr ⟨_,⟨x,rfl⟩,_,⟨x,rfl⟩,rfl⟩
+  rw [← Matrix.finrank_range_mulVecLin, ← Matrix.finrank_range_mulVecLin,
+    ← Matrix.finrank_range_mulVecLin]
   apply (Submodule.finrank_mono he).trans
-  rw [Matrix.rank,Matrix.rank,← Submodule.finrank_sup_add_finrank_inf_eq]
+  rw [← Submodule.finrank_sup_add_finrank_inf_eq]
   exact Nat.le_add_right _ _
 
 theorem rank_sub (A : Matrix I J F) (B : Block I J k) :

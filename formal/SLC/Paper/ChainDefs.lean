@@ -1,7 +1,7 @@
 import Mathlib.Algebra.Module.LinearMap.Basic
 import Mathlib.Algebra.Module.Pi
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 
 /-! The field inequalities, displacement chain (13) and multiphase ranking
 used in Proposition 18. Indexing by natural numbers keeps depth zero

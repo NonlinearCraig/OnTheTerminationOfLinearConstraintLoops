@@ -37,7 +37,7 @@ private theorem impossible {x : Seq} (hp : 0 < μ) (margin : Margin μ 0 x)
 theorem minor_sum (x : ℝ → Seq) (ρ : ℝ → ℝ)
     (hp : 0 < μ) (pos : ∀ s ∈ t, 0 < ρ s) (h : ∀ s ∈ t, Block (ρ s) (x s))
     (lt : ∀ s ∈ t, x s ≠ 0 → ρ s < μ) : Minor μ 0 (∑ s ∈ t, x s) := by
-  rw [show (∑ s ∈ t, x s) = fun n => ∑ s ∈ t, x s n by funext n; rw [sum_apply]]
+  rw [show (∑ s ∈ t, x s) = fun n => ∑ s ∈ t, x s n by funext n; rw [Finset.sum_apply]]
   apply Minor.sum hp t x
   intro s hs
   by_cases hz : x s = 0

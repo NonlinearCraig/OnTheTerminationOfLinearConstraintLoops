@@ -34,8 +34,8 @@ private theorem family_fill (P : J → Prop) [DecidablePred P]
     exact hb s hs _
   funext j
   by_cases p : P j
-  · simp only [fill,dif_pos p,sum_apply]
-  simp only [fill,dif_neg p,sum_apply]
+  · simp only [fill,dif_pos p,Finset.sum_apply]
+  simp only [fill,dif_neg p,Finset.sum_apply]
 
 /-- Every solution projects. Every regular solution of the projected
 equations lifts while keeping every visible coordinate and the rate set. -/

@@ -21,7 +21,7 @@ variable {I J : Type} [Fintype I] [Fintype J]
 theorem act_coeff (p : ℝ[X]) (x : Seq) (n l : ℕ) (h : p.natDegree < l) :
     act p x n = ∑ i : Fin l, p.coeff i.val * x (n+i.val) := by
   conv => lhs; rw [p.as_sum_range_C_mul_X_pow' h]
-  rw [act_sum,sum_apply,sum_range]
+  rw [act_sum,Finset.sum_apply,sum_range]
   exact sum_congr rfl fun j _ => by rw [act_mul,act_const,Pi.smul_apply,smul_eq_mul,act_shift]
 
 def Kernel (T : I → J → ℝ[X]) (x : J → Seq) := ∀ i, rows T x i = 0
@@ -35,7 +35,7 @@ theorem kernel_iff (T : I → J → ℝ[X]) (l : ℕ) (e : Fin (Fintype.card J) 
     Kernel T x ↔ Windows.Solves (coefficients T l e) (fun n j => x (e j) n) := by
   have eval (i : I) (n : ℕ) : rows T x i n =
       ∑ t, ∑ j, coefficients T l e i t j * x (e j) (n+t.val) := by
-    rw [rows,sum_apply,← e.sum_comp (fun j => act (T i j) (x j) n),sum_comm (s := univ (α := Fin (l+2)))]
+    rw [rows,Finset.sum_apply,← e.sum_comp (fun j => act (T i j) (x j) n),sum_comm (s := univ (α := Fin (l+2)))]
     exact sum_congr rfl fun j _ => act_coeff _ _ _ _ (Nat.lt_succ_of_le (deg _ _))
   exact ⟨fun h n i => (eval i n).symm.trans (congrFun (h i) n),
     fun h i => funext fun n => (eval i n).trans (h n i)⟩
@@ -53,7 +53,10 @@ private theorem of_window_piece {T : I → J → ℝ[X]} {l : ℕ} (e : Fin (Fin
   obtain ⟨p,eq,degree,sel⟩ := piece
   let y (j : J) (n : ℕ) := r^n * p n (e.symm j)
   refine ⟨y,(kernel_iff T l e deg y).mpr ?_,fun j => of_degree (degree _) _,fun j => ⟨?_,?_⟩⟩
-  · simpa only [y,e.symm_apply_apply,Pi.smul_apply,smul_eq_mul] using eq
+  · have hy : (fun n j => y (e j) n) = (fun n => r^n • p n) := by
+      funext n j; simp [y]
+    rw [hy]
+    exact eq
   · exact fun h n => le_mul_of_one_le_right (pow_pos hr n).le ((sel _).1 h n)
   intro h
   funext n

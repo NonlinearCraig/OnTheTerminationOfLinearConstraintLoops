@@ -78,12 +78,14 @@ theorem bounded_below (P : Rows n r) (pos : 1 ≤ H) (h : Height P H)
         rw [← eq i,mul_assoc,map_smul,smul_eq_mul]
         exact mul_le_mul_of_nonneg_left ((ok i).2.2 j) (bounds i).1
   · apply bounded_sum size a bounds (fun i => (v i).1 j) (fun i => (ok i).2.1.1 j)
+    have hl (w : ZEdge n) : liftPair w = (castVec w.1, castVec w.2) := rfl
     have p := congrFun (congrArg Prod.fst avg) j
-    simp only [Prod.fst_sum,Prod.smul_fst,sum_apply,Pi.smul_apply,smul_eq_mul] at p
+    simp only [hl,castVec,Prod.fst_sum,Prod.smul_fst,Finset.sum_apply,Pi.smul_apply,smul_eq_mul] at p
     exact p
   · apply bounded_sum size a bounds (fun i => (v i).2 j) (fun i => (ok i).2.1.2 j)
+    have hl (w : ZEdge n) : liftPair w = (castVec w.1, castVec w.2) := rfl
     have p := congrFun (congrArg Prod.snd avg) j
-    simp only [Prod.snd_sum,Prod.smul_snd,sum_apply,Pi.smul_apply,smul_eq_mul] at p
+    simp only [hl,castVec,Prod.snd_sum,Prod.smul_snd,Finset.sum_apply,Pi.smul_apply,smul_eq_mul] at p
     exact p
   · rw [← map_sub,show x - z = ∑ i, c i • v i from sub_sub_cancel x _,
       map_sum,map_sum]

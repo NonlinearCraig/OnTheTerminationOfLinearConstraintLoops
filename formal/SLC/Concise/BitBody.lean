@@ -55,7 +55,7 @@ private theorem choose_bit (l : Fin m → Bool) :
   apply Poly.all
   intro i
   cases h : l i
-  · simpa only [Bool.false_eq_true,if_false,Int.cast_one] using
+  · simpa only [sel,Bool.false_eq_true,if_false,Int.cast_one] using
       Poly.upper 1 ((Linear.right (si_ne (d := d) i)).add (Linear.left eta))
   · exact Poly.le (Linear.right (si_ne i)) (Linear.left eta)
 

@@ -39,10 +39,12 @@ private theorem right_positive [Nonempty (Fin s)] {w : ℝ → Fin s → ℝ} (c
   have strict : b * D 0 < c ⬝ᵥ w 0 := by
     have e : b * (D 0 + 1) = c ⬝ᵥ w 0 := div_mul_cancel₀ _ dpos.ne'
     linarith only [e, bp]
+  have hD : Continuous D := continuous_finsetSum Finset.univ fun i _ => cont i
   have lhs : Continuous fun t => b * D t :=
-    continuous_const.mul (continuous_finset_sum _ fun i _ => cont i)
-  have rhs : Continuous fun t => c ⬝ᵥ w t :=
-    continuous_finset_sum _ fun i _ => continuous_const.mul (cont i)
+    continuous_const.mul hD
+  have rhs : Continuous fun t => c ⬝ᵥ w t := by
+    simpa only [dotProduct, Pi.mul_apply] using
+      (continuous_finsetSum Finset.univ fun i _ => continuous_const.mul (cont i))
   have near : ∀ᶠ t in 𝓝[>] (0 : ℝ), b * D t < c ⬝ᵥ w t :=
     (lhs.continuousAt.eventually_lt rhs.continuousAt strict).filter_mono nhdsWithin_le_nhds
   have interior : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < t ∧ t < 1 := Ioo_mem_nhdsGT zero_lt_one

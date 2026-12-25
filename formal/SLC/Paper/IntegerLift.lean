@@ -32,8 +32,7 @@ omit [Fintype S] [Fintype N] [DecidableEq N] [DecidableEq S] in
 theorem map_pencil (A B : Matrix S N K) (f : K →+* T) :
     (pencil A B).map (Polynomial.mapRingHom f) = pencil (A.map f) (B.map f) := by
   ext i j : 1
-  change Polynomial.map f (C (A i j) + C (B i j) * X) = C (f (A i j)) + C (f (B i j)) * X
-  simp
+  simp [pencil]
 
 def FiniteRun (A B : Matrix S N K) (b : Word S K) (ℓ : ℕ)
     (x : Fin (ℓ+1) → N → K) : Prop :=

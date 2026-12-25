@@ -70,7 +70,7 @@ private lemma four (r : ℕ) (z : ℤ) :
   rfl
 
 private lemma from_zero (k : ℕ) : Run origin (replicate k 1) (H k 0) := by
-  simpa only [Nat.zero_add] using positive_block 0 k
+  simpa [origin, H] using positive_block 0 k
 
 private lemma riseA (r : ℕ) :
     Run origin (1 :: (replicate r 1 ++ [1,1,1])) (H (r+4) 0) := by
@@ -81,7 +81,7 @@ private lemma riseB (r : ℕ) : Run origin (0 :: (replicate r 0 ++ [0,1,1])) (H 
   have h := (from_rest (r+2)).append (from_zero 2)
   rw [show replicate (r+2) (0:ℤ) = 0 :: (replicate r 0 ++ [0]) by
     rw [show [(0:ℤ)] = replicate 1 (0:ℤ) from rfl, List.replicate_append_replicate]; rfl] at h
-  simpa only [List.cons_append, List.append_assoc] using h
+  simpa only [List.cons_append, List.append_assoc, List.nil_append, replicate] using h
 
 private lemma fallA (r : ℕ) :
     Run (H (r+4) 0) (-2 :: (replicate r (-2) ++ [-2,-2,-2])) (H (r+4) (r+4)) := by
@@ -95,7 +95,7 @@ private lemma fallB (r : ℕ) :
   rw [show replicate (r+3) (1:ℤ) = 1 :: (replicate r 1 ++ [1,1]) by
     rw [show [(1:ℤ),1] = replicate 2 (1:ℤ) from rfl, List.replicate_append_replicate]; rfl,
     show 2+(r+3) = r+4+1 by omega] at h
-  simpa only [List.cons_append, List.append_assoc] using h
+  simpa only [List.cons_append, List.append_assoc, List.nil_append, replicate, Nat.zero_add] using h
 
 private lemma fallC (r : ℕ) : Run origin (0 :: (replicate r 0 ++ [1,1,1])) (H 3 0) :=
   (from_rest (r+1)).append (from_zero 3)

@@ -59,7 +59,6 @@ theorem one_hot {x : Vector Q b} (h : Guard s x) :
     omega
   have rest : ∑ i ∈ univ.erase k, x (.sel i) = 0 := by
     have e := sum_erase_add univ (fun i => x (.sel i)) hk
-    dsimp only at e
     rw [hot,sum] at e
     omega
   refine ⟨k,fun i => ?_⟩

@@ -58,7 +58,7 @@ theorem Table.mul {L : Matrix (Fin m) (Fin r) ℤ[X]} {W : Matrix (Fin r) (Fin n
     Table (L*W) (d+e) (a+b+(d+e)+r) := by
   intro i j
   refine ⟨degree_mul (fun i j => (hL i j).1) (fun i j => (hW i j).1) i j,fun k => ?_⟩
-  rw [Matrix.mul_apply,finset_sum_coeff]
+  rw [Matrix.mul_apply,finsetSum_coeff]
   refine (abs_sum_le_sum_abs _ _).trans ?_
   calc
     _ ≤ ∑ _l : Fin r, (2 : ℤ)^(a+b+(d+e)) :=

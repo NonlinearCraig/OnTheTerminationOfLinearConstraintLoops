@@ -66,15 +66,13 @@ def psi (g : ℝ[X]) : Module.End ℝ Seq where
   map_smul' a x := by funext n; simp only [map_smul,Pi.smul_apply,RingHom.id_apply]
 
 theorem psi_zero (g : ℝ[X]) (x : Seq) : psi g x 0 = x 0 := by
-  change act ((X*g)^0) x 0 = _
-  rw [pow_zero,act_one]
+  simp only [psi, LinearMap.coe_mk, AddHom.coe_mk, pow_zero, act_one]
 
 theorem psi_shift (g : ℝ[X]) (x : Seq) (i : ℕ) :
     act (X^i) (psi g x) = psi g (act ((X*g)^i) x) := by
   funext n
   rw [act_shift]
-  change act ((X*g)^(n+i)) x 0 = act ((X*g)^n) (act ((X*g)^i) x) 0
-  rw [pow_add,act_mul]
+  simp only [psi, LinearMap.coe_mk, AddHom.coe_mk, pow_add, act_mul]
 
 theorem rate_pos (he : 0 < η) (hb : 0 < β) (hp : 0 < μ) : 0 < rate η β μ :=
   div_pos hp (add_pos he (mul_pos hb hp))

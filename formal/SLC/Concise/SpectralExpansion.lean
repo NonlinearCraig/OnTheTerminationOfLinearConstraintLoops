@@ -35,7 +35,7 @@ private theorem sum_errors {ι : Type*} {I : Finset ι} (f g : ι → ℕ → �
     (h : ∀ i ∈ I, Tendsto (fun t => f i t - g i t) atTop (𝓝 0)) :
     Tendsto (fun t => (∑ i ∈ I, f i t) - ∑ i ∈ I, g i t) atTop (𝓝 0) := by
   simpa only [sum_const_zero, sum_sub_distrib] using
-    (tendsto_finset_sum (f := fun i t => f i t - g i t) (a := fun _ => 0) I h)
+    (tendsto_finsetSum (f := fun i t => f i t - g i t) (a := fun _ => 0) I h)
 
 /-- A whole root block contributes only its selected coefficient. -/
 theorem root_block (hr : 0 < r) (hk : k < n)

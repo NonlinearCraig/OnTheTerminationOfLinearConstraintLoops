@@ -25,7 +25,7 @@ private theorem positive_system (A B : I → (J → ℝ) →ₗ[ℝ] ℝ)
   let e (i j : J) : ℝ := if i = j then 1 else 0
   have expand (f : (J → ℝ) →ₗ[ℝ] ℝ) (v : J → ℝ) :
       ∑ j, f (e j) * v j = f v := by
-    have basis : v = ∑ i, v i • e i := by funext j; simp [sum_apply,e,mul_ite]
+    have basis : v = ∑ i, v i • e i := by funext j; simp [Finset.sum_apply,e,mul_ite]
     conv => rhs; rw [basis,map_sum]
     exact sum_congr rfl fun _ _ => by rw [map_smul,smul_eq_mul,mul_comm]
   let T (i : I) (j : J) := C (A i (e j)) + C (B i (e j)) * X
@@ -33,7 +33,7 @@ private theorem positive_system (A B : I → (J → ℝ) →ₗ[ℝ] ℝ)
       A i (fun j => u j n) + B i (fun j => u j (n+1)) := by
     have shift (y : Shift.Seq) : Shift.act X y n = y (n+1) := by
       simpa only [pow_one] using Shift.act_shift y 1 n
-    simp only [Shift.rows,T,Shift.act_add,Shift.act_mul,Shift.act_const,sum_apply,
+    simp only [Shift.rows,T,Shift.act_add,Shift.act_mul,Shift.act_const,Finset.sum_apply,
       Pi.add_apply,Pi.smul_apply,smul_eq_mul,shift,sum_add_distrib]
     rw [← expand (A i) (fun j => u j n),← expand (B i) (fun j => u j (n+1))]
   let v (j : J) (n : ℕ) := x n j
@@ -44,7 +44,7 @@ private theorem positive_system (A B : I → (J → ℝ) →ₗ[ℝ] ℝ)
     rw [decomp]
     have f := Split.sum t (fun a => z a j)
       (fun a ha => (blocks a ha j).split (pos a ha))
-    rw [show (∑ a ∈ t, z a) j = fun n => ∑ a ∈ t, z a j n by funext n; simp only [sum_apply]]
+    rw [show (∑ a ∈ t, z a) j = fun n => ∑ a ∈ t, z a j n by funext n; simp only [Finset.sum_apply]]
     exact f
   have positive (j : J) : ∃ N, ∀ n ≥ N, 0 < y j n := by
     obtain ⟨a,ha,h,_⟩ := large j

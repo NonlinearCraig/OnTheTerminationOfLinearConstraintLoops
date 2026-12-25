@@ -93,7 +93,7 @@ theorem sustain (a : Schedule) (ha : a.Valid) (hv : ∀ j, valid a.e j) :
     · have hlen : (a.pulse (i+1)).length ≤ j := le_of_not_ge hj
       rw [List.take_of_length_le hlen, ← follow]
       have pos := ha.safe.2.2 (i+1+1) (by omega) 0 (Nat.zero_le _)
-      simpa only [Schedule.position, List.take_zero, run, List.foldl_nil, add_zero] using pos
+      simpa only [start, Schedule.position, List.take_zero, run, List.foldl_nil, add_zero] using pos
   refine ⟨⟨a.e, fun _ => a.e, fun i => i+1, fun i => a.s (i+1),
     fun i => a.pre (i+1), fun i => a.post (i+1), start a, fun _ => le_rfl,
     fun i => ha.clearing _ (Nat.succ_pos i), fun i => hv _, follow a, hs⟩, rfl, fun _ => rfl⟩

@@ -26,9 +26,9 @@ private theorem compact_fiber (t : ℝ) : IsCompact (feasibleSet R t) := by
       apply continuous_pi
       intro i
       change Continuous (fun v : Fin s → ℝ => ∑ j, (R i j).eval t * v j)
-      exact continuous_finset_sum _ fun j _ => continuous_const.mul (continuous_apply j)
+      exact continuous_finsetSum _ fun j _ => continuous_const.mul (continuous_apply j)
     have sumcont : Continuous (fun z : Fin s → ℝ => ∑ i, z i) :=
-      continuous_finset_sum _ fun i _ => continuous_apply i
+      continuous_finsetSum _ fun i _ => continuous_apply i
     exact isClosed_Ici.inter ((isClosed_eq lin continuous_const).inter
       (isClosed_eq sumcont continuous_const))
   exact (isCompact_Icc (a := (0 : Fin s → ℝ)) (b := 1)).of_isClosed_subset closed
@@ -38,7 +38,7 @@ private theorem compact_fiber (t : ℝ) : IsCompact (feasibleSet R t) := by
 theorem phi_max {t : ℝ} (ne : (feasibleSet R t).Nonempty) :
     ∃ v ∈ feasibleSet R t, c ⬝ᵥ v = phi R c t ∧ ∀ x ∈ feasibleSet R t, c ⬝ᵥ x ≤ c ⬝ᵥ v := by
   have cont : Continuous (fun v => c ⬝ᵥ v) :=
-    continuous_finset_sum _ fun i _ => continuous_const.mul (continuous_apply i)
+    continuous_finsetSum _ fun i _ => continuous_const.mul (continuous_apply i)
   obtain ⟨v, hv, top⟩ := (compact_fiber R t).exists_isMaxOn ne cont.continuousOn
   refine ⟨v, hv, ?_, fun _ h => top h⟩
   have big : IsGreatest ((fun x => c ⬝ᵥ x) '' feasibleSet R t) (c ⬝ᵥ v) :=
@@ -78,7 +78,11 @@ private theorem tests_iff (b t : ℝ) :
     ite_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
   simp only [feasibleSet, Set.mem_setOf_eq, funext_iff, mulVec, dotProduct, Matrix.map_apply,
     Pi.zero_apply, Polynomial.coe_evalRingHom]
-  simp [le_antisymm_iff, and_assoc, and_comm, and_left_comm]
+  constructor
+  · rintro ⟨h1, h2, ⟨h3a, h3b⟩, h4⟩
+    exact ⟨⟨h1, fun i => by linarith [(h2 i).1, (h2 i).2], by linarith⟩, h4 ()⟩
+  · rintro ⟨⟨h1, h2, h3⟩, h4⟩
+    exact ⟨h1, fun i => ⟨by linarith [h2 i], by linarith [h2 i]⟩, ⟨by linarith, by linarith⟩, fun _ => h4⟩
 
 /-- Every fixed superlevel test stabilizes on some punctured right
 neighborhood of zero. Different levels may need different neighborhoods. -/

@@ -36,14 +36,14 @@ private def scale (w : ListIndex k m → K) :=
 private theorem last (w : ListIndex k m → K) :
     (∑ i, w i • orbitList v b J k i) (Fin.last r) =
       ∑ i, guardMass w i - ∑ j, extraMass w true j + ∑ j, extraMass w false j := by
-  rw [sum_apply, decomp]
+  rw [Finset.sum_apply, decomp]
   simp only [guardMass, extraMass, orbitList, entry, Pi.smul_apply, smul_eq_mul, Fin.snoc_last,
     mul_one, mul_neg, sum_neg_distrib, sub_eq_add_neg]
 
 private theorem head (w : ListIndex k m → K) (l : Fin r) :
     (∑ i, w i • orbitList v b J k i) l.castSucc =
       (∑ i, guardMass w i • v i.1.val i.2) l - scale J w * b l := by
-  rw [sum_apply, decomp, sum_apply, scale, sum_mul]
+  rw [Finset.sum_apply, decomp, Finset.sum_apply, scale, sum_mul]
   simp only [guardMass, extraMass, orbitList, entry, Pi.smul_apply, smul_eq_mul, Fin.snoc_castSucc,
     Pi.neg_apply, Pi.zero_apply, mul_zero, mul_neg, sum_neg_distrib, sum_const_zero, add_zero,
     mul_assoc, sub_eq_add_neg]
@@ -89,7 +89,7 @@ theorem weights_of_list (hJ : 1 ≤ J) (h : InHull (orbitList v b J k) 0) :
   · funext l
     have h := head v b J w l
     rw [zero, Pi.zero_apply, eq_comm, sub_eq_zero] at h
-    simp only [sum_apply, Pi.smul_apply, smul_eq_mul] at h ⊢
+    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at h ⊢
     simp only [mul_assoc, ← mul_sum, h, inv_mul_cancel_left₀ strict.ne']
 
 private def place (a : K) (w : GuardIndex k m → K) : ListIndex k m → K
@@ -135,7 +135,7 @@ theorem list_of_weights (hJ : 1 ≤ J) (h : BoundedWeights v b J k) :
       ring
     · rw [head, coeff, Pi.zero_apply, sub_eq_zero]
       have e := congrFun rep i
-      simp only [sum_apply, Pi.smul_apply, smul_eq_mul] at e ⊢
+      simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at e ⊢
       rw [← e, mul_sum]
       exact sum_congr rfl fun j _ => mul_assoc a (w j) _
 

@@ -120,7 +120,7 @@ theorem rows (s : K) (x y : X) :
 theorem graph : Chain.Edge (P.left e) (P.right e) (P.rhs e) = P.Edge := by
   funext x y
   apply propext
-  simpa only [one_mul] using P.rows e 1 x y
+  simpa only [Chain.Edge, Edge, one_mul] using P.rows e 1 x y
 
 theorem block (s : K) (x y : X) :
     (∀ i, s * P.rhs e i ≤ P.left e i x + P.right e i x + P.right e i y) ↔
@@ -143,8 +143,10 @@ theorem displacement_iff (k : ℕ) :
     refine ⟨fun t => Nat.casesOn t z y,?_⟩
     rintro (_|t) ht
     · rw [← P.block e]
+      change ∀ i, 0^0 * P.rhs e i ≤ P.left e i z + P.right e i z + P.right e i (y 0)
       simpa only [pow_zero,one_mul] using first
     · rw [← P.block e]
+      change ∀ i, 0^(t+1) * P.rhs e i ≤ P.left e i (y t) + P.right e i (y t) + P.right e i (y (t+1))
       simpa only [pow_succ,mul_zero,zero_mul] using later t ht
   · rintro ⟨x,h⟩
     refine ⟨x 0,fun j => x (j+1),?_,?_⟩

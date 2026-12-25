@@ -59,13 +59,13 @@ theorem glue_cover {m : ℝ → ℝ} (hm : ∀ t ∈ Set.Ioo (0 : ℝ) 1, 0 < m 
     exact Finset.sum_eq_zero (fun u _ => ker u)
   · intro t ht i
     obtain ⟨j, hj, ball⟩ := Set.mem_iUnion₂.mp (cov (Set.Ioo_subset_Icc_self ht))
-    rw [Finset.sum_apply, Polynomial.eval_finset_sum]
+    rw [Finset.sum_apply, Polynomial.eval_finsetSum]
     exact positive_of_large_summand S (fun u => (p u i).eval t) (hm t ht)
       (fun u _ => bound u t ht i) (mem_insert_of_mem hj) (large j t ht ball i)
   · have eq : (fun i => ((∑ u ∈ S, p u) i).eval x) =
         ∑ u ∈ S, (fun i => (p u i).eval x) := by
       funext i
-      rw [Finset.sum_apply, Polynomial.eval_finset_sum, Finset.sum_apply]
+      rw [Finset.sum_apply, Polynomial.eval_finsetSum, Finset.sum_apply]
     rw [eq, dotProduct_sum]
     exact Finset.sum_pos' (fun u _ => obj u) ⟨z, mem_insert_self _ _, obj' z rfl⟩
 

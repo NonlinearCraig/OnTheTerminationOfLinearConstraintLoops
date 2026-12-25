@@ -52,7 +52,7 @@ private theorem prod_lines (s : Finset R) (f : R → ℤ[X]) {H : ℤ}
 theorem det_height (A : Matrix R R ℤ[X]) {H : ℤ}
     (h : ∀ i j k, |(A i j).coeff k| ≤ H) (d : ∀ i j, (A i j).natDegree ≤ 1) (k : ℕ) :
     |A.det.coeff k| ≤ (Fintype.card R).factorial * (2*H)^(Fintype.card R) := by
-  rw [Matrix.det_apply,finset_sum_coeff]
+  rw [Matrix.det_apply,finsetSum_coeff]
   apply (abs_sum_le_sum_abs _ _).trans
   have e : ∑ _σ : Equiv.Perm R, (2*H)^(Fintype.card R) =
       (Fintype.card R).factorial * (2*H)^(Fintype.card R) := by

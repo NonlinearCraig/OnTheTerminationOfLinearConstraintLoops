@@ -1,0 +1,330 @@
+\op{10(a)}{A single polyhedral recurrent set}{10a}
+
+\lead{Which objects are quantified?} The start is free, the
+certificate is one polyhedron with any finite number of faces,
+and the requirement at each member is existential in the successor.
+This differs from closure under \emph{all} successors.
+The input relation always has rational coefficients.
+
+A recurrent set for $P_K$ is a nonempty set $G\subseteq K^n$
+such that each $x\in G$ has some $P_K$-successor in $G$. A
+\emph{rational polyhedral} recurrent set over $\Q$ is the rational
+trace of one polyhedron defined by rational weak inequalities.
+The same inequalities give a recurrent set over $\R$ and conversely,
+by transfer of rational linear arithmetic. Allowing real coefficients
+on real states gives a different question, settled by
+Karimov, Ouaknine and Worrell~\cite[Theorem~3]{kow}.
+
+With real states and real coefficients the translated cone of
+\cite[Theorem~3]{kow} gives a recurrent polyhedron for every
+nonterminating instance. The converse is immediate, so by
+\cite[Theorem~1]{zzg} the decision problem is $\NP$-complete.
+For rational coefficients on either field we prove the same
+complexity by a different criterion. For integer states see
+\hyperref[thm:lattice]{the lattice construction} below.
+
+\subsection{Rational coefficients over either field}
+Call a rational run \emph{linearly recurrent} if its coordinates
+satisfy constant-coefficient linear recurrences over $\Q$ on a
+tail. We may take a common recurrence by multiplying annihilators.
+The tail convention is harmless here because the start is free.
+
+\begin{theorem}[Rational polyhedral recurrence]\label{thm:rat-rec}
+For a closed rational SLC loop the following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item There is a rational polyhedral recurrent set over $\Q$.
+\item There is a linearly recurrent rational run.
+\item The finite rate test below succeeds.
+\end{enumerate}
+Deciding these equivalent conditions is $\NP$-complete. The input specifies neither a face bound nor a recurrence order.
+\end{theorem}
+
+For instance, an infinite rational run of a deterministic affine
+update always gives \textup{(ii)} by homogenization and
+Cayley--Hamilton. For a general relation, Wang and Tan
+\cite[Section~4]{wangtan} exhibit an infinite integer run in a
+loop with no linearly recurrent rational run. We give a direct
+geometric separation in Example~\ref{ex:strip}.
+
+\subsection{The rate test and its necessity}
+Write $S$ for forward shift. Following \cite[Eq.~(49)]{zzg}, use
+$u=(x^+,x^-,s,\tau)$ and the homogeneous pencil $T(S)$ given by
+\[
+          (A+BS)(x^+-x^-)-s-c\tau=0,\qquad (S-1)\tau=0 .
+\]
+Let $k$ be the number of columns. A \emph{profile} is a solution
+\begin{equation}\label{eq:rec-profile}
+       u_j=\sum_{\rho\in E}\rho^j p_\rho(j),\qquad
+       |E|\le k,\quad p_\rho\in\Q(\rho)[j]^k,\quad\deg p_\rho\le k ,
+\end{equation}
+with distinct positive real algebraic rates. The scale $\tau$ is
+a positive constant. In every coordinate either all terms vanish
+or the term at the largest contributing rate has positive leading
+coefficient. Each rate must lead at least one coordinate. Test
+\textup{(iii)} requires a profile with
+\begin{equation}\label{eq:all-conjugates}
+           |\beta|\le\rho \quad\text{for every conjugate $\beta$
+           of every $\rho\in E$}.
+\end{equation}
+For comparison, the test for existence of an arbitrary rational
+run~\cite[Appendix~A.2]{zzg} allows rounding in part of the
+solution space. Here we impose \eqref{eq:all-conjugates} on
+\emph{every} retained rate.
+
+\paragraph{From a polyhedron to a recurrence.}
+Suppose \textup{(i)} holds with polyhedron $G$. In this paragraph
+work with its real extension, which satisfies the same recurrence
+condition by rational linear transfer.
+Write $G=\conv\{v_i\}+\operatorname{cone}\{r_j\}$ using rational
+vectors, with opposite rays for any lineality. Form the columns
+$(v_i,1)$ and $(r_j,0)$ of $\binom X\eta$. The first projection
+of $P\cap(G\times G)$ equals $G$. Recession commutes with
+polyhedral projection~\cite{schrijver}, so each point column has
+a successor in $G$ and each ray column has a homogeneous successor
+in $\rec G$. By rational linear feasibility we can choose these
+successors and their generator coefficients rationally. The columns
+of coefficients give a nonnegative rational matrix $M$ with
+\[
+                 \eta M=\eta,\qquad AX+BXM-c\eta\ge0.
+\]
+Starting with the unit vector $b$ of a point column gives the
+run $XM^j b$. This proves \textup{(ii)}.
+
+\begin{lemma}[Keeping the rates fixed]\label{lem:rate-degree}
+Suppose the profile conditions hold with arbitrary finite degrees
+and any finite set of positive real algebraic rates, initially
+allowing real polynomial coefficients. One may meet the bounds
+and coefficient fields in~\eqref{eq:rec-profile} using only rates
+that already lead some coordinate.
+\end{lemma}
+\begin{proof}
+Each rate solves the homogeneous equations separately by linear
+independence of distinct exponential-polynomial terms. Discard
+terms leading no coordinate. Fix a remaining rate $\rho$ and
+remove its exponential factor. Impose the equations at that rate,
+zeros in coordinates led by a smaller rate or identically zero,
+and nonnegativity in the group led by $\rho$. Other coordinates
+are free. Write the resulting constraints as
+$Uq_j+Vq_{j+1}\ge0$, using both signs for equalities.
+A shift of the given polynomial satisfies them for $j\ge0$ and
+is eventually positive in the designated group.
+
+Here is the degree argument of \cite[Lemma~69]{zzg} specialized
+to this pencil. For each unit row $e$ of the group put $D=U+V$
+and seek
+\[
+ Db_i+Vb_{i+1}\ge0\ (0\le i\le k),\qquad b_{k+1}=0,\qquad eb_0\ge1 .
+\]
+Failure gives nonnegative rows $\lambda_i$ with
+$\lambda_0D=-e$ and $\lambda_iD=-\lambda_{i-1}V$ for $1\le i\le k$.
+Then $h_i(j)=\lambda_iVq_j$ satisfy
+$(S-1)h_0\ge eq$ and $(S-1)h_i\ge h_{i-1}$ for $i>0$.
+Since $\sum_j eq_j$ diverges, $h_0$ tends to positive infinity.
+Inductively these $k+1$ polynomials have strictly increasing degrees
+although all belong to the span of $k$ coordinate polynomials.
+This is impossible. Choose a solution over $\Q(\rho)$ by linear
+feasibility. The polynomial $\sum_i\binom ji b_i$ satisfies the
+constraints and has its $e$-coordinate at least one. Add these
+polynomials over the group and restore the exponential factor.
+Doing this at each rate preserves the leading groups. The scale
+equation forces its positive value to be constant.
+\end{proof}
+
+\paragraph{From a recurrence to the rate test.}
+For \textup{(ii)}, choose an integer $b_*>1$ larger than the
+moduli of all characteristic roots of the coordinate recurrences.
+There is a positive integer $C$ large enough that
+$x^-_j=Cb_*^j\ones$ and $x^+_j=x_j+x^-_j$ are nonnegative.
+Use the actual slacks and $\tau=1$. Each coordinate now has a
+rational generating function with nonnegative Taylor coefficients.
+Remove a common initial segment to eliminate finite transients.
+
+For a coordinate not eventually zero, let $R>0$ be the radius of
+convergence. There is a pole on $|z|=R$, say at $R\zeta$.
+The bound $|f(t\zeta)|\le f(t)$ for $0<t<R$ forces a pole at $R$.
+Its highest coefficient in powers of $(1-z/R)^{-1}$ is positive.
+Thus the positive rate $\rho=1/R$ occurs with positive leading
+coefficient. Every conjugate of $R$ is also a pole of the reduced
+rational function over $\Q$, proving~\eqref{eq:all-conjugates}
+for $\rho$. For each nonzero coordinate select the positive
+rate obtained this way. Keep the entire vector term of each
+selected rate, including its lower-degree parts and all of
+its coordinates. Distinct rates satisfy the pencil separately.
+No larger positive rate contributes to the selecting coordinate,
+by its radius of convergence. Thus this operation preserves the
+equations and the required leading signs, including the scale. Lemma~\ref{lem:rate-degree} proves \textup{(iii)}.
+
+\subsection{Realizing the profile by nonnegative rational matrices}
+
+The next lemma is the dominant-root direction of the positive
+realization criterion of Soittola~\cite{soittola}. We include
+the construction because rationality of the realizing matrices
+matters for the projection used below.
+
+\begin{lemma}\label{lem:positive-rep}
+Suppose a rational linear recurrence sequence has just one
+distinct root of largest modulus in its minimal recurrence,
+a positive $\lambda$ with positive leading coefficient in its
+exponential-polynomial expansion. On a tail it has the form
+$aM^j b$ with $a,M,b$ nonnegative and rational. The same holds
+if a fixed interleaving splits it into sequences of this kind
+and eventually zero sequences.
+\end{lemma}
+\begin{proof}
+First let $\lambda$ be simple. Take a minimal rational companion
+realization $lD^j z$. Split the real state space as $\R v\oplus W$
+with $Dv=\lambda v$ and $W$ invariant. Orient $v$ so that $lv>0$,
+whence $z$ has positive $v$-coefficient. Choose a norm on $W$
+with $\|D|_W\|/\lambda=q<1$, possible by the spectral gap.
+For $\epsilon>0$ small enough, $l$ is nonnegative on
+\[
+            C_\epsilon=\{tv+w:t\ge0,\ w\in W,\ \|w\|\le\epsilon t\}.
+\]
+For $q\epsilon<\epsilon'<\epsilon$ choose a rational polyhedral cone
+$C_{\epsilon'}\subseteq K\subseteq C_\epsilon$. In the slice $t=1$
+the smaller ball is compact in the interior of the larger one.
+Each point is interior to a simplex in the larger ball whose
+vertices are normalized rational rays, by density. A finite
+subcover and the convex hull of the vertices suffice. In dimension
+one take the oriented half-line directly. Now $DK\subseteq K$
+and $D^N z\in K$ for $N$ large. Expressing images of rational
+generators and $D^N z$ in those generators by rational linear
+feasibility gives the desired realization.
+
+For a multiple dominant root, partial fractions over the rationals
+give, after a shift,
+\[
+           \Tr_{\Q(\lambda)/\Q}(\lambda^j P(j))+r_j.
+\]
+Here $P\in\Q(\lambda)[j]$ and $r_j$ is rational with smaller
+growth rate. This groups together the full conjugacy class of
+$\lambda$. Choose $L$ so that in
+$P(j+L)=\sum_i c_i\binom ji$ every $c_i$ is positive in the
+distinguished embedding, by eventual positivity of all nonzero
+successive differences. Each sequence
+$\Tr(\lambda^{j+L}c_i)$ has a unique simple dominant root. Add
+$r_{j+L}$ to the term for $i=0$ without changing that property.
+Apply the first case after a common further shift $N$. The factors
+$\binom{j+N}i$ have nonnegative integer realizations by Pascal's
+identity. Tensor products realize pointwise products and direct
+sums realize sums.
+
+For an interleaving of period $p$, discard a common number of
+whole periods. Use $p$ copies of each realization, moving the
+state to the next copy at each step and applying its matrix only
+on wrapping around. Start in copy zero and read only the copy of
+the required residue. Add the resulting realizations.
+\end{proof}
+
+\begin{lemma}\label{lem:peripheral}
+If a positive real algebraic number $\rho$ has a conjugate
+$\beta$ with $|\beta|=\rho$, then $\beta/\rho$ is a root of unity.
+\end{lemma}
+\begin{proof}
+In a normal closure take automorphisms $\sigma,\pi$ sending
+$\rho$ to $\beta,\bar\beta$, respectively. Map the multiplicative
+group generated by all conjugates modulo torsion injectively into
+an additive real vector space, using the structure theorem for
+finitely generated abelian groups. Write $w_g$ for the image of
+$g\rho$. Then $2w_g=w_{g\sigma}+w_{g\pi}$ since
+$\beta\bar\beta=\rho^2$. Sum the squared Euclidean norm inequality
+for these midpoints over the Galois group. Both right translations
+are permutations, so equality holds at every midpoint and
+$w_{g\sigma}=w_g$. Take $g$ to be the identity.
+\end{proof}
+
+\paragraph{From the test to a polyhedron.}
+Given \textup{(iii)}, for each $K_\rho=\Q(\rho)$ choose
+$\alpha_\rho\in K_\rho$ close to one at the distinguished embedding
+and close to zero at all others. Such choices follow from the isomorphism of $K_\rho\otimes_\Q\R$ with the
+product of its real and complex places. The rational span of a
+power basis is dense in this product~\cite[Appendix~A.4]{zzg}. Set
+\[
+       v_j=\sum_\rho \Tr_{K_\rho/\Q}
+                \bigl(\alpha_\rho\rho^j p_\rho(j)\bigr).
+\]
+This rational sequence satisfies $T(S)v=0$. A zero coefficient
+remains zero at all embeddings. For each leading coordinate choose
+the approximations so that the sum of the absolute contributions
+to its leading coefficient from other embeddings of that modulus
+is less than half the positive distinguished contribution.
+Indeed, in a coordinate led by $\rho$, larger rates contribute
+zero in all embeddings. Every smaller rate has all conjugates
+of modulus strictly below $\rho$ by~\eqref{eq:all-conjugates}.
+For the leading polynomial of degree $d$, the terms of degree
+$d$ and modulus $\rho$ at time $j$ therefore contribute at
+least half the positive distinguished term for all $j\ge1$,
+independently of their phases. Normalize
+the positive rational scale to one.
+
+Take a common multiple of the orders in Lemma~\ref{lem:peripheral}.
+On each residue class all terms of leading modulus combine at a
+single positive root with positive leading coefficient. Lemma~\ref{lem:positive-rep}
+now gives, after a common shift and direct sum, $v_j=LM^j b$ with
+nonnegative rational data. The period and the dimension of this
+realization need no polynomial bound.
+
+Write $T(z)=T_0+zT_1$, let $h$ be the size of $M$ and put
+$D=T_0L+T_1LM$. Impose all future equalities by the finite system
+\[
+   C=\{w\ge0:DM^i w=0\ (0\le i<h),\quad (Lw)_\tau=1\}.
+\]
+It contains $b$. Cayley--Hamilton and the scale equation give
+$MC\subseteq C$. Project $C$ by
+$w\mapsto (Lw)_{x^+}-(Lw)_{x^-}$. The image is a rational
+polyhedron. Every rational point of the image has a rational lift
+$w$, and $Mw$ projects to a valid successor because $(Lw)_s\ge0$.
+This proves \textup{(i)}.
+
+\subsection{Size of the decision certificate}\label{sec:rec-size}
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:rat-rec}]
+Guess the support, the ordered leading groups, the leading degrees
+and the position of rate one. At each rate expand the equations
+of~\eqref{eq:rec-profile} in the time variable. For every rate
+set all coefficients outside the guessed support to zero. Also
+impose zeros in coordinates led by smaller rates and above the
+leading degrees in the current group. Each retained rate must
+have a nonempty leading group. By rescaling this rate term require the
+designated leading coefficients to be at least one. For the scale
+use the leading pair $(1,0)$. This gives polynomial-size linear
+systems, each depending polynomially on a single rate.
+
+For clarity, the interval argument of \cite[Appendix~A.5]{zzg}
+continues to work with the extra conjugate test. Split free signs,
+add slack variables and cut the positive axis at one and at the
+real roots of all nonzero minors of the coefficient and augmented
+matrices, including zero as a boundary. Between successive cuts
+the ranks of the two matrices and the signs of the basic
+coordinates are constant by Cramer's rule, so feasibility is
+constant. All rates use the same set of cuts. The systems for
+different rates are otherwise independent. Keep any rates at cuts unchanged.
+In each open interval replace the required rates by ordered
+distinct dyadic rationals, which automatically satisfy the conjugate
+test. All minors have polynomial degree and bit height. Separation
+applied to a pair of defining polynomials gives polynomial bit
+length for the dyadic choices even if there are exponentially many
+cuts. Beyond the largest cut use integers above the root bound.
+
+At a cut the minimal polynomial divides a nonzero minor or a
+boundary polynomial. The factor degree and bit height are
+polynomial by the usual factor bound, and the same separation
+bound gives a short isolating interval. A basic solution is a
+vector of minor ratios evaluated at that rate. Reducing numerator
+and denominator modulo the minimal polynomial and inverting the
+denominator by the rational multiplication matrix in the power
+basis gives polynomial bit length by determinant bounds. The
+dyadic case is ordinary rational linear algebra.
+A verifier receives minimal polynomials, isolating intervals and
+these solutions. It checks the order, the equations, the leading
+signs and the moduli of all conjugates in polynomial time by
+factorization and real algebraic comparison~\cite{lll,bpr}.
+For example, after checking irreducibility, a larger conjugate
+would give real $a,b$ with the real and imaginary parts of the
+polynomial at $a+ib$ zero and $a^2+b^2>\rho^2$. This is a fixed
+number of real variables including the isolated $\rho$. The verifier
+need not enumerate the cuts. This proves membership in $\NP$.
+For hardness, on a positive instance of the reduction in \hyperref[op2]{OP2}
+the rational ray $\{tX_0:t\ge1\}$ is recurrent by scaling the edge
+$X_0\to\gamma X_0$. A negative instance has bounded real path
+lengths. This proves the theorem.
+\end{proof}

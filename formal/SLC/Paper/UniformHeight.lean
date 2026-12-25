@@ -26,7 +26,7 @@ theorem Height.sub {p q : ℤ[X]} (hp : Height p H) (hq : Height q B) :
 theorem sum_height {ι : Type} {u : Finset ι} {p : ι → ℤ[X]}
     (hp : ∀ i ∈ u, Height (p i) H) : Height (∑ i ∈ u, p i) (u.card * H) := by
   intro k
-  rw [finset_sum_coeff]
+  rw [finsetSum_coeff]
   apply (abs_sum_le_sum_abs _ _).trans
   simpa using sum_le_sum (fun i hi => hp i hi k)
 

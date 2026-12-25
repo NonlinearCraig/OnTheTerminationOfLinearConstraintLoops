@@ -2,7 +2,7 @@ import SLC.Paper.Transfer
 import Mathlib.LinearAlgebra.Pi
 import Mathlib.Algebra.Module.Submodule.LinearMap
 import SLC.Paper.Faces
-import Mathlib.Data.Real.Archimedean
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Data.Fintype.Option
 
 /-! Rational feasibility and validity for arbitrary finite linear

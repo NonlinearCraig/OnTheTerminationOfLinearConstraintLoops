@@ -109,8 +109,9 @@ theorem balancedAverage (P : Rows n r) :
   obtain ⟨I,inst,u,hu,pos,avg⟩ := Conv.average e
   obtain ⟨z,hz,sum,diff⟩ := bal I u hu
   rw [← map_sum,← sum,map_sum] at avg
+  have hl (w : ZEdge n) : liftPair w = (castVec w.1, castVec w.2) := rfl
   refine ⟨I,inst,z,hz,diff,pos,?_,?_⟩
-  · simpa only [Prod.fst_sum,Prod.smul_fst] using congrArg Prod.fst avg
-  · simpa only [Prod.snd_sum,Prod.smul_snd] using congrArg Prod.snd avg
+  · simpa only [hl,Prod.fst_sum,Prod.smul_fst] using congrArg Prod.fst avg
+  · simpa only [hl,Prod.snd_sum,Prod.smul_snd] using congrArg Prod.snd avg
 
 end SLC.IntegerHull

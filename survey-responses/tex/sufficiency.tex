@@ -1,0 +1,52 @@
+\op{11}{Do polyhedral recurrent sets suffice?}{11}
+\lead{For real states with real coefficients, yes.}
+The translated cone in Karimov, Ouaknine and Worrell
+\cite[Theorem~3]{kow} even has an affine successor map.
+For integer states Wang and Tan~\cite[Theorem~22]{wangtan} show
+that the answer can depend on whether the coefficient field contains
+a specified real algebraic number, even for finite unions.
+For rational states, rational polyhedra suffice for deterministic
+affine updates by Theorem~\ref{thm:rat-rec}. The general answer is
+negative.
+
+\begin{example}[Rational coefficients over all three domains]\label{ex:strip}
+Adapt the recurrence in Wang and Tan~\cite[Sections~4 and~6]{wangtan}
+to the symmetric strip
+\[
+          x\ge2,\qquad x'=y,\qquad |y'-4x+y|\le2 .
+\]
+Put $r=(\sqrt{17}-1)/2$, $b=r+1$ and $d=y-rx$. Then
+$d'=-bd+u$ where $u=y'-4x+y$. Start at an integer $x\ge2$
+with $y$ a nearest integer to $rx$. At each step take $y'$ a
+nearest integer to $ry$. Thus $|d|,|d'|\le1/2$,
+$|u|\le(b+1)/2<2$ and $x'=rx+d>x$. This is already an infinite
+integer run.
+
+On any infinite real run, $d_j=(-b)^j C+O(1)$ with
+$C=d_0+\sum_{j\ge0}(-b)^{-j-1}u_j$. If $C\ne0$, summing
+$x_{j+1}=rx_j+d_j$ gives $x_j=C(-b)^j/(-b-r)+O(r^j)$, contradicting
+$x_j\ge2$. Thus every viable point has $|y-rx|\le2/(b-1)$.
+There is no bounded run. A convergent subsequence of the averages
+of its edges would give a fixed point by telescoping and closed
+convexity. At a fixed point $x=y\ge2$ violates $2x\le2$.
+
+Every recurrent set is therefore unbounded and lies in this strip.
+For a finite union of rational polyhedra, one polyhedron with a
+nonempty trace must have unbounded trace. It then has a nonzero
+rational recession vector. Clearing denominators gives an integer
+direction, so the trace in any of the three domains contains an
+infinite arithmetic progression. Its direction would have to be
+parallel to $(1,r)$, which is impossible.
+\end{example}
+
+\begin{example}[Integer states with arbitrary coefficients]
+Even allowing real coefficients cannot make a \emph{single}
+polyhedron sufficient on the lattice. Let $A=(0,0)$, $B=(2,0)$,
+$C=(0,1)$ and let the transition polytope be
+$\conv\{(A,B),(B,C),(C,A)\}$. It has an integer cycle.
+The source triangle contains only one additional lattice point
+$D=(1,0)$. By uniqueness of barycentric coordinates its only
+real successor is $(B+C)/2=(1,1/2)$. Any recurrent integer set
+must contain the whole cycle. Convexity of a supporting set
+would force $D$ into its integer trace, a contradiction.
+\end{example}

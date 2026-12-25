@@ -81,7 +81,7 @@ private theorem exponent {p N : ℕ} (hp : 2 ≤ p) (hn : 0 < N) :
       have h := Nat.mul_le_mul ih hp
       omega
   let S := (range N).filter fun j => p^j ≤ N
-  have nonempty : S.Nonempty := ⟨0,mem_filter.mpr ⟨mem_range.mpr hn,by simpa using hn⟩⟩
+  have nonempty : S.Nonempty := ⟨0,mem_filter.mpr ⟨mem_range.mpr hn,by simp; omega⟩⟩
   obtain ⟨e,he,maximal⟩ := exists_max_image S id nonempty
   exact ⟨e,(mem_filter.mp he).2,fun j hj =>
     maximal j (mem_filter.mpr ⟨mem_range.mpr ((ge j).trans hj),hj⟩)⟩
@@ -89,7 +89,7 @@ private theorem exponent {p N : ℕ} (hp : 2 ≤ p) (hn : 0 < N) :
 private theorem extract {p : ℕ} (hp : 2 ≤ p) (t : ℕ) (ht : 0 < t) :
     ∃ a d, 0 < d ∧ t = p^a * d ∧ ¬ p ∣ d := by
   induction t using Nat.strong_induction_on with
-  | h t ih =>
+  | ind t ih =>
     by_cases h : p ∣ t
     · obtain ⟨d,rfl⟩ := h
       have pd : 0 < d := Nat.pos_of_mul_pos_left ht

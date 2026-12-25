@@ -32,7 +32,7 @@ theorem slide_index (u : ℕ → Fin k → ℝ) (n : ℕ) (t : Fin (l+1)) (j : F
 
 def read (z : ℕ → State l k) (n : ℕ) (j : Fin k) := z n (index (0 : Fin (l+1)) j)
 
-def cell (t : Fin (l+1)) (j : Fin k) : State l k →ₗ[ℝ] ℝ := coordinate (index t j)
+noncomputable def cell (t : Fin (l+1)) (j : Fin k) : State l k →ₗ[ℝ] ℝ := coordinate (index t j)
 
 noncomputable def first (G : Fin (l+2) → Fin k → ℝ) : State l k →ₗ[ℝ] ℝ where
   toFun x := ∑ t : Fin (l+1), ∑ j, G t.castSucc j * x (index t j)

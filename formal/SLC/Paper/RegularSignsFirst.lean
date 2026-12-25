@@ -38,7 +38,8 @@ theorem project {J : Fin ((l+1)*k) → Prop} (ne : ∃ i, J i)
   by_contra no
   have silent := (supp (index (0 : Fin (l+1)) j)).2 no
   have at0 : 1 ≤ z 0 (index t j) := by
-    simpa only [z,Pi.smul_apply,smul_eq_mul,pow_zero,one_mul] using (supp _).1 hi 0
+    have hi' : J (index t j) := hi
+    simpa only [z,Pi.smul_apply,smul_eq_mul,pow_zero,one_mul] using (supp (index t j)).1 hi' 0
   rw [eq,slide_index,read_eq] at at0
   simp only [Pi.smul_apply,smul_eq_mul,read,silent,mul_zero] at at0
   exact zero_lt_one.not_ge at0

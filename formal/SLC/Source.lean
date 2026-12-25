@@ -1,4 +1,5 @@
 import Mathlib.Computability.Reduce
+import Mathlib.Computability.Halting
 
 /-!
 # The source problem for repeated simulations

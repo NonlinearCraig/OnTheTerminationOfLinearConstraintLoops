@@ -96,7 +96,7 @@ theorem short_denominator (P : Rows n r) (pos : 1 ≤ H) (h : Height P H) :
   have bq : q ≤ (bound n H)^(2*n+1) := by
     calc
       _ ≤ ∏ _ : I, bound n H :=
-        prod_le_prod (fun _ _ => Nat.zero_le _) fun i _ => (v i).property.2.2.1
+        prod_le_prod' fun i _ => (v i).property.2.2.1
       _ = bound n H ^ Fintype.card I := by rw [prod_const,card_univ]
       _ ≤ _ := Nat.pow_le_pow_right (radius_pos _ _) size
   have clear : Clears q (fun i => (v i).normalized) := by

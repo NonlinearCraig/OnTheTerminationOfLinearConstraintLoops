@@ -32,7 +32,7 @@ theorem boundary {x : X} {y : Y} (r : R x y) (k : ℕ) :
 theorem silence {x : X} {y : Y} (r : R x y) (s : ∀ k : ℕ, ¬ A (f^[k] x))
     (t : ℕ) : ¬ B (g^[t] y) := by
   induction t using Nat.strong_induction_on generalizing x y with
-  | h t ih =>
+  | ind t ih =>
     obtain ⟨v,n,e,d⟩ := h _ _ r
     cases t with
     | zero => exact mt v.mpr (s 0)

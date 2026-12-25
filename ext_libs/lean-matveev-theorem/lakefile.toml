@@ -1,0 +1,38 @@
+name = "Matveev"
+version = "0.2.0"
+description = "Matveev's lower bound for linear forms in logarithms, and Baker's theorem, proved completely"
+keywords = ["math", "number theory", "transcendence", "linear forms in logarithms", "Baker's theorem", "heights"]
+license = "Apache-2.0"
+defaultTargets = ["Matveev", "MatveevAudit"]
+
+[leanOptions]
+weak.linter.deprecated = false
+weak.linter.unusedSimpArgs = false
+weak.linter.unusedTactic = false
+weak.linter.unnecessarySeqFocus = false
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = false
+weak.linter.style.header = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "Matveev"
+
+# Checks the README's claims about `sorry` and axioms; see `MatveevAudit.lean`.
+[[lean_lib]]
+name = "MatveevAudit"
+
+# The statement and its proof as a Challenge/Solution pair for Comparator (`comparator.json`,
+# `docs/palomar.md`). Not default targets: the Challenge contains `sorry` on purpose, in place of the
+# proofs that the Solution supplies. No library file imports them.
+[[lean_lib]]
+name = "MatveevChallenge"
+
+[[lean_lib]]
+name = "MatveevSolution"

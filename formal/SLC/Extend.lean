@@ -100,7 +100,7 @@ private theorem linear (x : Vec (d+3)) :
   simp only [system, triple, push_zero, push_succ, one, two, old,
     pivot, Pi.zero_apply, zero_mul, Finset.sum_const_zero, true_and]
   intro i
-  simpa using dot (S.G.L i) (tail x) 0 x rfl
+  simpa [triple] using dot (S.G.L i) (tail x) 0 x rfl
 
 theorem loops : Loops (system S) (ports m d) := by
   refine ⟨rfl, rfl, rfl, ⟨rfl, rfl, rfl⟩, ?_, ?_, ?_, ?_, ?_, ?_⟩

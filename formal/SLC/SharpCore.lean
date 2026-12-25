@@ -1,7 +1,7 @@
 import SLC.Paper.DualBridge
 import Mathlib.Algebra.Module.Prod
 import Mathlib.Data.Rat.Floor
-import Mathlib.Data.Real.Archimedean
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Tactic.DeriveFintype
 import Mathlib.Tactic.Ring
 

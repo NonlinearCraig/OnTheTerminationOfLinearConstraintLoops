@@ -137,16 +137,18 @@ variable [DecidableEq R] {p B : ℕ} {x y : Store R} {w : List (Op R)}
 
 inductive Run (P : Program R L n) (p B : ℕ) :
     Label L n → Store R → List (Op R) → Store R → Prop
-  | done {x} : Run P p B .stop x [] x
-  | more {v u o x w y} : Arc P v o u → Legal P.a p B o x →
+  | done {x : Store R} : Run P p B .stop x [] x
+  | more {v u : Label L n} {o : Op R} {x : Store R} {w : List (Op R)} {y : Store R} :
+      Arc P v o u → Legal P.a p B o x →
       Run P p B u (next o x) w y → Run P p B v x (o::w) y
 
 /-- The capacity at the start of each pair leaves room for a genuine
 increment. Every actual operation admits the two prescribed slots. -/
 inductive Slots (P : Program R L n) (p B : ℕ) :
     ℕ → Label L n → Store R → List (Op R) → Store R → Prop
-  | done {j x} : Slots P p B j .stop x [] x
-  | more {v u o x w y j} : Arc P v o u → MicroGuards P.a p B (4+2*j) o x →
+  | done {j : ℕ} {x : Store R} : Slots P p B j .stop x [] x
+  | more {v u : Label L n} {o : Op R} {x : Store R} {w : List (Op R)} {y : Store R} {j : ℕ} :
+      Arc P v o u → MicroGuards P.a p B (4+2*j) o x →
       (∀ i, Machine.Transfer (4+2*j) (4+2*j+1) (Machine.encode (4+2*j) (x i))
         (Machine.encode (4+2*j+2) (next o x i)) (cmd o i)) →
       Slots P p B (j+1) u (next o x) w y → Slots P p B j v x (o::w) y

@@ -47,7 +47,7 @@ theorem identity_update : HasUpdate identityRows := by
   refine ⟨fun _ _ => 1,fun _ => 0,fun x y e i => ?_⟩
   rw [identityRows_eq] at e
   fin_cases i
-  simpa using e
+  simpa [SpectrumEnds.identity] using e
 
 /-- A single witness for all the properties of the integer construction. -/
 structure Realization (P : Rows n r) (d t : Option ℕ) : Prop extends Joint P d t where

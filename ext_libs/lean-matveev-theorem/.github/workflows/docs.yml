@@ -1,0 +1,124 @@
+name: API docs
+
+# Builds the API documentation with doc-gen4 and publishes it to GitHub Pages:
+# https://jcobosmeta.github.io/lean-matveev-theorem/
+# Manual only (Actions tab > API docs > Run workflow, on `main`). The first run is slow, because it
+# also documents the Mathlib modules that the project imports; later runs reuse them from the cache.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      # Downloads the Mathlib cache and runs `lake build`.
+      - uses: leanprover/lean-action@v1
+      # Lake runs several doc-gen4 processes at once; without swap, starting `git` (for the source
+      # links) failed with "resource exhausted (error code: 12, not enough memory)".
+      - name: Add swap
+        run: |
+          sudo fallocate -l 16G /mnt/docswap && sudo chmod 600 /mnt/docswap
+          sudo mkswap /mnt/docswap && sudo swapon /mnt/docswap
+          sudo sysctl -w vm.overcommit_memory=1
+          free -g
+      - name: Restore the documentation of the dependencies
+        id: docs-cache
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            docbuild/.lake/build/doc
+            docbuild/.lake/build/doc-data
+            docbuild/.lake/build/api-docs.db
+            docbuild/.lake/build/doc-manifest.json
+          key: docs-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}-${{ github.run_id }}
+          restore-keys: docs-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}-
+      - name: Build the documentation
+        run: |
+          set -euo pipefail
+          # doc-gen4 at the tag matching our toolchain (leanprover/lean4:v4.37.1 -> v4.37.1)
+          REV=$(cut -d: -f2 lean-toolchain)
+          mkdir -p docbuild
+          cat > docbuild/lakefile.toml <<EOF
+          name = "docbuild"
+          reservoir = false
+          version = "0.1.0"
+          packagesDir = "../.lake/packages"
+
+          [[require]]
+          scope = "leanprover"
+          name = "doc-gen4"
+          rev = "$REV"
+
+          [[require]]
+          name = "Matveev"
+          path = "../"
+          EOF
+          cd docbuild
+          MATHLIB_NO_CACHE_ON_UPDATE=1 ~/.elan/bin/lake update Matveev
+          # Rewrite the project's pages on every run (Lake would skip them after a cache restore).
+          rm -f .lake/build/doc-data/*.docs_built
+          ~/.elan/bin/lake build Matveev:docs
+          du -sh .lake/build/doc
+      # Saved even when the build fails, so that the next run continues from there.
+      - name: Save the documentation
+        if: always() && steps.docs-cache.outcome == 'success'
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            docbuild/.lake/build/doc
+            docbuild/.lake/build/doc-data
+            docbuild/.lake/build/api-docs.db
+            docbuild/.lake/build/doc-manifest.json
+          key: docs-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}-${{ github.run_id }}
+      - name: Front page (docs/api-home.html in place of doc-gen4's welcome text)
+        run: |
+          python3 - <<'EOF'
+          import re
+          home = re.sub(r'<!--.*?-->', '', open('docs/api-home.html', encoding='utf-8').read(), flags=re.S)
+          head = re.search(r'<head-extra>(.*?)</head-extra>', home, re.S).group(1).strip()
+          body = re.search(r'<main-content>(.*?)</main-content>', home, re.S).group(1).strip()
+          p = 'docbuild/.lake/build/doc/index.html'
+          t = open(p, encoding='utf-8').read()
+          built = re.search(r'<p>This was built using Lean 4.*?</p>', t, re.S).group(0)
+          t, n1 = re.subn(r'<title>Index</title>', lambda m: head, t)
+          t, n2 = re.subn(r'<main>.*?</main>', lambda m: '<main><a id="top"></a>' + body + built + '</main>', t, flags=re.S)
+          assert n1 == 1 and n2 == 1, (n1, n2)
+          open(p, 'w', encoding='utf-8').write(t)
+          EOF
+      # sitemap.xml lists the front page and this project's pages (not the Mathlib ones), for
+      # Google Search Console and Bing Webmaster Tools. Files in docs/pages-root/ (the search engines'
+      # site-verification files) are copied to the root of the site.
+      - name: Sitemap and site-verification files
+        run: |
+          python3 - <<'EOF'
+          import pathlib
+          base = 'https://jcobosmeta.github.io/lean-matveev-theorem/'
+          doc = pathlib.Path('docbuild/.lake/build/doc')
+          pages = [''] + sorted(p.relative_to(doc).as_posix() for p in [doc / 'Matveev.html', *doc.glob('Matveev/**/*.html')])
+          urls = ''.join(f'<url><loc>{base}{p}</loc></url>\n' for p in pages)
+          (doc / 'sitemap.xml').write_text(
+              '<?xml version="1.0" encoding="UTF-8"?>\n'
+              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n', encoding='utf-8')
+          print(len(pages), 'pages in sitemap.xml')
+          EOF
+          if [ -d docs/pages-root ]; then cp -v docs/pages-root/* docbuild/.lake/build/doc/; fi
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docbuild/.lake/build/doc
+      - id: deployment
+        uses: actions/deploy-pages@v5

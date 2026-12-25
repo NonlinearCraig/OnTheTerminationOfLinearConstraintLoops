@@ -1,0 +1,204 @@
+\op{15}{Geometric nontermination arguments}{15}
+
+\lead{Decision, size and sufficiency.}
+Without a supplied size, existence is $\NP$-complete in each
+of $\Q,\R,\Z$. Over the fields $n$ directions suffice and can be
+necessary. Over $\Q$ and $\Z$ a witness of polynomial total bit
+length exists whenever any witness exists. Real arguments suffice
+for all nonterminating real SLC loops. Rational and integer
+arguments can miss infinite runs even for deterministic updates.
+These statements concern a free start throughout.
+
+A geometric nontermination argument (GNTA) of size $m$ for a free
+start~\cite[Definition~5]{lh}, \cite[Definition~6.6]{termSurvey}
+consists of a point $x$, vectors $y_1,\ldots,y_m$ and nonnegative
+scalars $\lambda_1,\ldots,\lambda_m,\mu_1,\ldots,\mu_{m-1}$ satisfying
+\begin{align}
+ &(x,x+\textstyle\sum_i y_i)\in P,\label{eq:gn-point}\\
+ &(y_i,\lambda_i y_i+\mu_{i-1}y_{i-1})\in\rec P
+              \quad(1\le i\le m),\label{eq:gn-rays}
+\end{align}
+where the second summand is zero for $i=1$. Size zero means a
+fixed point. A rational argument requires all its data to be rational.
+For an integer argument all data, including the multipliers, are
+integral. The recession constraints refer to the homogeneous rows
+of the input. Zero directions are allowed.
+
+\begin{samepage}
+\begin{theorem}[Arguments over the fields]
+\label{thm:gn}
+For closed rational SLC loops in dimension $n$ the following hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item A real GNTA exists exactly when the loop has an infinite real run.
+\item A rational GNTA exists exactly when there is a profile
+as in~\eqref{eq:rec-profile} with $E\subseteq\Q\cap[1,\infty)$.
+\item Over either field size $n$ or less and $\lambda_i\ge1$ suffice.
+The bound is sharp. Existence without a supplied size is
+$\NP$-complete over each field.
+\end{enumerate}
+\end{theorem}
+\end{samepage}
+
+The real implication uses the regular-run theorem and the cone
+construction of Karimov, Ouaknine and Worrell~\cite[Theorem~20
+and Section~9]{kow}. We give the steps that preserve the
+coefficient field and produce the bidiagonal form in~\eqref{eq:gn-rays}.
+
+\subsection{An ordered triangular action}
+Call a sequence regular over $K\in\{\Q,\R\}$ if it is a finite
+sum $\sum_\rho \rho^j p_\rho(j)$ with $\rho>0$ in $K$ and polynomial
+coefficients in $K$. We use the following form of the compression
+argument in~\cite[Section~9]{kow}.
+
+\begin{lemma}\label{lem:ordered-action}
+Given a regular $K$-run with all rates $\ge1$, there are
+$x\in K^n$, a matrix $V$ with $m\le n$ independent columns,
+$b\ge0$ and a nonnegative upper triangular $m$-by-$m$ matrix $U$,
+all over $K$, such that
+\[
+ (x,x+Vb)\in P,\quad (Vq,VUq)\in\rec P\quad(q\ge0),\qquad
+ U_{11}\ge\cdots\ge U_{mm}\ge1 .
+\]
+\end{lemma}
+\begin{proof}
+On regular scalar sequences with rates at least $r>0$, the
+operator $S-r$ preserves eventual nonnegativity. On a leading
+rate above $r$ it preserves the leading sign, and at rate $r$
+it takes a positive multiple of a forward difference. In this
+last case a constant polynomial leaves zero since no smaller
+rate occurs.
+
+For the given run $x_j$ put $a^1=(S-1)x$. Applying this observation
+to the slacks gives a run of $\rec P$ on a tail. If $a^1=0$, use
+$m=0$. Otherwise list the rates of $a^1$ in nondecreasing order
+$r_1,\ldots,r_l$, with multiplicity $1+\deg p_\rho$ for a term
+$\rho^j p_\rho(j)$. Set $a^{i+1}=(S-r_i)a^i$. Each sequence is a
+run of $\rec P$ on a common tail, since at each step all remaining
+rates are at least $r_i$. The last $a^l$ is a nonzero pure
+exponential and $a^{l+1}=0$.
+
+Work backwards. Select a vector of $a^l$ on that tail as the first
+generator, with successor $r_l$ times itself. After processing
+$a^{i+1}$ assume it eventually has strictly positive coordinates
+in the independent generators selected so far and the later
+sequences eventually lie in their cone. Write $\alpha_j$ for its
+coordinates, starting at a sufficiently large $N$. Since
+$a^{i+1}_{j+1}=r_{i+1}a^{i+1}_j+a^{i+2}_j$ and $a^{i+2}_j$
+is in the cone (possibly zero), uniqueness of coordinates gives
+$\alpha_{j+1}\ge r_{i+1}\alpha_j\ge r_i\alpha_j$ componentwise.
+If $a^i_N$ is in their span, its subsequent coordinates satisfy
+$\beta_{j+1}=r_i\beta_j+\alpha_j$. Thus
+$\beta_j/r_i^{j-N}\ge\beta_N+(j-N)\alpha_N/r_i$ and no generator
+is needed. Otherwise append $a^i_N$ with successor
+$r_i a^i_N+a^{i+1}_N$. The same recurrence shows that $a^i_j$
+has strictly positive coordinates in the enlarged basis for $j>N$.
+All coordinates used here lie in $K$ by linear independence.
+
+The selected successors give the columns of $U$ in this basis.
+They use only earlier generators besides the current one and
+the diagonal rates occur in nonincreasing order. Take $x=x_j$
+where $a^1_j=Vb$ on the final tail.
+\end{proof}
+
+\subsection{From the triangular action to a single chain}
+\begin{lemma}\label{lem:bidiagonal}
+The data of Lemma~\ref{lem:ordered-action} give a GNTA over the
+same field of size at most $m$ with all diagonal rates at least one.
+\end{lemma}
+\begin{proof}
+The case $m=0$ gives a fixed point. Otherwise write $\rho_i=U_{ii}$.
+Put
+\[
+       q_0=b,\qquad q_{j+1}=(U-\rho_{m-j}I)q_j
+                                  \quad(0\le j<m).
+\]
+Inductively $q_j\ge0$ and its support is contained in the first
+$m-j$ coordinates. On that leading block we subtract the smallest
+diagonal entry, leaving a nonnegative matrix with last row zero.
+In particular $q_m=0$.
+
+Starting at $x$, take successive displacements $VU^t b$ for
+$t\ge0$. Adding the recession pair $(VU^t b,VU^{t+1}b)$ to edge
+$t$ gives edge $t+1$. Let $x_*$ be the source of edge $m-1$.
+Expand $Uq_j=\rho_{m-j}q_j+q_{j+1}$ repeatedly to obtain
+\[
+                U^{m-1}b=\sum_{j=0}^{m-1}c_jq_j,\qquad c_j>0 .
+\]
+Every index $j$ occurs by advancing $j$ times and staying
+$m-1-j$ times, and all stay weights are positive. Define
+\[
+ y_i=c_{m-i}Vq_{m-i},\quad \lambda_i=\rho_i\quad(1\le i\le m),
+ \qquad \mu_{i-1}=\frac{c_{m-i}}{c_{m-i+1}}\quad(2\le i\le m).
+\]
+The expansion gives~\eqref{eq:gn-point} at $x_*$. The recurrence
+for the $q_j$ gives~\eqref{eq:gn-rays} by nonnegative scaling.
+In fact $c_{m-i}VUq_{m-i}=\rho_i y_i+\mu_{i-1}y_{i-1}$
+for $i>1$, and at $i=1$ the extra term vanishes since $q_m=0$.
+The $c_j$ are positive even if some $q_j$ are zero.
+Moving the base point ensures that the \emph{sum} of the directions
+is exactly the initial displacement.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gn}]
+Let $Y$ have columns $y_i$, and $U_*$ have diagonal $\lambda_i$
+and superdiagonal $\mu_i$, all other entries zero. Any GNTA gives
+a run with displacements $YU_*^j\ones$ by adding recession edges,
+as in~\cite[Proposition~6]{lh}. Conversely an infinite real run
+gives a regular real run with all rates at least one by
+\cite[Theorem~20]{kow}. The two lemmas apply.
+
+For a rational GNTA the displacements, and hence the states after
+summation, are on a tail exponential polynomials over $\Q$ with
+positive rational rates. This follows by triangularity, discarding
+the nilpotent transient and including rate one for summation.
+Drop all terms of rate below one from the states. For each original
+slack this deletes exactly its terms of rate below one. The slack
+then either vanishes or retains its positive leading coefficient.
+The new sequence is a run on a tail. Split states using a dominating
+rational exponential as in Theorem~\ref{thm:rat-rec}. All resulting
+rates are rational and at least one. Lemma~\ref{lem:rate-degree}
+gives the required profile. Conversely such a profile, after
+normalization by the scale and a shift, gives a regular rational
+run with these rates. The lemmas again apply.
+
+For rational arguments the verification in
+the \hyperref[sec:rec-size]{certificate bound for OP10(a)} now requires rational rates $\rho\ge1$.
+An original rate at a cut is rational by hypothesis and the
+interior choices are dyadic. The cut at one preserves the lower
+bound. This proves membership in $\NP$. For real arguments use
+\cite[Theorem~1]{zzg}. The ray in
+\hyperref[op2]{OP2} gives a rational argument with
+$y_1=(\gamma-1)X_0$ and $\lambda_1=\gamma$, so both problems
+are $\NP$-hard.
+
+For optimality use $x_i\ge0$ for all $i$ and
+\[
+              x'_1=x_1+1,\qquad x'_i=x_i+x_{i-1}\quad(2\le i\le n).
+\]
+From any start the successive displacement coordinates are
+polynomials in time of respective degrees $0,\ldots,n-1$, as
+follows by summation. They are linearly independent, so the
+displacement vectors span dimension $n$. A size-$m$ argument
+keeps every displacement in the span of its $m$ directions.
+For an explicit size-$n$ witness take $x=(1,\ldots,1,0)$
+(with $n-1$ ones), $y_i=e_{n+1-i}$, and all diagonal and
+superdiagonal parameters equal to one. The point displacement
+is $\ones$ and the homogeneous update sends $e_j$ to
+$e_j+e_{j+1}$, with $e_{n+1}=0$.
+\end{proof}
+
+To obtain a witness without a size parameter, first run the
+decision procedure. On a positive instance over $\R$, sample the
+real algebraic systems for sizes through $n$ until one succeeds.
+Over $\Q$, enumerate rational tuples of sizes at most $n$ in
+increasing bit length and check~\eqref{eq:gn-point}--\eqref{eq:gn-rays}.
+Theorem~\ref{thm:gn} guarantees termination of this search.
+The complexity bound concerns the decision problem.
+
+Over $\Q$ even the loop $x\ge1,\ (x',y')=(y,x+y)$ has an infinite
+run from $(1,1)$ but no rational GNTA. Its update matrix $M$ has irreducible
+characteristic polynomial $z^2-z-1$ and no eigenvalue one. Any
+nonzero rational displacement therefore generates an orbit under
+$M$ with this minimal polynomial, incompatible with the split
+annihilator of $YU_*^j\ones$ over $\Q$. The same example excludes
+integer arguments.

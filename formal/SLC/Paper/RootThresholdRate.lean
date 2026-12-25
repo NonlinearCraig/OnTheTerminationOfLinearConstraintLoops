@@ -1,5 +1,5 @@
 import SLC.Paper.RootThresholdPell
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Data.Rat.BigOperators
 import Mathlib.Data.Rat.Cast.Order
 

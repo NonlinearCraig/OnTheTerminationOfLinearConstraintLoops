@@ -27,12 +27,12 @@ theorem put_pr (B d : ℕ) : Primrec (put B d) :=
 variable {m B : ℕ}
 
 def Codes (B : ℕ) (x : Fraction) (s : Stack m) : Prop :=
-  0 < x.2 ∧ value x = code B s
+  0 < x.2 ∧ value x = StackCode.code B s
 
 theorem Codes.push {s : Stack m} {x : Fraction} (h : Codes B x s) (b : 0 < B)
     (d : Digit m) : Codes B (put B d.val x) (d::s) := by
   refine ⟨Nat.mul_pos b h.1,?_⟩
-  rw [code,StackCode.push,← h.2]
+  rw [StackCode.code,StackCode.push,← h.2]
   have n : (x.2 : ℚ) ≠ 0 := by exact_mod_cast h.1.ne'
   have t : (B : ℚ) ≠ 0 := by exact_mod_cast b.ne'
   unfold value put
@@ -47,7 +47,7 @@ theorem trail_pr (B a z : ℕ) : Primrec (trail B a z) :=
 
 theorem trail_codes (b : 0 < B) (a z : Digit m) (n : ℕ) :
     Codes B (trail B a.val z.val n) (List.replicate n a ++ [z]) := by
-  have e : Codes B (0,1) ([] : Stack m) := ⟨by decide,by simp [code,value]⟩
+  have e : Codes B (0,1) ([] : Stack m) := ⟨by decide,by simp [StackCode.code,value]⟩
   induction n with
   | zero => exact e.push b z
   | succ n ih =>
@@ -72,7 +72,7 @@ theorem payload_eq (b : 0 < B) (n : ℕ) :
   have h : Codes B (payload pc i e B n) (e.encodeTape (beginTape pc i n)).2 := by
     cases n with
     | zero =>
-      have z : Codes B (0,1) ([] : Stack m) := ⟨by decide,by simp [code,value]⟩
+      have z : Codes B (0,1) ([] : Stack m) := ⟨by decide,by simp [StackCode.code,value]⟩
       exact z.push b (e.mark (.inl pc) (some (Zeroes R)))
     | succ n =>
       have c := (trail_codes b (e.plain (some (high i))) (e.plain (some (Zeroes R))) n).push b

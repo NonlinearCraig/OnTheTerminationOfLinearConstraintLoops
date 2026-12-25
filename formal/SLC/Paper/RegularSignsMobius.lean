@@ -82,12 +82,12 @@ theorem unwarp {I L : Type} [Fintype L] {Q : I → L → ℝ[X]} {v u : L → Se
     rw [rows_sum]
     exact sum_eq_zero fun a ha => hy a ha i
   · obtain ⟨μ,mem,margin,large⟩ := sel j
-    rw [sum_apply] at margin
+    rw [Finset.sum_apply] at margin
     obtain ⟨a,ha,le,good⟩ := transfer_margin he hb (x := fun a => x a j)
       (y := fun a => y a j) pos (fun a h => hx a h j) (fun a h => blocks a h j)
       (fun a h => same a h j) mem margin
     refine ⟨_,mem_image_of_mem (rate η β) ha,?_,fun h => ?_⟩
-    · rw [sum_apply]
+    · rw [Finset.sum_apply]
       exact good
     exact rate_one he hb (div _ h).1 ((large (div _ h).2).trans le)
   intro s hs

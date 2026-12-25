@@ -153,7 +153,7 @@ theorem Bases.halts (hw : Bases w) (h : Register.Halts M pc x) :
 theorem Bases.reflect (hw : Bases w) {k : ℕ} (h : Time (program w M) k (embed w pc x)) :
     Register.Halts M pc x := by
   induction k using Nat.strong_induction_on generalizing pc x with
-  | h k ih =>
+  | ind k ih =>
     cases op : M pc with
     | halt => exact .done op
     | inc i l =>

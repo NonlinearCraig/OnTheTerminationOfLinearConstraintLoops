@@ -157,7 +157,7 @@ theorem decompose (P : Rows n r) {H : ℕ} (pos : 1 ≤ H) (h : Height P H)
       rfl
     simp only [cast]
     have eqh := congrFun eq head
-    simp only [sum_apply,Pi.smul_apply,smul_eq_mul] at eqh
+    simp only [Finset.sum_apply,Pi.smul_apply,smul_eq_mul] at eqh
     exact eqh
   · simp only [lift_proj,← map_smul,← map_sum,eq,proj_encode]
 

@@ -57,7 +57,7 @@ theorem determinant_derivative :
 theorem q_step (t : ℕ) :
     ((t : ℤ)+1) * q U (t+1) = ∑ j, ∑ i, U i j * B U t j i := by
   have h := congrArg (fun f : ℤ[X] => f.coeff t) (determinant_derivative U)
-  simp only [coeff_derivative,finset_sum_coeff,coeff_mul_C] at h
+  simp only [coeff_derivative,finsetSum_coeff,coeff_mul_C] at h
   rw [mul_comm]
   simpa only [q,B,mul_comm] using h
 
@@ -90,7 +90,7 @@ theorem B_step (t : ℕ) (i j : Fin r) :
     B U (t+1) i j + (∑ l, U l j * B U t i l) =
       if i = j then q U (t+1) else 0 := by
   have h := congrArg (fun f : ℤ[X] => f.coeff (t+1)) (matrix_id U i j)
-  simpa only [q,B,coeff_add,coeff_X_mul,finset_sum_coeff,coeff_mul_C,
+  simpa only [q,B,coeff_add,coeff_X_mul,finsetSum_coeff,coeff_mul_C,
     apply_ite (fun f : ℤ[X] => f.coeff (t+1)),coeff_zero,mul_comm] using h
 
 theorem q_last : q U r = U.det := by
@@ -107,7 +107,7 @@ theorem q_last : q U r = U.det := by
     refine prod_congr rfl fun i _ => ?_
     rw [pencil_entry]
     split <;> simp [coeff_one]
-  simp only [q,Matrix.det_apply',finset_sum_coeff,coeff_intCast_mul,top,Int.cast_id]
+  simp only [q,Matrix.det_apply',finsetSum_coeff,coeff_intCast_mul,top,Int.cast_id]
 
 end
 end SLC.Determinant

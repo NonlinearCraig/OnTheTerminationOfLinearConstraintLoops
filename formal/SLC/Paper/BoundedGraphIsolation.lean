@@ -1,6 +1,6 @@
 import SLC.Paper.BoundedGraph
 import SLC.Paper.Isolation
-import Mathlib.Data.Real.Archimedean
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
 
 /-!
 # Bounded polyhedra and the reduction in Corollary 44

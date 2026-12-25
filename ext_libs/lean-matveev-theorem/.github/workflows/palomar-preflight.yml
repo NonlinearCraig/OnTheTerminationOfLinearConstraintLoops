@@ -1,0 +1,25 @@
+name: Palomar preflight
+
+# Palomar's own mechanical check, run on this repository's runners (docs/palomar.md). It does not submit or
+# register anything. It runs by hand, and when this file changes on the preparation branch.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/palomar-prep]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  palomar-preflight:
+    # The same full commit in `uses` and in `pipeline_commit`.
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@44e9b92236abf993fa0e97c7d01046bd661a8d61
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 44e9b92236abf993fa0e97c7d01046bd661a8d61
+      request_id: preflight003
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'

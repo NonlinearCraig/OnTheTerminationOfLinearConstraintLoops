@@ -45,7 +45,7 @@ theorem dot_cast (m v : V ℚ r) :
 theorem F_cast (A : Model ℚ r) (v : V ℚ r) :
     F (liftModel K A) (liftVec K v) = liftVec K (F A v) := by
   funext i
-  change F (liftModel K A) (liftVec K v) i = (F A v i : K)
+  change F (liftModel K A) (liftVec K v) i = ((F A v i : ℚ) : K)
   apply le_antisymm
   · obtain ⟨a,e⟩ := max_row (liftModel K A) (liftVec K v) i
     rw [e]

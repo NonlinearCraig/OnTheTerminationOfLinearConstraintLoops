@@ -1,4 +1,5 @@
 import SLC.Paper.RegularSignsEliminate
+import Mathlib.Algebra.BigOperators.Pi
 import Mathlib.Tactic.Choose
 
 /-!
@@ -96,7 +97,7 @@ def Family (t : Finset ℝ) (x : J → Seq) : Prop :=
 omit [Fintype I] in
 theorem rows_sum (A : I → J → ℝ[X]) (t : Finset ℝ) (v : ℝ → J → Seq) (i : I) :
     rows A (∑ a ∈ t, v a) i = ∑ a ∈ t, rows A (v a) i := by
-  simp only [rows,sum_apply,map_sum]
+  simp only [rows,Finset.sum_apply,map_sum]
   exact sum_comm
 
 omit [Fintype I] in

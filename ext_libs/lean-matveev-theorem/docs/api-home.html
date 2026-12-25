@@ -1,0 +1,66 @@
+<!--
+Front page of the API documentation (https://jcobosmeta.github.io/lean-matveev-theorem/).
+The workflow .github/workflows/docs.yml puts the <head-extra> part into the <head> of doc-gen4's index.html
+and the <main-content> part in place of its "Welcome" text. Keep it in line with README.md.
+-->
+<head-extra>
+<title>Matveev's theorem in Lean 4: API documentation</title>
+<meta name="description" content="A complete Lean 4 / Mathlib proof of Matveev's theorem (explicit lower bounds for linear forms in logarithms, Baker's method) and of Baker's theorem. No sorry, standard axioms only."/>
+</head-extra>
+<main-content>
+<h1>Matveev's theorem in Lean 4</h1>
+<p>A complete, computer-checked proof of <b>Matveev's theorem</b>: an explicit lower bound for linear forms in logarithms
+of algebraic numbers (E. M. Matveev, 2000). It is written in <a href="https://lean-lang.org">Lean 4</a> with
+<a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>. Nothing is assumed beyond Lean's three standard
+axioms, and there is no <code>sorry</code>.</p>
+<p>These pages are the API documentation: every definition and theorem, with its statement and a link to its source.
+The project itself, with an introduction, the references and how to use it, is on GitHub:
+<a href="https://github.com/jcobosmeta/lean-matveev-theorem">jcobosmeta/lean-matveev-theorem</a>.</p>
+
+<h2>The theorem</h2>
+<blockquote>
+<p><b>Theorem</b> (Matveev; in this form Bugeaud–Mignotte–Siksek, Theorem 9.4). Let <code>α₁, …, αₙ</code> be nonzero
+elements of a number field of degree <code>D</code> inside <code>ℂ</code>, and let <code>b₁, …, bₙ</code> be integers with
+<code>|bᵢ| ≤ B</code>. If <code>Λ = α₁^b₁ ⋯ αₙ^bₙ − 1</code> is not 0, then</p>
+<p><code>log |Λ| &gt; −3 · 30ⁿ⁺⁴ · (n+1)^5.5 · D² · (1 + log D) · (1 + log nB) · A₁ ⋯ Aₙ</code>,</p>
+<p>where <code>Aᵢ ≥ max {D h(αᵢ), |log αᵢ|, 0.16}</code>, and <code>h</code> is the absolute logarithmic height.</p>
+</blockquote>
+<p>For real numbers there is a sharper version, with the constant <code>1.4 · 30ⁿ⁺³ · n^4.5</code>. For example, for
+integers <code>m, n ≥ 1</code> with <code>B = max(m, n)</code>: <code>|2ᵐ · 3⁻ⁿ − 1| &gt; (e·B)^(−C)</code> with
+<code>C ≈ 5.9 · 10⁸</code>.</p>
+
+<h2>Main results</h2>
+<ul>
+<li><a href="./Matveev/Statement.html#Matveev.matveev"><code>Matveev.matveev</code></a>: Matveev's theorem, in the form above.
+The file <a href="./Matveev/Statement.html">Matveev.Statement</a> states it with all conventions.</li>
+<li><a href="./Matveev/Statement.html#Matveev.matveev_real"><code>Matveev.matveev_real</code></a> and
+<a href="./Matveev/StatementSigned.html#Matveev.matveev_real_signed"><code>Matveev.matveev_real_signed</code></a>:
+the sharper bound for real numbers (the second allows negative numbers).</li>
+<li><a href="./Matveev/Thm22.html#Matveev.matveev_thm22"><code>Matveev.matveev_thm22</code></a>: Matveev's Theorem 2.2,
+from which Matveev's theorem and the consequences below are deduced.</li>
+<li><a href="./Matveev/AdditiveForm.html#Matveev.matveev_additive"><code>Matveev.matveev_additive</code></a>:
+Corollary 2.3, the additive form <code>Λ = Σ bⱼ log αⱼ</code>.</li>
+<li><a href="./Matveev/BakerWustholz.html#Matveev.bakerWustholz"><code>Matveev.bakerWustholz</code></a>:
+the Baker–Wüstholz theorem (1993), as stated in the Lean eval benchmark.</li>
+<li><a href="./Matveev/Baker/Theorem21.html#Matveev.Baker.baker"><code>Matveev.Baker.baker</code></a>: Baker's theorem.
+If logarithms of algebraic numbers are linearly independent over the rationals, they are linearly independent,
+together with 1, over the algebraic numbers. Also
+<a href="./Matveev/Baker/Theorem31.html#Matveev.Baker.baker_effective"><code>Matveev.Baker.baker_effective</code></a>.</li>
+<li>Forms that applications use:
+<a href="./Matveev/Consequences.html#Matveev.matveev_rat"><code>matveev_rat</code></a> (rational numbers),
+<a href="./Matveev/Consequences.html#Matveev.unit_lower_bound"><code>unit_lower_bound</code></a> (the unit equation),
+<a href="./Matveev/Consequences.html#Matveev.prime_lower_bound"><code>prime_lower_bound</code></a> and
+<a href="./Matveev/Consequences.html#Matveev.two_pow_lower_bound"><code>two_pow_lower_bound</code></a>
+(<code>S</code>-integers and powers).</li>
+<li><a href="./Matveev/StatementCheck.html#Matveev.StatementCheck.two_three"><code>StatementCheck.two_three</code></a>:
+the example with powers of 2 and 3; the file <a href="./Matveev/StatementCheck.html">Matveev.StatementCheck</a> has
+other checks of the statement.</li>
+</ul>
+<p>The tools behind them include a zero estimate on <code>𝔾ₐ × 𝔾ₘⁿ</code>, a Siegel lemma of Bombieri–Vaaler type,
+Minkowski's second theorem in a packing form, interpolation determinants and the Rosser–Schoenfeld bound
+<a href="./Matveev/Cited/RosserSchoenfeld.html#Matveev.rosser_schoenfeld_psi"><code>ψ(n) ≤ 1.03883 n</code></a>.
+The list of all files is in the menu; <a href="./Matveev.html">Matveev</a> imports all of them.
+<a href="https://github.com/jcobosmeta/lean-matveev-theorem/blob/main/docs/RESULTS.md">RESULTS.md</a> describes them,
+and <a href="https://github.com/jcobosmeta/lean-matveev-theorem/blob/main/docs/related-work.md">related-work.md</a>
+credits earlier formalizations by other people.</p>
+</main-content>

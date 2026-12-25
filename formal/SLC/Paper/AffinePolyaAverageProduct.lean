@@ -23,7 +23,7 @@ def average (N D : ℕ) (b : ℕ → ℝ → ℝ) : ℝ[X] :=
 
 theorem encode_coeff (d : ℕ) (f : ℕ → ℝ) (i : ℕ) :
     (encode d f).coeff i = d.choose i * f i := by
-  rw [encode,finset_sum_coeff]
+  rw [encode,finsetSum_coeff]
   simp only [coeff_C_mul,coeff_X_pow]
   by_cases le : i ≤ d
   · rw [sum_eq_single i]
@@ -53,7 +53,7 @@ theorem transpose (N D : ℕ) (b : ℕ → ℝ → ℝ) :
 
 theorem product (N D l : ℕ) (b : ℕ → ℝ → ℝ) :
     (average N D b).coeff l = (N+D).choose l * beta N D l b := by
-  rw [transpose,finset_sum_coeff,beta,mul_sum]
+  rw [transpose,finsetSum_coeff,beta,mul_sum]
   apply sum_congr rfl
   intro i hi
   rw [coeff_C_mul,coeff_mul_X_pow',encode_coeff,urn]

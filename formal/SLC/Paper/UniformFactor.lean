@@ -48,7 +48,7 @@ private theorem build_degree (z : Fin (d+1) → ℤ) : (build z).natDegree ≤ d
 
 private theorem build_coeff (z : Fin (d+1) → ℤ) (c : Fin (d+1)) :
     (build z).coeff c.val = z c := by
-  rw [build,finset_sum_coeff,sum_eq_single c]
+  rw [build,finsetSum_coeff,sum_eq_single c]
   · simp
   · intro a _ ha
     rw [coeff_C_mul_X_pow,if_neg (fun e => ha (Fin.ext e.symm))]
@@ -92,7 +92,7 @@ theorem factor_height {f g p : ℤ[X]} (hg : g ≠ 0) (eq : f = g*p)
     · intro i
       by_cases hi : g.eval (x i) = 0
       · simp [hi]
-      · simp only [eval_mul,eval_C,build,eval_finset_sum,eval_pow,eval_X]
+      · simp only [eval_mul,eval_C,build,eval_finsetSum,eval_pow,eval_X]
         exact congrArg (g.eval (x i) * ·) (by simpa [a,v,hi] using law i)
     · have u := natDegree_mul_le.trans (Nat.add_le_add dg (build_degree z))
       have w := natDegree_mul_le.trans (Nat.add_le_add dg ((natDegree_C_mul_le m _).trans dp))

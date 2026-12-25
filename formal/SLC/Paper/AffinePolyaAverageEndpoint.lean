@@ -20,7 +20,7 @@ theorem localize (same : ∀ j ≤ N, j ≤ l → l ≤ j+D →
   let fixed := fun i (_ : ℝ) => b i u
   have f : average N D fixed = (1+X)^N * sample D b u :=
     constant N D u fixed (fun _ _ => rfl)
-  rw [← f,average,average,finset_sum_coeff,finset_sum_coeff]
+  rw [← f,average,average,finsetSum_coeff,finsetSum_coeff]
   apply sum_congr rfl
   intro i hi
   by_cases hi' : i ≤ l ∧ l ≤ i+D
@@ -70,7 +70,7 @@ theorem reflected (right : Bool) (hj : j ≤ M) (hl : l ≤ M) :
 theorem endpoint_coeff (right : Bool) (c : ℕ → ℝ) (hl : l ≤ N+D) :
     ((1+X)^N * endpointPoly right D c).coeff l =
       (N+D).choose l * ∑ j ∈ range (D+1), c j * ratio (N+D) (mirror right (N+D) l) j := by
-  rw [endpointPoly,mul_sum,finset_sum_coeff,mul_sum]
+  rw [endpointPoly,mul_sum,finsetSum_coeff,mul_sum]
   apply sum_congr rfl
   intro j hj
   have le := Nat.le_of_lt_succ (mem_range.mp hj)

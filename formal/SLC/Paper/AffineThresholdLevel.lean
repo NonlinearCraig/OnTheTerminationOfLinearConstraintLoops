@@ -51,12 +51,12 @@ private theorem represent {t u : ℚ} (h : Can A p b t) (no : ¬ Can A p b u)
   refine ⟨fun i => c⁻¹ * w i,fun i => mul_nonneg (inv_pos.mpr pos).le (nn i),?_,?_⟩
   · funext j
     refine Fin.lastCases ?_ (fun l => ?_) j
-    · simp only [sum_apply,Pi.smul_apply,smul_eq_mul,vec,last,Fin.snoc_last,
+    · simp only [Finset.sum_apply,Pi.smul_apply,smul_eq_mul,vec,last,Fin.snoc_last,
         mul_assoc,← mul_sum]
       exact inv_mul_cancel₀ pos.ne'
     · have hj : ∑ i, w i * A i l = 0 := by
         simpa [Chain.row_apply,Pi.single_apply,mul_ite] using zero (Pi.single l 1)
-      simp only [sum_apply,Pi.smul_apply,smul_eq_mul,vec,last,Fin.snoc_castSucc,
+      simp only [Finset.sum_apply,Pi.smul_apply,smul_eq_mul,vec,last,Fin.snoc_castSucc,
         mul_assoc,← mul_sum,hj,mul_zero,Pi.zero_apply]
   · simp only [mul_assoc,← mul_sum]
     exact (lt_inv_mul_iff₀ pos).mpr (sub_pos.mp strict)

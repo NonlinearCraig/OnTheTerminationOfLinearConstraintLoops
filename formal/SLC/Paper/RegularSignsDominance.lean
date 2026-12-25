@@ -53,7 +53,7 @@ omit [Fintype J] in
 theorem Family.minor {y : J → Seq} (h : Family t y) (hr : 0 < R)
     (below : ∀ a ∈ t, 0 < a ∧ a < R) (j : J) : Minor R 0 (y j) := by
   obtain ⟨u,hu,rfl⟩ := h
-  rw [show (∑ a ∈ t, u a) j = fun n => ∑ a ∈ t, u a j n by funext n; simp only [sum_apply]]
+  rw [show (∑ a ∈ t, u a) j = fun n => ∑ a ∈ t, u a j n by funext n; simp only [Finset.sum_apply]]
   exact Minor.sum hr t (fun a => u a j)
     (fun a ha => (hu a ha j).minor (below a ha).1 (below a ha).2)
 

@@ -87,7 +87,7 @@ theorem slack_realized (M : ℕ) : Realized K (some (M+2)) none := by
     fun i => (Slack.rhs i : K),?_,fun _ _ _ => Slack.deterministic M,?_,?_⟩
   · exact ⟨![0,1,0],_,(Slack.step_iff _ _ _).mpr ⟨by simp [Slack.guard],rfl⟩⟩
   · intro k
-    simpa using Slack.depth (K := K) M k
+    simpa [Slack.Step] using Slack.depth (K := K) M k
   · intro n
     exact ⟨by simp,fun _ => Slack.runtime M n⟩
 
@@ -95,7 +95,7 @@ theorem dec_realized : Realized K (some 1) none := by
   refine ⟨K,Fin 3,_,_,inferInstance,inferInstance,decA,decB,decC,⟨1,_,(dec_iff _ _).mpr ⟨le_rfl,rfl⟩⟩,?_,?_,?_⟩
   · exact fun _ _ _ h g => ((dec_iff _ _).mp h).2.trans ((dec_iff _ _).mp g).2.symm
   · intro k
-    simpa using dec_depth (K := K) k
+    simpa [dec] using dec_depth (K := K) k
   · intro n
     exact ⟨by simp,fun _ => dec_runtime n⟩
 
@@ -103,7 +103,7 @@ theorem stay_realized : Realized K none none := by
   refine ⟨K,Bool,_,_,inferInstance,inferInstance,idA,idB,fun _ => 0,⟨0,0,(stay_iff _ _).mpr rfl⟩,?_,?_,?_⟩
   · exact fun _ _ _ h g => ((stay_iff _ _).mp h).trans ((stay_iff _ _).mp g).symm
   · intro k
-    simpa using stay_depth (K := K) k
+    simpa [stay] using stay_depth (K := K) k
   · intro n
     exact ⟨by simp,fun _ => stay_runtime n⟩
 

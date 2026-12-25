@@ -1,0 +1,301 @@
+\subsection{Integer states and the trace of one convex set}
+
+\begin{theorem}[One polyhedron on the lattice]\label{thm:lattice}
+Given a rational SLC relation, deciding whether some rational
+polyhedron has a recurrent integer trace is $\Sigma^0_1$-complete.
+The result persists if the polyhedron must be bounded. In the
+reduction, a positive instance has the convex hull of a finite
+integer cycle as a witness. On a negative instance no convex set,
+even one defined without any restriction on its coefficients or
+closedness, has a recurrent integer trace.
+\end{theorem}
+
+Enumerate rational polyhedra, checking boundedness if requested
+by linear programming. For a candidate $G$, nonemptiness of
+$G\cap\Z^n$ and
+\[
+ \forall x\in\Z^n\ \bigl(x\in G\ \Longrightarrow\
+      \exists y\in\Z^n\ (y\in G\ \land\ (x,y)\in P)\bigr)
+\]
+are Presburger tests. For hardness we reduce Diophantine
+solvability over $\N$ (including zero)~\cite{dprm}.
+The main difficulty is to make a zero assertion reliable using
+only one linear relation. We arrange that a failed assertion
+would force a lattice point with no infinite continuation into
+the convex witness. The construction also controls every lattice
+point that convexification introduces in the positive case.
+
+\subsubsection{A finite program of additions and zero assertions}
+Separate positive and negative monomials and introduce intermediate
+variables. We obtain nonnegative integer unknowns, linear equations
+and gates $ab=c$. The finite program uses signed integer registers,
+additions by fixed vectors, nondeterministic choices and assertions
+that a register is zero. Two further resources $D,F$ must remain
+nonnegative. Each assertion has a separate control location.
+A round has the following stages.
+
+\begin{enumerate}[label=\arabic*.]
+\item Assert that all registers except $D,F$ are zero, one by one.
+\item For each unknown, repeat an addition any finite number of
+times to guess its value. Increase a dedicated tally by one and
+add the corresponding coefficients to all linear residuals and
+gate registers in the same step. Add the constant terms once
+and assert that every linear residual is zero.
+\item Process each multiplication gate using its own registers
+$(O,I,J,Z)$ initialized by the guesses to $(a,b,0,-c)$.
+The same unknown may contribute in several roles.
+\item Clear each dedicated tally by repeated unit decrements and
+a zero assertion. Refill the resources as described below and
+return to the start.
+\end{enumerate}
+
+\noindent\begin{minipage}{\linewidth}
+For one gate use the following code. Each repeat chooses a
+nonnegative number of repetitions. Indentation delimits its body.
+\begin{quote}\small
+\begin{verbatim}
+repeat
+    O -= 1
+    repeat
+        I -= 1, J += 1, Z += 1
+    assert I = 0
+    repeat
+        J -= 1, I += 1
+    assert J = 0
+assert O = 0
+assert Z = 0
+repeat
+    I -= 1
+assert I = 0
+\end{verbatim}
+\end{quote}
+\end{minipage}\par
+The two inner assertions force exactly $b$ transfers followed
+by $b$ restorations in each outer repetition. Thus each outer
+iteration starts with $I=b,J=0$. The assertion on $O$ forces $a$
+iterations. The assertion on $Z$ now tests $ab=c$. The reasoning
+includes zero values. All gate registers end at zero.
+
+Each repetition of a guess, each decrement of $O$, every transfer
+or restoration and every clearing decrement also transfers one
+unit from $D$ to $F$. The refill stage can repeat the reverse
+transfer. All other actions preserve $D,F$. Every local control
+cycle outside refill consumes $D$ and a cycle inside refill consumes
+$F$. Consequently every infinite path visits the start infinitely
+often even if it starts inside a gate. A correct round with total
+consumption $L$ runs from $(D,F)=(L,0)$ and returns to that pair
+by refilling $L$ times. Each occurrence of a block uses its own
+control locations. More precisely, implement a repeat by a
+header with a continue edge and an exit edge, a fresh copy of
+the body, and a return to this same header. Use fresh locations
+for every syntactic occurrence, including the entry and exit
+of each assertion. Only the header of a given repeat merges
+its initial entry with its returns. All connecting and choice
+edges are zero-addition actions. There is just one return from
+refill to the entry of a round. Removing this return leaves the
+refill stage reachable from the other stages in only one direction,
+so no local cycle can mix consumption and refill.
+
+\subsubsection{One linear part and cyclic shifts}
+For each signed register $i$ choose a different odd prime $p_i$
+and put $N=\prod_i p_i$. Add a dummy register if necessary.
+Let $R_i$ cyclically permute $p_i$ coordinates indexed from zero
+and let $S_i=\operatorname{diag}(1,2,\ldots,2)$. Store a vector
+$x_i\in\Z^{p_i}$ and an auxiliary scalar $h_i\in\Z$. Write
+$z_i=S_i^{-1}x_i$. Every elementary edge uses the same linear
+part, with a fixed translation depending on the edge,
+\begin{equation}\label{eq:rot}
+ x'_i=S_iR_iS_i^{-1}x_i+S_i e_0\delta_i,\qquad h'_i=h_i+\delta_i .
+\end{equation}
+Here $e_0$ is the first unit vector and $\delta_i\in\Z$.
+Expand every ordinary action, including zero-addition connections,
+into a positive multiple of $N$ elementary edges with private
+interior locations. The size can be large. The reduction need
+only be computable. Only its last edge performs the additions
+and resource transfers. Between boundaries each block makes
+whole turns, so at the next boundary $z_i$ has gained just
+$e_0\delta_i$. Read the logical register as $z_{i,0}-z_{i,1}$.
+The auxiliary $h_i$ will recover visit indices in the positive
+case. The zero assertions test logical registers only. They impose
+no direct requirement on $h_i$.
+
+\lead{Integrality along infinite paths.}
+On an infinite integer path using these edges, every $z_i$ is
+integral at every time. A nonintegral coordinate would rotate to
+position zero in fewer than $p_i$ steps. Only integers are added,
+whereas $x_{i,0}=z_{i,0}$ must be integral. Each integer point of
+a recurrent trace admits an infinite continuation. We justify
+below that every integer edge of the final relation obeys
+\eqref{eq:rot} and the stated control rules.
+
+\subsubsection{Convexity enforces the assertion}
+Replace a zero assertion on register $i$ by a chain of length a
+multiple of $N$, with no additions or transfers. For each
+$j=0,\ldots,p_i-1$ place successive distinct locations $A_j,M_j,B_j$
+in this order, with the following distances.
+\begin{itemize}
+\item From the chain entrance to $A_j$ the distance is $j$ modulo $p_i$.
+\item From $A_j$ to $M_j$ it is $1$ modulo $p_i$ and $0$ modulo every
+other prime.
+\item From $A_j$ to $B_j$ it is a multiple of $N$.
+\end{itemize}
+The Chinese remainder theorem gives the distances. Add multiples
+of $N$ to leave distinct private ordinary locations immediately
+before and after each special location. The control vector at
+$M_j$ will be the midpoint of those at $A_j,B_j$.
+
+\begin{lemma}\label{lem:zero}
+On any path through a whole assertion chain inside a recurrent
+integer trace of a convex set, the entrance block $z_i$ is
+constant across its coordinates. The asserted register is zero.
+\end{lemma}
+\begin{proof}
+Write $w\in\Z^{p_i}$ for the entrance block. At the three
+locations its values are $R_i^jw,R_i^{j+1}w,R_i^jw$.
+All other blocks, all $h$ and both resources agree at the
+three locations. Let $U_j$ be the midpoint of the full states
+at $A_j,B_j$ and $V_j$ the actual state at $M_j$. The point
+$U_j$ is integral. It agrees with $V_j$ except possibly for
+\[
+          (V_j-U_j)_{x_i}=S_iR_i^jd,\qquad d=(R_i-I)w.
+\]
+If $d\ne0$, write $d=2^s d_*$ where $d_*$ has an odd entry.
+Its entries sum to zero and their number is odd, so some entry
+is even. Choose $j$ rotating that entry to position zero.
+The convex set contains
+\[
+                  U_j+2^{-s-1}(V_j-U_j).
+\]
+This point is integral because the zeroth numerator is even
+and the other positions have the factor two in $S_i$. Its
+normalized block has a nonintegral entry, contradicting the
+infinite-path observation. Hence $R_iw=w$.
+\end{proof}
+
+Conversely, from all-zero data the boundary values satisfy
+$z_i=e_0h_i$. At a correct assertion the tested block is zero,
+so all three locations in each triple have identical numerical data.
+
+\subsubsection{Encoding the graph by a single polyhedron}
+Give each ordinary location its own group and each triple one
+group. The control code $\ell$ consists of a group unit vector
+and an integer coordinate, zero at an ordinary location and
+$0,1,2$ respectively at $A,M,B$. At every choice, subdivide
+the outgoing actions so their immediate targets are distinct
+private ordinary locations. Each special location has a single
+ordinary successor, with distinct successors for the three
+members of a triple. These subdivisions fit inside the multiples
+of $N$ already allowed.
+
+Let $Y$ collect all $x_i,h_i,D,F$, let $T$ be their common
+linear part and let $d_e$ be the translation of elementary edge
+$e$. Use the relation
+\begin{equation}\label{eq:ctrl}
+\begin{split}
+ (\ell,\ell',Y'-TY)&\in\conv\{(\ell_{\mathrm{src}(e)},
+                     \ell_{\mathrm{dst}(e)},d_e):e\text{ an edge}\},\\
+ D,F,D',F'&\ge0 .
+\end{split}
+\end{equation}
+The finite rational convex hull has an effective description
+by weak linear inequalities. Convex weights are eliminated over
+the reals before taking the integer trace.
+
+\paragraph{Exactness on the integer lattice.}
+Write the convex weights as $\theta_e$. The nonnegative weights
+sum to one and the source and target group codes are integral.
+Thus all edges with $\theta_e>0$ have one common source group
+and one common target group. The integer control codes in the
+convex hull are exactly the listed ones. A group vector with nonnegative integer coordinates
+summing to one selects a single group. Within it the last
+coordinate is either fixed or in $\{0,1,2\}$. Ordinary codes and
+triple endpoints are extreme. From such a source there is either
+one outgoing edge or a choice among distinct ordinary target
+groups. An integral target selects a single edge. At a middle
+source the only possible mixture uses its own edge and equal
+weights on the two endpoint edges. Any positive weight on the
+latter makes their two private successor coordinates strictly
+fractional. More explicitly, within a triple the source digit
+$1$ gives $\theta_A=\theta_B$ and
+$\theta_M=1-2\theta_A$. Distinct ordinary successor groups force
+$\theta_A=\theta_B=0$. Thus each integer edge in \eqref{eq:ctrl}
+chooses an actual control edge including its translation. This proves the
+integrality assertion used in Lemma~\ref{lem:zero}.
+
+\subsubsection{Why the positive witness contains no extra lattice points}
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:lattice}]
+From any recurrent trace pick an integer point and repeatedly
+choose a successor in the trace. By \eqref{eq:ctrl} and the
+resource rule the path contains a complete round starting at
+the entry. Lemma~\ref{lem:zero} validates every assertion,
+including the initial clearing tests. No assumption about initial
+$h_i$ or a common offset in a block is needed. The boundary
+additions are exact, so the guesses in this round solve the
+Diophantine system.
+
+Conversely, take a solution and the round described above with
+all initial $x_i,h_i$ zero and resources $(L,0)$. It gives a
+finite integer cycle with state set $C_0$. We claim
+\[
+                  \conv C_0\cap\Z^n=C_0 ,
+\]
+where $n$ now denotes the full state dimension.
+First slice by the integral group vector. For a triple, numerical
+data at all three locations agree on each traversal. Thus even
+at the middle code the numerical slice is the convex hull of
+visits to that very location. It remains to analyze one fixed
+location at a time. At every program boundary in this specific
+cycle, $z_i=e_0h_i$. Hence it suffices at boundaries to give
+affine formulas for $h,D,F$. We use the fact that $D+F=L$.
+
+A single visit causes no problem. In a guess, a clearing loop or
+refill, data are affine in a consecutive integer visit index.
+It can be read by an integral affine expression in the corresponding
+tally $h_i$, the decremented register's $h_i$ or the resources.
+For a multiplication gate let $j$ count completed outer repetitions.
+The outer header has $0\le j\le a$ and the inner loops have $0\le j<a$.
+After decrementing $O$, the first inner header after $k$ transfers
+and the second after $k$ restorations have respectively
+\[
+\begin{array}{c|cccc}
+ &h_O&h_I&h_J&h_Z\\ \hline
+ \text{transfer}&a-j-1&b-k&k&-c+bj+k\\
+ \text{restore}&a-j-1&k&b-k&-c+b(j+1)
+\end{array}
+\qquad 0\le k\le b .
+\]
+Their resource consumption since entering the gate is respectively
+$(1+2b)j+1+k$ and $(1+2b)j+1+b+k$. All other registers are fixed,
+and $a,b,c$ are constants of this round. The indices are recovered
+from $h_O$ and $h_J$ or $h_I$. At the outer header the data are
+$(a-j,b,0,-c+bj)$ with consumption $(1+2b)j$ and $j=a-h_O$.
+The inner headers visit \emph{every} pair in the corresponding
+rectangle because both inner counts are exactly $b$ on each
+outer pass. If $a=0$ there are no inner visits, and if $b=0$
+an inner header has only the slice $k=0$.
+The inner assertions restrict one index to an endpoint. At a
+private choice location, continuing omits the last index and
+exiting selects it. Each fixed elementary step applies a fixed
+linear transformation and translation, changing the readout
+coordinates by known constants.
+
+Consequently the visits at each nonempty slice have the form
+$U(B_0\cap\Z^k)$ for an affine map $U$ and a box $B_0$ with
+integral endpoints, $k\le2$. The same description works on
+private paths since a fixed position after a fixed number of
+rotations is an affine image of its entry, and the shadow
+coordinates change only by fixed translations.
+There is an integer affine readout
+$L_0$ with $L_0(U(i))=i$ on these indices. For any integer $y$
+in the convex hull, $L_0(y)$ is integral and in $B_0$, and
+$U(L_0(y))=y$ by affinity. This proves the claim. Every point
+of the trace therefore has its cycle successor in the trace,
+and $\conv C_0$ is the required bounded rational polyhedron.
+\end{proof}
+
+The lower bound still holds for arbitrary real coefficients.
+For unbounded real-coefficient witnesses over $\Z$, enumeration
+of rational descriptions alone gives no upper bound.
+The assertion argument uses convexity of a recurrent trace
+support. An arbitrary infinite integer path need not pass the
+logical zero tests.

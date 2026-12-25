@@ -1,0 +1,53 @@
+\op{2}{Termination from arbitrary states}{2}
+\lead{Decidable over the rationals and reals. Undecidable over the integers.}
+The precise classification in \cite[Theorem~1]{zzg} is
+\[
+\begin{array}{c|cc}
+ & \text{termination} & \text{nontermination}\\ \hline
+\Q,\R & \coNP\text{-complete} & \NP\text{-complete}\\
+\Z & \Pi^0_2\text{-complete} & \Sigma^0_2\text{-complete}.
+\end{array}
+\]
+Karimov, Ouaknine and Worrell~\cite{kow} established real decidability.
+See also Wang and Tan~\cite{wangtan} for upper bounds.
+The integer result quantifies over all starts. At one specified integer
+state, the finite-horizon characterization in \hyperref[op16]{OP16}
+removes the existential choice of the start.
+
+\paragraph{A reduction used below.}
+The proof of \cite[Proposition~12]{zzg} gives a polynomial-time
+reduction from \textsc{Subset Sum} with the following gap. On a yes
+instance there are an integral $X_0$ and an integer $\gamma\ge1$
+such that $(tX_0,t\gamma X_0)\in P$ for all real $t\ge1$.
+Indeed the Boolean solution gives the edge at $t=1$, and the only
+inhomogeneous constraint is a lower bound $h\ge1$ on the scale.
+On a no instance even real path lengths are uniformly bounded.
+We will use the ray in \hyperref[op10a]{OP10} and
+\hyperref[op15]{OP15}. In particular, if $\gamma>1$ the difference
+of the edges at $t=2$ and $t=1$ is a recession direction by the ray
+property.
+
+\op{3}{Ranking reachable edges}{3}
+\lead{Undecidable.}
+An affine ranking $f$ must satisfy $f(x)\ge0$ and
+$\Delta f=f(x)-f(x')\ge1$ on every relevant edge.
+Here an edge is relevant exactly when it occurs on a finite path
+whose first state belongs to the prescribed initial polyhedron $S_0$.
+Later sources need not belong to $S_0$.
+
+By \cite[Theorem~56, depth one]{zzg}, existence of a rational affine
+ranking on these edges is $\Sigma^0_2$-complete. Checking a supplied
+ranking is $\Pi^0_1$-complete. In particular the rational question
+in the survey is undecidable even with a termination promise from
+$S_0$. The upper bounds reflect the order of quantifiers. For a
+fixed candidate and a fixed length we can look for a violating
+last edge by linear arithmetic. Verification quantifies universally
+over lengths, and synthesis first chooses the candidate.
+
+\paragraph{Why OP4 is a different decision problem.}
+For one proposed inductive polyhedron all obligations can be checked
+on single edges. The unbounded search then concerns the description
+of the polyhedron. In contrast, the time of a putative violation in
+OP3 has no prescribed bound. The next construction shows that even
+supplying a ranking for the reachable edges leaves the existence of
+some supported ranking undecidable.

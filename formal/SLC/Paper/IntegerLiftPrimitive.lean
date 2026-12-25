@@ -113,7 +113,7 @@ theorem mod_prime_power (h : P.IsPrimitive) (hq : Nat.Prime q) (e : ℕ) :
 
 theorem mod_all (h : P.IsPrimitive) (hm : 0 < m) : ModBlocks P m := by
   induction m using Nat.strong_induction_on with
-  | h m ih =>
+  | ind m ih =>
     by_cases e : m = 1
     · subst m
       exact fun k b => ⟨0,fun i _ => one_dvd _⟩

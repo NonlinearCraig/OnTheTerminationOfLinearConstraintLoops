@@ -1,0 +1,118 @@
+\op{10(b)}{A recurrent set matching a template}{10b}
+
+In the second question under number~10 in~\cite[Section~6.1]{termSurvey}
+the input specifies the form of the recurrent set. We use finite
+conjunctions of weak linear inequalities and equalities in the
+state variables. Coefficients and constants may be fixed rationals
+or unknown parameters. An equality denotes two weak inequalities
+with the same data. The parameters are fixed once for the entire
+set. For integer states we specify whether the parameters are
+integral or rational. For either field we take parameters in the
+state field.
+
+In particular a template can restrict which entries are
+unknown. A bound on the number of facets with every coefficient
+free is a more restrictive input language for the decision problem.
+The reduction below uses specified slots.
+
+Write $\mathrm{H10}(K)$ for solvability of one integer polynomial
+equation in finitely many variables over $K$.
+
+\begin{theorem}[Prescribed templates]\label{thm:templates}
+Existence of a nonempty recurrent set matching the input template
+has the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Over $\Z$ it is $\Sigma^0_1$-complete with either integral
+or rational parameters.
+\item Over $\Q$ it is computably many-one equivalent to
+$\mathrm{H10}(\Q)$.
+\item Over $\R$ it is decidable.
+\end{enumerate}
+Hardness for $\mathrm{H10}(K)$ holds in all three cases even for
+a total affine update $T$ with $T^3=T^2$, using at most one
+parameter per inequality and each parameter only once.
+\end{theorem}
+
+\begin{proof}
+Write each input as a difference of nonnegative variables,
+expand and move negative terms to the other side. Compute both
+sides by addition and multiplication with nonnegative constants
+and equate their outputs. The result consists of $u\ge0$, linear
+conditions $Lu=h$ and gates $u_k=u_i u_j$, with a coordinate of
+$u$ for each input and intermediate value. Add a vector $v$ of the same
+length, a scalar $t$ and two coordinates $z_g,y_g$ per multiplication
+gate $g=(i,j,k)$. Use the template
+\begin{equation}\label{eq:template-graph}
+\begin{gathered}
+ u\ge0,\qquad Lu=h,\qquad \alpha_i^-\le u_i\le\alpha_i^+,\\
+ \beta_i^- t\le v_i\le\beta_i^+ t,\qquad
+ \gamma_g^- z_g\le y_g\le\gamma_g^+ z_g .
+\end{gathered}
+\end{equation}
+The $i$-indexed pairs range over all coordinates of $u$. All
+parameters are independent, including those on opposite sides
+of a double inequality. Use the parameter-free affine update
+\begin{equation}\label{eq:template-map}
+ u'=u,\quad t'=-1,\quad v'=-u,\quad
+ z'_g=1+2t+v_j,\quad y'_g=u_i+2v_i+v_k .
+\end{equation}
+The second image is fixed since $u$ is unchanged and the first
+step fixes $t,v$.
+
+Suppose the set is recurrent and fix $u$ from one member.
+For this same $u$ the template contains a state with $t=0$,
+$v=z=y=0$. Its successor has $t=-1$ and $v=-u$. Applying the
+update to both states gives the following two pairs in the
+template for each gate, even with rational parameters on the
+integer lattice.
+\[
+ (z_g,y_g)=(1,u_i),\qquad
+ (z_g,y_g)=(-1-u_j,-u_i-u_k).
+\]
+The two pairs give, respectively,
+\[
+ \gamma_g^-\le u_i\le\gamma_g^+,\qquad
+ \gamma_g^+\le\frac{u_i+u_k}{1+u_j}\le\gamma_g^- .
+\]
+Here $1+u_j>0$, and in the integer case the comparison can be
+made in $\Q$. Both bounds coincide, forcing $u_k=u_i u_j$. Conversely, from a solution take
+$\alpha^\pm=\beta^\pm=u$ and $\gamma_g^\pm=u_i$. Every state
+of this template has $v=t u$, hence
+$u_i+2v_i+v_k=u_i(1+2t+v_j)$. All successor bounds hold.
+The set is nonempty by taking $t=z_g=y_g=0$ for all $g$.
+This proves the reductions, using only a deterministic loop
+whose orbits stabilize after at most two steps.
+
+For integer states enumerate parameter tuples, clear denominators
+and check nonemptiness and recurrence in Presburger arithmetic.
+The lower bound is the Davis--Putnam--Robinson--Matiyasevich
+theorem~\cite{dprm}. For real states quantify the parameters in
+\[
+    (\exists x\ G(x))\ \land\
+    \forall x\,\bigl(G(x)\Rightarrow
+                  \exists y\,(P(x,y)\land G(y))\bigr)
+\]
+and use real quantifier elimination~\cite{bpr}. For rational
+parameters fixed in advance the displayed formula is in rational
+linear arithmetic. Its truth is unchanged on extending the
+state domain to $\R$. Eliminate only the state quantifiers over
+$\R$, leaving a Boolean combination of polynomial sign conditions
+on the parameters. Seek rational parameters satisfying it.
+A nonnegative rational is a sum of four rational squares, by
+applying the four-square theorem to the product of its numerator
+and denominator. Nonzero values have rational inverses. These
+facts encode all signs by existential polynomial equations.
+Use sums of squares for conjunction and products for disjunction,
+then clear denominators. This gives the reverse reduction in
+\textup{(ii)}.
+\end{proof}
+
+The equivalence in Theorem~\ref{thm:templates}(ii) is independent
+of the status of $\mathrm{H10}(\Q)$. The further conclusion of
+undecidability over $\Q$ uses the main theorem reported in
+the external preprint~\cite{h10q}. Neither the unrestricted
+polyhedron result nor the GNTA results depend on that preprint. With fixed normals and unknown right sides only,
+the parameter and state variables occur jointly linearly. In that
+case rational linear arithmetic decides the rational problem,
+and Presburger arithmetic decides the integral problem with
+integral right sides.

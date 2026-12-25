@@ -38,15 +38,15 @@ theorem extract (A B : Matrix (Fin s) (Fin n) R) (z : Variables s n → R)
     (j : Fin n) (t : ℕ) :
     (∑ i, polynomial z i * pencil A B i j).coeff t = ∑ w, z w*entry A B w j t := by
   rw [Fintype.sum_prod_type]
-  simp only [polynomial,Finset.sum_mul,finset_sum_coeff,mul_assoc,coeff_C_mul,entry]
+  simp only [polynomial,Finset.sum_mul,finsetSum_coeff,mul_assoc,coeff_C_mul,entry]
 
 theorem poly_coeff (z : Variables s n → R) (i : Fin s) (k : Fin (n+1)) :
     (polynomial z i).coeff k.val = z (i,k) := by
-  simp [polynomial,finset_sum_coeff,Fin.val_inj]
+  simp [polynomial,finsetSum_coeff,Fin.val_inj]
 
 theorem poly_above (z : Variables s n → R) (i : Fin s) (t : ℕ) (ht : n < t) :
     (polynomial z i).coeff t = 0 := by
-  rw [polynomial,finset_sum_coeff]
+  rw [polynomial,finsetSum_coeff]
   apply Finset.sum_eq_zero
   intro k _
   rw [coeff_C_mul_X_pow,if_neg (show t ≠ k.val by omega)]

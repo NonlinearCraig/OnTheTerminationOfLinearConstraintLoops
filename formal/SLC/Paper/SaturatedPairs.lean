@@ -38,7 +38,11 @@ theorem Separator.opposite (P : Projector e A B) (sep : Separator (P.K.map (eval
     unfold y
     rw [mulVec_add]
     funext i
-    simp [pencil,op,oq]
+    have opi : A q i = -A p i := congrFun op i
+    have oqi : B q i = -B p i := congrFun oq i
+    simp only [pencil, Matrix.mulVec, dotProduct, Matrix.of_apply, Pi.add_apply, Pi.single_apply,
+      Pi.zero_apply]
+    simp [opi, oqi, map_neg]
     ring
   have eq := sep.kill P sol
   simp [y, dotProduct, Pi.single_apply, apply_ite (eval₂ e t), mul_add, mul_ite,

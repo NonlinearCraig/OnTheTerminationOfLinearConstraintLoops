@@ -39,11 +39,24 @@ def sources() -> tuple[int, list[str]]:
                 pending.append(imp)
             elif imp.startswith("Mathlib."):
                 deps.add(imp)
-            elif imp == "Mathlib":
-                raise SystemExit(f"{name} must import only the Mathlib modules it needs")
+            elif imp.startswith(("Matveev.", "Complexity.")):
+                pass
+            elif imp in ("Mathlib", "Matveev", "Complexity"):
+                raise SystemExit(f"{name} must import only the specific modules it needs")
     missing = set(files) - visited
     if missing:
         raise SystemExit(f"Unimported Lean sources: {sorted(missing)}")
+    # Matveev and the Cook-Levin library are local packages. Include their
+    # Mathlib imports when populating the cache on a clean checkout.
+    libraries = ROOT.parent / "ext_libs"
+    for package in ("lean-matveev-theorem", "NPCompleteness-Lean4"):
+        base = libraries / package
+        if not (base / "lakefile.toml").is_file():
+            raise SystemExit(f"Missing bundled Lean dependency: {base}")
+        for path in base.rglob("*.lean"):
+            if ".lake" not in path.parts:
+                deps.update(m for m in IMPORT.findall(path.read_text(encoding="utf-8-sig"))
+                            if m.startswith("Mathlib."))
     return len(files), sorted(deps)
 
 

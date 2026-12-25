@@ -61,7 +61,8 @@ private theorem empty_bound (a : R) (p B : ℕ) (start : Entry (none : Option (L
     Bounded a p B n x [] x := by
   refine ⟨rfl, ?_⟩
   intro k y h
-  have e : x = y := by simpa only [List.take_nil] using h
+  have e : Path a p B x [] y := by simpa only [List.take_nil] using h
+  change x = y at e
   subst y
   constructor
   · have t : read q x.timer = src .stay n := start.timer

@@ -2,7 +2,7 @@ import SLC.Doubling
 import SLC.Parametric
 import SLC.Paper.ChainDefs
 import Mathlib.Tactic.FinCases
-import Mathlib.Data.Real.Archimedean
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -76,7 +76,7 @@ positive denominator q' = p - q with p' = 2q - p. -/
 private theorem no_pair (q : ℕ) (p : ℤ) (hp : 0 < p) (hq : 0 < q) :
     p^2 ≠ 2*(q : ℤ)^2 := by
   induction q using Nat.strong_induction_on generalizing p with
-  | h q ih =>
+  | ind q ih =>
     intro he
     have hq' : (0 : ℤ) < q := by omega
     have lo : (q : ℤ) < p := by nlinarith

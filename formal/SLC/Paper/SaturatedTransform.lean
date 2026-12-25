@@ -21,7 +21,7 @@ def bern (d : ℕ) (p : F[X]) : F[X] :=
 theorem bern_eval {p : F[X]} (size : p.support ⊆ range (d+1))
     (t : F) (ne : 1 - t ≠ 0) :
     (bern d p).eval t = (1-t)^d * p.eval (t / (1-t)) := by
-  rw [bern, eval_finset_sum, eval_eq_sum, Polynomial.sum_def, Finset.mul_sum]
+  rw [bern, eval_finsetSum, eval_eq_sum, Polynomial.sum_def, Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro j hj
   have le : j ≤ d := Nat.le_of_lt_succ (mem_range.mp (size hj))
@@ -43,7 +43,7 @@ variable [LinearOrder F] [IsStrictOrderedRing F]
 
 theorem bern_positive {p : F[X]} (nn : ∀ j, 0 ≤ p.coeff j) (nz : p ≠ 0)
     {t : F} (lo : 0 < t) (hi : t < 1) : 0 < (bern d p).eval t := by
-  rw [bern, eval_finset_sum]
+  rw [bern, eval_finsetSum]
   apply Finset.sum_pos _ (Polynomial.support_nonempty.mpr nz)
   intro j hj
   have a := lt_of_le_of_ne (nn j) (Polynomial.mem_support_iff.mp hj).symm
@@ -58,10 +58,10 @@ theorem bern_kernel (cert : Dual.PolyKernel A B d Y) :
   intro t ht
   have ne := (sub_pos.mpr ht.2).ne'
   have eq := congrArg (Polynomial.eval (t / (1-t))) (cert.2.2 i)
-  simp only [eval_finset_sum, eval_mul, eval_add, eval_C, eval_X, eval_zero] at eq
-  change Polynomial.eval t (∑ j, ((1-X) * C (A j i) + X * C (B j i)) * bern d (Y j)) =
-    Polynomial.eval t 0
-  simp only [eval_finset_sum, eval_mul, eval_add, eval_C, eval_sub, eval_one,
+  simp only [eval_finsetSum, eval_mul, eval_add, eval_C, eval_X, eval_zero] at eq
+  show ((pencil A B *ᵥ fun i => bern d (Y i)) i).eval t = ((0 : Fin n → F[X]) i).eval t
+  simp only [Matrix.mulVec, dotProduct, pencil, Matrix.of_apply, Pi.zero_apply]
+  simp only [eval_finsetSum, eval_mul, eval_add, eval_C, eval_sub, eval_one,
     eval_X, eval_zero, fun j => bern_eval (cert.1 j) t ne]
   refine Eq.trans ?_ ((congrArg (fun y => ((1-t) * (1-t)^d) * y) eq).trans (mul_zero _))
   rw [Finset.mul_sum]

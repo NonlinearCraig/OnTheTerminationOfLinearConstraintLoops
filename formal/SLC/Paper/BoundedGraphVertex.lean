@@ -75,7 +75,7 @@ theorem small_system (M : I → C → ℤ) (c : I → ℤ) (H : ℕ) (pos : 1 �
       ∃ u : C → ℤ, (∀ j, (u j).natAbs ≤ radius (2*Fintype.card C+1) H) ∧
         sat M c (fun j => (u j:K) / q) := by
   have feas := SLC.Paper.rational_feasible (fun i j => (M i j:ℚ)) (fun i => (c i:ℚ)) x
-    (by simpa only [Rat.cast_intCast] using ok)
+    (by simpa only [sat, eval, Rat.cast_intCast] using ok)
   obtain ⟨q,hq,size,u,small,rows⟩ := small_feasible_bounded M c H pos hm hc feas
   refine ⟨q,hq,size,u,small,fun i => ?_⟩
   unfold eval

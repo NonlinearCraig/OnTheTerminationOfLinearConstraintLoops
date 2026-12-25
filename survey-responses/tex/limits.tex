@@ -1,0 +1,201 @@
+\op{12}{Must there be a monotone recurrent relation?}{12}
+\lead{No over the rationals.}
+In Example~\ref{ex:strip} an infinite integer run exists. Suppose a
+nonempty rational polyhedral subrelation $G$ is recurrent, i.e.,
+its target projection $\pi_2G$ lies in its source projection
+$\pi_1G$. Then $\pi_1G$ is a nonempty rational polyhedral
+recurrent state set. Indeed, each rational source lifts to a
+rational edge of $G$ whose target is another source. This
+contradicts the strip argument even without monotonicity.
+
+\subsection{The finite stages}
+For a polyhedral relation $Q$ over either field the iteration of
+Ben-Amram, Dom\'enech and Genaim~\cite{bdg} uses
+\[
+     F(Q)=\{(x,x')\in Q:x'-x\in\rec(\pi_1 Q)\},\qquad
+     Q_j=F^j(P_K),\qquad Q_\infty=\bigcap_{j\ge0}Q_j .
+\]
+Here $F(\varnothing)=\varnothing$. This is~\cite[Eq.~(6.14)]{termSurvey}
+since exactly these displacements do not decrease any affine
+form nonnegative on the source projection.
+
+\paragraph{Which source projection?}
+Definition~6.5 of \cite{termSurvey} tests monotonicity of
+$G\subseteq P_K$ using forms nonnegative on $\pi_1 P_K$.
+For polyhedral sets this requires $G\subseteq F(P_K)$.
+The stronger requirement $F(G)=G$ tests the forms nonnegative
+on $\pi_1G$ itself. Such a nonempty fixed point is recurrent,
+since for each edge $(x,x+d)$ the displacement $d$ belongs to
+$\rec(\pi_1G)$ and hence $x+d\in\pi_1G$.
+For nested nonempty polyhedra the smaller recession cone lies
+in the larger one, so $F$ preserves inclusion. It follows by
+induction that $F(G)=G$ implies $G\subseteq Q_\infty$. The
+condition in Definition~6.5 alone does not imply this inclusion.
+
+Use displacement coordinates $R=\{(x,d):(x,x+d)\in P_K\}$ and
+$H=\rec R$. Regard $H$ as a relation from a displacement to
+the next displacement. Let $D_\infty$ consist of displacements
+from which there are $H$-paths of every finite length. For $P_K$
+nonempty, the displacement characterization~\cite[Lemma~5.5]{bdg}
+takes the form
+\begin{equation}\label{eq:limit-chain}
+ (x,x+d_0)\in Q_j\quad\Longleftrightarrow\quad
+ (x,d_0)\in R,\quad
+ \exists d_1,\ldots,d_j\ \bigwedge_{i=0}^{j-1}(d_i,d_{i+1})\in H .
+\end{equation}
+Indeed, for each nonempty stage take the recession cone in this
+description and project onto its first coordinate. This replaces
+the first constraint by its homogeneous part and gives the next
+chain test. An empty stage stays empty on both sides. Consequently
+$Q_\infty$ consists of edges with $d_0\in D_\infty$. All finite
+tests over $\Q$ are rational linear feasibility tests.
+
+\begin{theorem}[The infinite intersection, Open Problems~12--14]
+\label{thm:intersection}
+We take intersections in the indicated state domain. In (i)
+and (iii) the witnesses satisfy the stronger condition on their
+own source projections. For the limiting set we assert closedness
+and convexity, without assuming polyhedrality.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Over $\R$, nontermination gives a monotone polyhedral
+recurrent subrelation with real coefficients. An empty intersection
+implies termination, and any nonempty intersection is itself a
+closed convex monotone recurrent relation.
+\item Over $\Q$, an infinite run may exist with $Q_\infty$ empty,
+even for a deterministic affine update. Also $Q_\infty$ can be
+nonempty and fail to be recurrent. Both examples have strict
+inclusions $Q_{j+1}\subsetneq Q_j$ for all $j$.
+\item Over either field, even when a monotone polyhedral recurrent
+subrelation exists, the iteration need never stabilize.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Empty rational intersection in \textup{(ii)}]
+For $z=(x,y)^\top$ consider
+\[
+ x\ge1,\qquad z'=Mz,\qquad M=\begin{pmatrix}0&1\\1&1\end{pmatrix}.
+\]
+There is an infinite run from $(1,1)$. By~\eqref{eq:limit-chain}
+the additional tests through stage $j$ are
+$\mathbf e_1^\top(M-I)^i z\ge0$ for $1\le i\le j$.
+The eigenvalues of $M-I$ are $(\sqrt5-1)/2$ and $-(\sqrt5+1)/2$.
+A nonzero component at the second forces the first coordinate to
+alternate in sign eventually. Hence the real intersection requires
+$y=(1+\sqrt5)x/2$, which excludes all rational points with $x\ge1$.
+At any finite stage the real eigenray with $x>1$ satisfies all
+inequalities strictly, so a nearby rational source is feasible.
+No two successive stages can agree. This proves the first
+counterexample for OP14. It also rules out any nonempty
+rational polyhedral $G$ with $F(G)=G$.
+
+\textbf{Why this does not answer OP12 on its own.} Restrict its edges to $y\ge x\ge1$, obtaining $G$.
+Every target $(y,x+y)$ is a source. As $\pi_1P_\Q$ is simply
+$x\ge1$, monotonicity in Definition~6.5 only requires $x'\ge x$,
+which holds. But the form $y-x$, nonnegative on $\pi_1G$,
+decreases along $(1,3)\to(3,4)$. Thus $F(G)\ne G$ and this
+example does admit a monotone witness in the survey's sense.
+\end{proof}
+
+\op{13}{Must the iteration find a witness?}{13}
+\lead{No.} Even a rational ray of recurrent transitions can escape
+detection at every finite stage.
+
+\begin{proof}[Proof of \textup{(iii)}]
+In the diagonal example of~\cite[Section~5.9]{termSurvey} and
+\cite[Example~3.4]{genaim-affine}, move the positive lower bound
+from $y$ to $x$. The resulting loop is
+\[
+       x\ge y\ge0,\qquad x\ge1,\qquad x'=2x,\qquad y'=3y .
+\]
+The source of $Q_j$ is exactly $x\ge1,\ y\ge0,\ x\ge2^j y$.
+Indeed its recession inequalities applied to the displacement
+$(x,2y)$ give the next stage. The point $(2^j,1)$ witnesses
+strictness at every step. Its target $(2^{j+1},3)$ is not
+a source of $Q_j$, so no finite iterate is even recurrent.
+The edges with $y=0,\ x\ge1$ form a nonempty polyhedral fixed
+point of $F$ and give the entire limiting intersection.
+\end{proof}
+
+\op{14}{What remains in the infinite intersection?}{14}
+\lead{Both implications hold over the reals. Both fail over the rationals.}
+Each intersection is taken in the stated domain. The first
+rational counterexample is the Fibonacci loop in OP12. For the
+real case we use the size-normalized real certificate proved in
+\hyperref[op15]{OP15} and the real fixed-start property in
+\hyperref[op16]{OP16}. Neither proof uses this iteration.
+
+\begin{proof}[Proof of \textup{(i)}]
+Take the real argument of Theorem~\ref{thm:gn} with
+$\lambda_i\ge1$. With the notation of its proof the edges
+\[
+       (x+Yq,\ x+Y(\ones+U_*q)),\qquad q\ge0,
+\]
+form a polyhedron in $P$. Their targets are sources. Since
+$U_*-I$ is entrywise nonnegative, every displacement belongs to
+$Y\R_+^m$, the recession cone of the source set. For a fixed
+point take the singleton edge. This subrelation is a nonempty
+fixed point of $F$, and hence the intersection is nonempty.
+
+Conversely, fix $(x,x+d)\in Q_\infty$. Proposition~\ref{prop:fixed-fields}
+applied to the rational relation $H$ at the real start $d$ gives
+$w\in D_\infty$ with $(d,w)\in H$. For any $(z,z+e)\in Q_\infty$
+and $t\ge0$ we have
+\[
+         (z+td,e+tw)\in R,\qquad e+tw\in D_\infty ,
+\]
+the latter since $D_\infty$ is a convex cone by superposition of
+finite paths. Thus $d$ is a recession direction of the entire
+source projection. Taking $z=x,e=d,t=1$ gives an edge from
+$x+d$. Thus the intersection is recurrent. Every affine form
+nonnegative on its own source projection is nondecreasing on its
+edges. This also implies monotonicity relative to the original loop. Closedness and convexity
+follow from intersection.
+\end{proof}
+
+\begin{proof}[Second example for \textup{(ii)}]
+Two blocks sharing one scalar choice will force an irrational
+value on a continuation within the intersection. Put
+\[
+ N=\begin{pmatrix}0&1\\1&-2\end{pmatrix},\quad e=(0,1)^\top,\quad
+ \lambda=\sqrt2-1,\quad \mu=-1-\sqrt2,\quad a=2+\lambda .
+\]
+Use five state variables $(c,z_1,z_2)$ with $z_i\in\Q^2$ and impose
+\begin{equation}\label{eq:shared}
+ \begin{gathered}
+ c\ge0,\quad (z_i)_1\ge0,\quad c'=c+1,\qquad 0\le u\le3c,\\
+ z_i'=z_i+iNz_i+ue\qquad (i=1,2).
+ \end{gathered}
+\end{equation}
+Here $u$ abbreviates the second coordinate of $z'_1-z_1-Nz_1$,
+so the system is a single conjunction on the stated variables.
+The homogeneous displacement relation sends a source
+$(b,w_1,w_2)$ with $b,(w_i)_1\ge0$ to
+\[
+                (0,Nw_1+ve,2Nw_2+ve),\qquad 0\le v\le3b .
+\]
+Such a rational source lies in $D_\infty$ exactly when a single
+\emph{real} $v$ in this interval puts both $iNw_i+ve$ on the ray
+$\R_{\ge0}(1,\lambda)^\top$. Indeed after this choice the first
+coordinate is zero and both blocks evolve deterministically by
+$iN$. Since $\mu$ is the negative eigenvalue of $N$ with
+$|\mu|>\lambda$, precisely the indicated ray maintains a
+nonnegative first block coordinate forever. The finite constraints
+on $v$ give nested closed subsets of a compact interval, proving
+necessity. For sufficiency each finite real feasibility problem
+with rational data has a rational solution.
+
+Take $c=0$ and $z_i=(1/i^2,0)^\top$. The unique edge uses $u=0$
+and has displacement $(1,w_1,w_2)$ with $w_i=(0,1/i)^\top$.
+Since $iNw_i=(1,-2)^\top$, the common choice $v=a\in[0,3]$
+passes the ray test. Thus this rational edge belongs to $Q_\infty$.
+At its target, a new edge with parameter $u$ has displacement
+blocks $w'_i=w_i+(1,-2+u)^\top$. Write $\ell=(-\lambda,1)$,
+so $\ell N=\mu\ell$. A continuation in $Q_\infty$ would require
+\[
+             0=\ell(iNw'_i+ve)=-a+i\mu(u-a)+v
+                                  \qquad(i=1,2).
+\]
+Subtracting gives $u=a$, impossible for a rational edge.
+Thus $Q_\infty$ fails recurrence. A stabilized nonempty iterate
+would be recurrent, so all inclusions are strict.
+\end{proof}

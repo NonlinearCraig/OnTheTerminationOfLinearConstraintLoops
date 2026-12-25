@@ -1,0 +1,56 @@
+cff-version: 1.2.0
+message: >-
+  If you use this formalization, please cite it as below, and also cite
+  Matveev's paper, on which it is based.
+title: "Matveev's theorem in Lean 4: a formalization of Matveev's lower bound for linear forms in logarithms"
+type: software
+# Authors in alphabetical order of family name; see docs/CONTRIBUTING.md.
+authors:
+  - family-names: "Cobos del Álamo"
+    given-names: Javier
+  - name: "The lean-matveev-theorem contributors"
+repository-code: "https://github.com/jcobosmeta/lean-matveev-theorem"
+license: Apache-2.0
+version: "0.2.0"
+date-released: "2026-12-23"
+keywords:
+  - Lean 4
+  - Mathlib
+  - formalization
+  - linear forms in logarithms
+  - Baker's theorem
+  - Matveev's theorem
+references:
+  - type: article
+    authors:
+      - family-names: Matveev
+        given-names: E. M.
+    title: "An explicit lower bound for a homogeneous rational linear form in the logarithms of algebraic numbers. II"
+    journal: "Izvestiya: Mathematics"
+    volume: 64
+    start: 1217
+    end: 1269
+    year: 2000
+    doi: "10.1070/IM2000v064n06ABEH000314"
+  - type: article
+    authors:
+      - family-names: Bugeaud
+        given-names: Yann
+      - family-names: Mignotte
+        given-names: Maurice
+      - family-names: Siksek
+        given-names: Samir
+    title: "Classical and modular approaches to exponential Diophantine equations I. Fibonacci and Lucas perfect powers"
+    journal: "Annals of Mathematics"
+    volume: 163
+    start: 969
+    end: 1018
+    year: 2006
+  - type: book
+    authors:
+      - family-names: Baker
+        given-names: Alan
+    title: "Transcendental Number Theory"
+    publisher:
+      name: "Cambridge University Press"
+    year: 1975

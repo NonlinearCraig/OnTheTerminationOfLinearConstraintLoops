@@ -1,0 +1,431 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4
+version: "v0.4"
+
+project:
+  name: "NP-completeness of SAT, 3-SAT and their variants (the Cook–Levin theorem) in Lean 4"
+  description: >-
+    A Lean 4 proof of the Cook–Levin theorem and of the NP-completeness of several variants
+    of satisfiability, for an explicit machine model, using only Lean's core library. The
+    compared theorems state that the following languages are NP-complete: SAT, the set of
+    binary codes of satisfiable CNF formulas (Complexity.sat_np_complete); 3-SAT, with at
+    most three literals per clause (threeSAT_np_complete); exactly-3-SAT, with exactly three
+    literals per clause on three distinct variables (exactThreeSAT_np_complete);
+    (≤1,≤2)-SAT, with two or three literals per clause and every variable occurring at most
+    once positively and at most twice negatively (leOneLeTwoSAT_np_complete); SAT with
+    variable indices written in binary (binarySAT_np_complete); planar 3-SAT, whose
+    variable–clause incidence graph is planar (planarThreeSAT_np_complete); and Lichtenstein's
+    planar 3-SAT, whose incidence graph stays planar with the cycle through the variables
+    added (cyclePlanarThreeSAT_np_complete). Planarity is Gonthier's from the formal proof of
+    the Four Color Theorem: a graph is planar when a hypermap on its half-edges embeds it
+    with genus zero, the genus being computed from the Euler formula. NP-complete means: in NP,
+    and every language in NP reduces to it by a polynomial-time many-one (Karp) reduction.
+    A further compared theorem, inNP_iff_nondeterministicPolyTime, proves that NP, defined
+    by verifiers, is the class of languages accepted in polynomial time by nondeterministic
+    machines with two transition tables. Languages are sets of binary words. Computation is by deterministic
+    Turing machines with a single two-way infinite tape over a four-symbol alphabet, and
+    time is the number of machine steps. NP is defined by polynomial-time verifiers and
+    polynomially bounded certificates, the standard certificate characterization; a
+    reduction is a function computed by such a machine within a polynomial number of
+    steps. Formulas are coded with unary variable indices and list lengths (binary indices
+    for the binary variant); words that code no formula belong to none of the languages.
+
+    For an arbitrary NP verifier, the hardness proof builds a CNF formula describing the
+    computation tableau of the verifier on the input and an unknown certificate; it is
+    satisfiable exactly when some certificate makes the verifier accept. The reduction is itself implemented as a machine: it is written in a
+    small language of loops over unary counters, compiled through finite programs on Boolean
+    stacks to the single-tape model, and its running time is proved by counting the
+    executed steps. SAT is reduced to 3-SAT by replacing each clause with a chain of clauses
+    of at most three literals linked by fresh variables, and the reductions are composed as
+    machines. Exactly-3-SAT and (≤1,≤2)-SAT are reached by transforming the Cook–Levin
+    formula generator itself: every literal occurrence gets its own copy variable, a cycle of
+    implications links the copies of each variable, long clauses are split by chains, and
+    short clauses are padded. The binary variant is reached by a machine converting unary
+    indices to binary. For planar 3-SAT, the Cook–Levin formula is turned into a grid formula
+    in the style of Lichtenstein (one column of crossover gadgets per clause, copies of each
+    variable joined by nested two-literal clauses), proved equisatisfiable and planar with
+    its variable cycle through a general lemma on formulas drawn as combs; the plain version
+    subdivides the cycle edges. Membership in NP is proved with explicit verifier machines for every
+    language; for the planar versions the certificate also describes a planar embedding.
+    For the nondeterministic characterization, a deterministic verifier simulates
+    a nondeterministic machine with its choices read from the certificate, and conversely a
+    nondeterministic machine guesses a certificate in a unary budget and runs the verifier.
+    The development was written by AI under human
+    direction: GPT-6 Astra (OpenAI) produced the proof, and Claude Opus 5.5 (Anthropic) ran
+    its full verification, revised the statement for auditability and prepared it for
+    Palomar, with the variants and the nondeterministic characterization proved by Claude
+    agents. The proof uses only the axioms propext, Classical.choice and
+    Quot.sound.
+  authors:
+    - "Robert D. Barish"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Robert D. Barish"
+
+classification:
+  arxiv: [cs.CC, cs.LO]
+  msc2020: [68Q17, 68Q15, 03D15, 68Q04, 68V20]
+
+sources:
+  - title: "The complexity of theorem-proving procedures"
+    authors:
+      - "Stephen A. Cook"
+    type: paper
+    id: "doi:10.1145/800157.805047"
+    location: "Proceedings of the Third Annual ACM Symposium on Theory of Computing (STOC 1971), pp. 151-158"
+    relationship: formalizes
+    note: >-
+      The NP-completeness of satisfiability. Cook's paper uses polynomial-time Turing
+      reductions ("P-reducibility") and states the result for the tautology problem of
+      formulas in disjunctive normal form; the statement formalized here is the now standard
+      form with many-one (Karp) reductions and CNF satisfiability, proved by the standard
+      computation-tableau argument. The machine model, encoding and timed implementation are
+      this development's own.
+    author_endorsement: not-contacted
+  - title: "Universal sequential search problems"
+    authors:
+      - "Leonid A. Levin"
+    type: paper
+    location: "Problemy Peredachi Informatsii 9(3) (1973), 115-116 (in Russian); English translation in Problems of Information Transmission 9(3) (1973), 265-266"
+    relationship: background
+    note: >-
+      Independent discovery of NP-completeness (for search problems), whence the name
+      Cook–Levin theorem. Cited for attribution; the formalized proof does not follow it.
+    author_endorsement: not-contacted
+  - title: "Reducibility among combinatorial problems"
+    authors:
+      - "Richard M. Karp"
+    type: paper
+    id: "doi:10.1007/978-1-4684-2001-2_9"
+    location: "Complexity of Computer Computations (R. E. Miller and J. W. Thatcher, eds.), Plenum Press (1972), pp. 85-103"
+    relationship: formalizes
+    note: >-
+      Polynomial-time many-one reductions and the NP-completeness of satisfiability with
+      at most three literals per clause, the convention of the 3-SAT statement formalized
+      here. The SAT-to-3-SAT reduction is a variant of the standard construction: each clause
+      becomes a chain of clauses of at most three literals linked by fresh variables.
+    author_endorsement: not-contacted
+  - title: "A simplified NP-complete satisfiability problem"
+    authors:
+      - "Craig A. Tovey"
+    type: paper
+    id: "doi:10.1016/0166-218X(84)90081-7"
+    location: "Discrete Applied Mathematics 8(1) (1984), 85-89"
+    relationship: adapts
+    note: >-
+      NP-completeness of satisfiability restricted to clauses of two or three literals with
+      few occurrences per variable, by replacing the occurrences of a variable with copies
+      linked by a cycle of implications. The (≤1,≤2)-SAT statement formalized here (at most
+      one positive and at most two negative occurrences per variable, clauses of two or
+      three literals) is proved with that construction, applied to the Cook–Levin formulas.
+    author_endorsement: not-contacted
+  - title: "Planar formulae and their uses"
+    authors:
+      - "David Lichtenstein"
+    type: paper
+    id: "doi:10.1137/0211025"
+    location: "SIAM Journal on Computing 11(2) (1982), 329-343"
+    relationship: adapts
+    note: >-
+      NP-completeness of planar 3-SAT, with the incidence graph planar together with a cycle
+      through the variables, by laying out the formula on a grid and replacing crossings by
+      crossover gadgets. The reduction formalized here follows this plan (one column of
+      crossover cells per clause, applied to the Cook–Levin formulas), with its own gadgets
+      and layout, and planarity in the hypermap sense of Gonthier's Four Color proof.
+    author_endorsement: not-contacted
+  - title: "Formal Proof—The Four-Color Theorem"
+    authors:
+      - "Georges Gonthier"
+    type: paper
+    id: "https://www.ams.org/notices/200811/tx081101382p.pdf"
+    location: "Notices of the American Mathematical Society 55(11) (2008), 1382-1393"
+    relationship: background
+    note: >-
+      Source of the combinatorial definition of planarity used in the statement (hypermaps,
+      their Euler-formula genus, planarity as genus zero), as in Gonthier's Coq
+      development (hypermap.v).
+    author_endorsement: not-contacted
+  - title: "Computers and Intractability: A Guide to the Theory of NP-Completeness"
+    authors:
+      - "Michael R. Garey"
+      - "David S. Johnson"
+    type: book
+    location: "W. H. Freeman (1979), Section 3.1.1 and problem LO2 (3-satisfiability)"
+    relationship: background
+    note: >-
+      Textbook reference for 3-SAT with exactly three literals per clause, the convention of
+      the exactly-3-SAT statement here (which additionally requires three distinct
+      variables per clause).
+    author_endorsement: not-contacted
+  - title: "Computational Complexity: A Modern Approach"
+    authors:
+      - "Sanjeev Arora"
+      - "Boaz Barak"
+    type: book
+    id: "ISBN 978-0-521-42426-4"
+    location: "Cambridge University Press (2009), Chapter 2"
+    relationship: formalizes
+    note: >-
+      Textbook reference for the definitions used in the statement: NP by polynomial-time
+      verifiers and polynomially bounded certificates, Karp reductions, NP-hardness and
+      NP-completeness over binary strings, and nondeterministic machines with two
+      transition functions. The equivalence of the verifier and nondeterministic
+      definitions of NP (inNP_iff_nondeterministicPolyTime) is the chapter's theorem,
+      formalized here for single-tape machines.
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/uds-psl/coq-library-complexity"
+    relationship: independent
+    note: >-
+      Lennard Gäher and Fabian Kunze, "Mechanising Complexity Theory: The Cook-Levin
+      Theorem in Coq", ITP 2021, doi:10.4230/LIPIcs.ITP.2021.20 (supplementary snapshot at
+      https://github.com/uds-psl/cook-levin). Proves SAT and 3-SAT NP-complete in Coq, with
+      NP and polynomial time defined in the call-by-value lambda calculus L and a reduction
+      chain through Turing machines and tableau problems. No code from it is used here.
+  - id: "https://isa-afp.org/entries/Cook_Levin.html"
+    relationship: independent
+    note: >-
+      Frank J. Balbach, "The Cook-Levin theorem", Archive of Formal Proofs, January 2023
+      (Isabelle/HOL). Proves CNF-SAT NP-complete for multi-tape Turing machines, following
+      Arora and Barak, through oblivious two-tape machines.
+  - id: "https://github.com/SamuelSchlesinger/complexitylib"
+    relationship: independent
+    note: >-
+      Complexitylib (Samuel Schlesinger and contributors), a Lean 4 library of complexity
+      theory built on Mathlib, over multi-tape Turing machines in the style of Arora and
+      Barak; among many other results it proves SAT and 3SAT NP-complete. It is the closest
+      prior Lean 4 work. The present development is independent of it and uses neither
+      Mathlib nor Complexitylib: its statement depends only on Lean core, and it uses a
+      single-tape machine model with the 'at most three literals' convention for 3-SAT.
+      No prior formalization of (≤1,≤2)-SAT, of the binary-index variant or of planar 3-SAT
+      was found.
+  - id: "https://github.com/DominicBreuker/cook-levin-lean"
+    relationship: independent
+    note: >-
+      Dominic Breuker's Lean 4 and Mathlib proof that SAT, CNF satisfiability over bit
+      strings with unary variable indices, is NP-complete for single-tape Turing machine
+      verifiers. It does not treat 3-SAT. Independent of this development.
+  - id: "https://github.com/PierreSenellart/descriptive-complexity"
+    relationship: independent
+    note: >-
+      Pierre Senellart and Anton Gnatenko, "Descriptive Complexity in Lean: Completeness by
+      First-Order Reductions", arXiv:2609.18261 (2026). A machine-free Lean 4 and Mathlib
+      treatment in which NP is defined logically (existential second-order logic) and
+      hardness uses first-order reductions; proves SAT, 3SAT and Karp's 21 problems
+      complete, and relates its logical NP to acceptance by nondeterministic machines. A
+      different formulation of NP-completeness from the machine-based one here.
+  - id: "doi:10.1007/978-3-540-30142-4_8"
+    relationship: independent
+    note: >-
+      Ruben Gamboa and John Cowles, "A Mechanical Proof of the Cook-Levin Theorem",
+      TPHOLs 2004 (ACL2). Mechanizes the translation of single-tape Turing machine
+      computations into satisfiability, without the complexity classes or running times.
+
+status:
+  scope: >-
+    Proved: the eight compared theorems (NP-completeness of SAT, 3-SAT, exactly-3-SAT,
+    (≤1,≤2)-SAT, binary-index SAT, planar 3-SAT and Lichtenstein's planar 3-SAT, and the
+    equality of NP with nondeterministic polynomial time) for the definitions of
+    Challenge.lean. On the way: NP membership of
+    every language by explicit verifier machines, the Cook–Levin reduction from every NP
+    language to SAT as a timed machine (InNP.polyRed_sat), reductions to 3-SAT,
+    exactly-3-SAT and (≤1,≤2)-SAT for every NP language, a timed SAT-to-binary-SAT machine,
+    reductions to both planar versions for every NP language, a planarity toolkit for
+    hypermaps (formulas drawn as combs; subdivision of edges), and the composition of
+    polynomial-time machines (PolyRed.trans). Not included: invariance under other
+    machine models, DIMACS or other concrete file formats, and arbitrary propositional
+    formulas.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: Complexity.sat_np_complete
+      file: Complexity/NPCompleteness.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: Complexity.threeSAT_np_complete
+      file: Complexity/NPCompleteness.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: Complexity.exactThreeSAT_np_complete
+      file: Complexity/RestrictedSATComplete.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: Complexity.leOneLeTwoSAT_np_complete
+      file: Complexity/RestrictedSATComplete.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: Complexity.binarySAT_np_complete
+      file: Complexity/BinarySATComplete.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: Complexity.planarThreeSAT_np_complete
+      file: Complexity/PlanarSATComplete.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: Complexity.cyclePlanarThreeSAT_np_complete
+      file: Complexity/PlanarSATComplete.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: Complexity.inNP_iff_nondeterministicPolyTime
+      file: Complexity/NondeterministicEquiv.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6 Astra (OpenAI)"]
+      framework: "OpenAI Codex (cooperating agents)"
+      tool_setup: >-
+        Agents wrote the Lean source with the pinned Lean release. In their restricted
+        environment the lean executable could not start, so they elaborated the sources
+        through the Lean frontend embedded in a small C host, checked the exported proofs with
+        the official Comparator functions and the leanchecker, NanoDa and con-ron checkers,
+        and prepared the packaging.
+      cost:
+        wall_time: "not recorded"
+        spend_usd: "not recorded"
+    - method: agent
+      models: ["Claude Opus 5.5 (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Code with file and shell tools, the Lean toolchain v4.35.0-rc2 with Lake,
+        bubblewrap, and the checkers bundled with that release
+        (leanchecker, lean4lean, NanoDa, con-leche, con-ron), and web access for the
+        Palomar policy and the literature. For the variants and the nondeterministic
+        characterization, a coordinating Claude Opus 5.5 session wrote the statements,
+        and separate Claude Opus 5.5 subagents, each in its own git worktree,
+        wrote the proofs; the coordinating session reviewed each result (new files only, no
+        forbidden constructs, standard axioms, clean build) before merging it.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+  spend_usd: "not tracked"
+  notes: >-
+    GPT-6 Astra (OpenAI) wrote the mathematical development: every definition and proof of
+    the Complexity library, the Challenge generator, and the original documentation and
+    packaging, delivered as an archive with local validation records. Claude Opus 5.5
+    (Anthropic) then ran the ordinary Lake build, lake check and the sandboxed Comparator with
+    all bundled checkers for the first time; revised the statement for auditability (a
+    docstring on every Challenge definition, SAT and 3-SAT defined as images of the encoder
+    rather than through a parser, unused definitions dropped from the Challenge, all proved
+    equivalent or checked by Comparator); added the lemmas this needed and a file of sanity
+    checks; fixed the continuous integration and linter warnings; surveyed prior
+    formalizations; and wrote this metadata and the documentation. It then stated the
+    variants (exactly-3-SAT, (≤1,≤2)-SAT, binary-index SAT, planar 3-SAT in both versions)
+    and the nondeterministic characterization, checked that every new definition elaborates
+    identically with Mathlib imported, and had subagents prove them (see the Claude Code
+    method above). A human maintainer
+    directed the work. README.md ("AI disclosure") gives the
+    details.
+
+fidelity:
+  divergences: |-
+    - Machine model: deterministic Turing machines with one two-way infinite tape over the alphabet {blank, 0, 1, separator}; an input word is written on the tape with the head on its first cell. A halting instruction carries the decision and counts as a step. Time is the number of steps. Textbooks often use multi-tape machines; the classes P and NP do not depend on this choice, but that invariance is not proved here.
+    - Polynomial bounds are written c * (n + 1)^k, which bound every polynomial with natural coefficients.
+    - NP is defined by verifiers (InNP): a polynomial-time machine M and a bound p(n) = c * (n + 1)^k such that x is in L iff M accepts pairWords x w for some certificate w with |w| <= p(|x|). The verifier must halt within its time bound on every input. inNP_iff_nondeterministicPolyTime proves this class equal to nondeterministic polynomial time.
+    - Nondeterministic machines (NMachine) have two transition tables, as in Arora and Barak; machines with more branching are not treated directly (they reduce to binary branching, which is not proved here). NondeterministicPolyTime requires every computation path to halt within a polynomial bound, and accepts an input when some path halts with decision true.
+    - Certificates are bounded by p(|x|) rather than having length exactly p(|x|) as in Arora and Barak; the two definitions are equivalent.
+    - A pair (x, w) is given to the verifier as 1^|x| 0 x w.
+    - A polynomial-time function (PolyTime) is computed by one machine that halts with decision true and leaves the output on the tape, from the head up to the first non-bit cell.
+    - Reductions are polynomial-time many-one (Karp) reductions. Cook's 1971 paper used polynomial-time Turing reductions; the many-one form is the standard modern statement and is stronger.
+    - SAT is CNF satisfiability, not satisfiability of arbitrary propositional formulas. A formula is a list of clauses, a clause a list of literals, and variables are natural numbers.
+    - The code of a formula writes list lengths and variable indices in unary and a literal's sign as one bit (SAT.encode). A unary index can make a code longer than a binary one, so binary-index SAT (encodeBinary: indices in binary, least significant digit first, leading zeros allowed; clause and literal counts still in unary, at most the code length) is proved NP-complete as well. Concrete file formats such as DIMACS are not treated. Words that are not codes of formulas are in none of the languages.
+    - 3-SAT means at most three literals per clause, as in Karp (1972). Clauses with fewer literals, repeated literals, and empty clauses are allowed. Exactly-3-SAT requires exactly three literals per clause on three distinct variables (stronger than Garey and Johnson's exactly-three convention).
+    - (≤1,≤2)-SAT counts occurrences over the whole formula, a repeated literal counting each time: every variable occurs at most once positively and at most twice negatively, and every clause has two or three literals.
+    - The empty formula is true, and a formula containing an empty clause is false.
+    - Planarity is combinatorial (PlanarGraph): a graph, given by its list of edges (loops and repeated edges allowed, no isolated vertices), is planar when some hypermap on its half-edges, whose edge permutation pairs the ends of each edge and whose node cycles are the half-edges at each vertex, has genus 0 by Gonthier's Euler formula. This is the rotation-system definition; its equivalence with drawings in the plane is classical and is not proved here.
+    - The incidence graph has one edge per literal occurrence (a variable occurring twice in a clause gives two parallel edges). Lichtenstein's version adds the cycle through the variables 0, 1, ..., n - 1 in index order, n being one more than the largest variable, so variables that do not occur are on the cycle too.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Claude Opus 5.5 (Anthropic), which did not write the original proof"
+  notes: >-
+    Claude Opus 5.5 compared every definition of Challenge.lean with the textbook notions
+    (Arora and Barak, Chapter 2) and recorded the differences under fidelity.divergences. It
+    also edited the statement (see automation.notes); Examples/Sanity.lean checks concrete
+    instances and that NP-hard languages have members and nonmembers. Mechanically, on the
+    pinned toolchain v4.35.0-rc2: lake build (with an audit of all Complexity declarations
+    for axioms), lake check, and lake comparator --paranoid, in which Lean's kernel,
+    leanchecker-paranoid, lean4lean, NanoDa, con-leche and con-ron all accepted the proofs
+    of all eight compared theorems. A mock downstream project whose Challenge imports Mathlib
+    (v4.35.0-rc2) and copies these definitions verbatim was also accepted by Comparator, so
+    later entries can state NP-hardness results with these definitions. docs/VERIFICATION.md
+    records these runs.
+
+alignment:
+  namespace: Complexity
+  statements:
+    - source: "Cook (1971); Levin (1973): satisfiability is NP-complete"
+      lean: "Complexity.sat_np_complete : NPComplete SAT.SAT"
+      module: Solution
+      status: proved
+      note: >-
+        SAT is in NP (Complexity.sat_inNP) and NP-hard (Complexity.sat_np_hard, from the
+        timed tableau reduction InNP.polyRed_sat).
+    - source: "Karp (1972): satisfiability with at most three literals per clause is NP-complete"
+      lean: "Complexity.threeSAT_np_complete : NPComplete SAT.ThreeSAT"
+      module: Solution
+      status: proved
+      note: >-
+        3-SAT is in NP (Complexity.threeSAT_inNP) and NP-hard, by composing the Cook–Levin
+        reduction with the timed SAT-to-3-SAT reduction (sat_polyRed_threeSAT).
+    - source: "Garey and Johnson (1979), 3SAT with exactly three literals per clause"
+      lean: "Complexity.exactThreeSAT_np_complete : NPComplete SAT.ExactThreeSAT"
+      module: Solution
+      status: proved
+      note: >-
+        In NP by a syntactic check followed by the 3-SAT verifier; NP-hard by a transformation
+        of the Cook–Levin formula generator (threeSAT_polyRed_exactThreeSAT).
+    - source: "Tovey (1984), satisfiability with few occurrences per variable"
+      lean: "Complexity.leOneLeTwoSAT_np_complete : NPComplete SAT.LeOneLeTwoSAT"
+      module: Solution
+      status: proved
+      note: >-
+        In NP by occurrence counting followed by the 3-SAT verifier; NP-hard by copies of
+        each variable linked by a cycle of implications (exactThreeSAT_polyRed_leOneLeTwoSAT).
+    - source: "Cook (1971); Karp (1972), with binary variable indices"
+      lean: "Complexity.binarySAT_np_complete : NPComplete SAT.BinarySAT"
+      module: Solution
+      status: proved
+      note: >-
+        In NP with one certificate bit per literal occurrence and a consistency check between
+        occurrences of equal variables; NP-hard by a machine converting unary indices to
+        binary (sat_polyRed_binarySAT).
+    - source: "Lichtenstein (1982): planar 3-SAT is NP-complete"
+      lean: "Complexity.planarThreeSAT_np_complete : NPComplete SAT.PlanarThreeSAT"
+      module: Solution
+      status: proved
+      note: >-
+        In NP with a planar embedding in the certificate; NP-hard by the grid formula with the
+        variable-cycle edges subdivided into clauses with fresh variables.
+    - source: "Lichtenstein (1982): planar 3-SAT with the variable cycle is NP-complete"
+      lean: "Complexity.cyclePlanarThreeSAT_np_complete : NPComplete SAT.CyclePlanarThreeSAT"
+      module: Solution
+      status: proved
+      note: >-
+        In NP with a planar embedding of the incidence graph plus variable cycle; NP-hard by the
+        grid formula, which is a comb formula and hence planar with its variable cycle.
+    - source: "Arora and Barak (2009), Chapter 2: NP equals nondeterministic polynomial time"
+      lean: "Complexity.inNP_iff_nondeterministicPolyTime : InNP L ↔ NondeterministicPolyTime L"
+      module: Solution
+      status: proved
+      note: >-
+        Both directions are explicit machine constructions with step-counted running times.
+
+acknowledgements: >-
+  Stephen Cook, Leonid Levin, Richard Karp, Craig Tovey and David Lichtenstein for the
+  theorems; Georges Gonthier for the hypermap definition of planarity; the authors of the earlier
+  formalizations listed above; the Lean developers; and the authors of the checkers
+  leanchecker, lean4lean, NanoDa, con-leche and con-ron.

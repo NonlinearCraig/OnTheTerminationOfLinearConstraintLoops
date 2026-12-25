@@ -1,0 +1,514 @@
+\subsection{Short integer and rational certificates}
+\begin{theorem}\label{thm:int-gn}
+Existence of an integer GNTA of unspecified size is $\NP$-complete.
+Over $\Z$ and over $\Q$, whenever a GNTA exists there is one of
+polynomial total binary length, with all diagonal rates at least
+one and all superdiagonal multipliers equal to one. Finding such
+a witness, or reporting that none exists, belongs to
+$\mathsf{FP}^{\mathsf{NP}}$.
+\end{theorem}
+The integer hardness follows from the same reduction in
+\hyperref[op2]{OP2}. Its positive instance has the integral
+direction $(\gamma-1)X_0$ with rate $\gamma$, or a fixed point
+if $\gamma=1$. A negative instance has no infinite real run.
+
+Clear denominators and put $H(z)=A+zB$. Let $n$ be the number
+of variables and $m$ the number of rows. Assume $n\ge1$, since
+in dimension zero the only possible witness is the fixed point
+of a nonempty relation. We use the usual dense binary encoding.
+An integer GNTA gives
+an integer run with displacements $YU_*^t\ones$. By triangularity
+and summation, after dropping any nilpotent transient the states
+are annihilated by a monic polynomial with only positive integer
+roots. Include a factor $z-1$ if needed. A fixed point uses
+just that factor. We first convert such a recurrence into a
+linear system and then bound its size.
+
+\subsubsection{A basis indexed by an ordered list of rates}
+Write the roots with multiplicity as a nondecreasing word
+$1=r_0,\ldots,r_{L-1}$. Write $S$ for the forward shift,
+$Q_j(z)=\prod_{i<j}(z-r_i)$ and $Q_0=1$. Set
+\[
+ u_{-1}=0,\qquad u_j(0)=[j=0],\qquad Su_j=r_j u_j+u_{j-1}.
+\]
+Brackets denote indicator values. The first $L$ rows of the
+matrix of values form a unit lower triangular matrix. Indeed
+$u_j(t)=0$ for $t<j$ and $u_j(j)=1$. These sequences are
+annihilated by $Q_L(S)$, so the states and slacks have expansions
+\begin{equation}\label{eq:integer-newton}
+\begin{gathered}
+ x=\sum_{j<L} b_j u_j,\qquad H(S)x-c=\sum_{j<L}a_j u_j,\\
+ a_j=H(r_j)b_j+B b_{j+1}-[j=0]c,\qquad b_L=0 .
+\end{gathered}
+\end{equation}
+The coefficients are integral for integer sequences. The extraction
+formula is $b_j=(Q_j(S)x)(0)$. Indeed $Q_j(S)$ kills $u_i$
+for $i<j$, and $u_i$ for $i>j$ has zero values through time
+$j$. The polynomial $Q_j$ is monic, so only $u_j(j)=1$ survives. The generating function of
+$u_j$ is $z^j/\prod_{i\le j}(1-r_i z)$. Hence its largest rate is
+$r_j$, with degree the number of earlier occurrences of $r_j$
+and positive leading coefficient. These pairs of rate and degree
+increase strictly. Thus eventual feasibility is equivalent to
+each slack row being zero or having positive last nonzero
+coefficient.
+
+\begin{lemma}[Simultaneous nonnegativity]\label{lem:positive-newton}
+For the same word, an eventually feasible expansion over $\Z$
+or $\Q$ can be replaced by one over the same domain with
+$a_j\ge0$ for every $j$.
+\end{lemma}
+\begin{proof}
+Let $\Phi(z)=\sum_{i<L}M^iQ_i(z)$ for a sufficiently large
+positive integer $M$. Since $\Phi(1)=1$, replacing $x$ by
+$\Phi(S)x$ also replaces each slack $s$ by $\Phi(S)s$.
+Consider a nonzero row with last nonzero coefficient $a_h>0$,
+using scalar notation on this row. Let $f$ be the first index
+of $r_h$. Then $Q_h(S)s=a_h r_h^t$ and $Q_{h+1}(S)s=0$.
+For $j\le h$, the polynomial
+\[
+                 (Q_j(S)\Phi(S)s)(0)
+\]
+in $M$ has leading index $i_*=h-\max(0,j-f)$. Indeed $i_*\ge f$,
+$Q_{i_*}Q_j=Q_hQ_{\min(j,f)}$, and for larger indices the product
+is divisible by $Q_{h+1}$. Its leading coefficient is
+$a_h Q_{\min(j,f)}(r_h)>0$. For $j>h$ the polynomial is zero.
+There are only finitely many rows and positions, so one $M$
+works throughout.
+\end{proof}
+
+\paragraph{Extracting directions.}
+When $L=1$ take the fixed point $b_0$. Otherwise the nonnegative
+system gives the edge $(b_0,b_0+b_1)$ and recession edges
+$E_j=(b_j,r_jb_j+b_{j+1})$ for $1\le j<L$. Add every $E_j$ to
+the point edge. Its new source is $\sum_{j<L}b_j$ and its
+displacement is $\sum_{j<L}q_j$, where
+\[
+ q_0=b_1,\qquad q_j=(r_j-1)b_j+b_{j+1}\quad(1\le j<L),
+ \qquad q_L=0 .
+\]
+We have $(q_0,q_0+q_1)=E_1$ and, with $E_L=0$,
+\[
+     (q_j,r_jq_j+q_{j+1})=(r_j-1)E_j+E_{j+1}\qquad(1\le j<L).
+\]
+Set $y_i=q_{L-i}$ and $\lambda_i=r_{L-i}$ for $1\le i\le L$,
+and set $\mu_i=1$ for $1\le i<L$. This gives the required
+bidiagonal argument, including when some directions vanish.
+
+\paragraph{Why it suffices to bound the word.}
+For a word of polynomial length and polynomial bit length per
+rate, \eqref{eq:integer-newton} with $a_j\ge0$ is a polynomial-size
+linear system. The small-solution bound for integer programming
+\cite{pap} gives polynomial bit length over $\Z$, and basic
+solutions do so over $\Q$. The displayed extraction preserves
+this bound. The value of $M$ in Lemma~\ref{lem:positive-newton}
+need never be written down.
+
+\paragraph{Rational case.}
+By Theorem~\ref{thm:gn} and the interval argument for
+\hyperref[sec:rec-size]{OP10(a)}, there is a profile with polynomially
+many rational rates of polynomial bit length, all at least one,
+and polynomial degrees. Normalize the scale and use each rate
+with multiplicity one more than its degree, including one.
+This gives an eventually feasible rational expansion, so the
+preceding argument supplies a short explicit certificate. We
+make no claim that it simultaneously minimizes the number of
+directions. It remains to bound the integer word.
+
+\subsubsection{Removing rows that allow arbitrarily fast growth}
+For any current set of rows take a computable integer $C\ge1$
+above every real root of each nonzero minor of $H(z)$.
+One bound from the original matrix works for every row subset.
+For $r>C$ the possible supports of $H(r)v\ge0$ are constant.
+Indeed for each support prescribe zeros and lower bounds one on
+the positive entries by scaling. Feasibility is a one-parameter
+linear test. One can include in the cut set the nonzero minors
+of all its standard-form augmented matrices, as in
+the \hyperref[sec:rec-size]{interval argument for OP10(a)}.
+For a uniform bound take $d$ at least the largest matrix order
+and $U\ge1$ at least the height of all linear entries. The absolute
+value of any coefficient of any minor is at most $d!(2U)^d$ by
+expansion. Thus $C=2+d!(2U)^d$ suffices by the Cauchy root bound.
+Here $d$ is polynomial in the input length and $\log U$ is
+polynomial as well. The number of minors does not enter this bound.
+
+Whenever a nonempty support is feasible at $C+1$, delete its rows
+and repeat. A solution for the retained rows extends to the
+preceding rows by adding $r^t v$ at an integer rate $r>C$ larger
+than all rates used so far. Here $H(r)v$ is positive precisely on
+the deleted support, and $v$ can be made integral by scaling.
+Restore the rows in reverse order. Each row restored this way is eventually positive,
+since its new highest-rate term is positive. All rows retained
+when it was deleted are unchanged. The reverse implication is
+restriction. Always choose the next larger integer above $C$
+and the current rates. At most $m$ rates are added in restoration.
+If all rows disappear, start the restoration at zero.
+
+\begin{lemma}\label{lem:visible-int}
+When deletion stops, all rates visible in the slacks of an eventually
+feasible integer expansion are at most $C$. The state can still have larger
+rates invisible to every row.
+\end{lemma}
+\begin{proof}
+Suppose $r>C$ is the largest visible rate. Write its state term as
+$\sum_{j=0}^d b_j\binom tj r^{t-j}$, with $b_{d+1}=0$. Its row
+coefficients are $a_j=H(r)b_j+B b_{j+1}$. On each row where
+these do not vanish identically the last nonzero coefficient is
+positive. Let $E$ be the other rows. For $\epsilon>0$ put
+$v(\epsilon)=\sum_{j=0}^d b_j\epsilon^{d-j}$. Then
+\[
+ H(r+\epsilon)v(\epsilon)
+       =\sum_{j=0}^d a_j\epsilon^{d-j}
+          +\epsilon^{d+1}Bb_0 .
+\]
+On $E$ the residual is $O(\epsilon^{d+1})$. Choose independent
+rows of $H_E(r)$ and a nonsingular minor on them. Its inverse
+stays bounded for small $\epsilon$, and rank is constant. Correct
+$v(\epsilon)$ on the minor columns by $O(\epsilon^{d+1})$ to
+annul those rows exactly, hence all of $E$. If the rank is zero no correction is needed. The other rows stay
+strictly positive. This contradicts the stopping condition.
+\end{proof}
+
+
+In particular, every coefficient at a position above $C$ must
+give zero slack in \eqref{eq:integer-newton}. Otherwise the last
+nonzero coefficient of some row would make such a rate visible.
+
+\subsubsection{Two tests for a marked word}
+For each row prescribe either identically zero slack or a
+\emph{mark} at one position of rate at most $C$. A mark specifies
+the last nonzero coefficient. Several rows may mark the same
+position. We use two independent tests for a fixed marked word.
+
+\begin{enumerate}[label=\textup{(\Alph*)}]
+\item\label{it:lattice-test} Seek integral $b_j$ in
+\eqref{eq:integer-newton}. Require zero after each mark and all
+zeros on rows without a mark. At a mark of rate one require a
+positive coefficient. At marks of larger rate impose no sign
+or nonvanishing requirement.
+\item\label{it:sign-test} For each rate $r>1$ with marks, let $d+1$
+be its block length. The degree at a mark is the number of earlier occurrences of that rate. Seek a rational sequence
+$y_t=\sum_{j=0}^d v_j\binom tj r^{t-j}$.
+In $H(S)y$, require zero on unmarked rows and on rows marked at
+smaller rates. On each row marked at $r$ require a positive
+coefficient at the marked degree and zeros at higher degrees.
+Rows marked at larger rates are unrestricted.
+\end{enumerate}
+
+Both are finite linear feasibility tests, respectively over $\Z$
+and $\Q$. For the latter we use the pure rate basis in each block.
+At each occurrence of $r$, the coefficient of its highest degree
+in $u_j$ is positive. Earlier positions have smaller leading pairs,
+so passing between these bases preserves the location and sign
+of a last nonzero coefficient. The change of basis is triangular
+over $\Q$ since all the rates are integral. Projection to the
+pure $r$ block commutes with $H(S)$ and kills the constant $c$
+for $r>1$. Hence any actual solution passes both tests. Conversely start with
+test~\ref{it:lattice-test} and add a sufficiently large positive
+integer multiple of each pure sequence from test~\ref{it:sign-test},
+clearing its denominators. Indeed $\binom tj r^{t-j}$ is integral
+for all $t\ge0$, with value zero for $t<j$. On each row with a
+mark above one, only the correction at its own rate affects the
+designated leading coefficient, which can thus be made positive.
+All higher coefficients stay zero. Constant or polynomial slacks
+are unchanged. This gives the required run on a tail.
+
+\subsubsection{A single suffix for all invisible large rates}
+For a row set $E$, a positive integer $r$ and a subgroup
+$L\subseteq\Z^n$, define
+\[
+ {\cal P}_{E,r}(L)=\{b\in\Z^n:\exists d\in L,\
+                         H_E(r)b+B_Ed=0\}.
+\]
+For fixed $r$ this is an effectively computable subgroup, by
+integer linear algebra. With all remaining rows active, suppress
+$E$ in the notation. A word of invisible rates gives the subgroup
+$\mathcal P_{r_1}\cdots\mathcal P_{r_s}(\{0\})$ of possible first
+coefficients. Two facts permit a finite replacement.
+
+First, the operators commute for the same row set. For two
+successive equations at $r,s$ on $b,d,e$, interchange the rates
+and put $d'=d+(r-s)b$, keeping $b,e$ fixed. In fact,
+\[
+\begin{aligned}
+ H(s)b+Bd' &= H(r)b+Bd,\\
+ H(r)d'+Be &= H(s)d+Be+(r-s)(H(r)b+Bd).
+\end{aligned}
+\]
+The same change with $s,r$ reversed gives the inverse. Second, for
+every subgroup $L$ obtained from a word we have
+$L\subseteq\mathcal P_r(L)$ for every $r$. This follows by
+commuting the new operator to the end and using
+$\{0\}\subseteq\mathcal P_r(\{0\})$ and monotonicity.
+
+
+\paragraph{The rational span of every large-rate suffix.}
+Here $H$ denotes the pencil \emph{restricted to the remaining
+rows}, and the suffix has no constant right side. Let $k_0$ be its
+rank over $\Q(z)$.
+Choose row and column selection matrices $U,V$ with
+$D(z)=\det(UH(z)V)\ne0$. Define
+\[
+ J(z)=D(z)I_n-V\operatorname{adj}(UH(z)V)UH(z).
+\]
+If $k_0=0$, take $D=1$ and $J=I_n$. The chosen columns span the
+column space and restriction to the chosen rows is injective
+there, so $HJ=0$. Also $\deg J\le k_0$. Let $W$ be the rational
+span of the columns of all coefficient matrices of $J$.
+
+Every first vector of a suffix with zero slack and all rates
+above $C$ belongs to $W$. Expand the suffix on its own basis,
+without requiring initial rate one, to obtain a sequence $x$
+with $H(S)x=0$. The polynomial $D$ is coprime to the annihilator
+of this word, as every rate in the word is above $C$ and $D$ has no root there. Hence $D(S)$ has an inverse on this space given by
+a rational polynomial in $S$ by B\'ezout's identity. From
+$J(S)x=D(S)x$ we get
+$x=J(S)D(S)^{-1}x$. In particular $x(0)\in W$.
+
+\paragraph{A word of polynomial size.}
+Start with the word consisting of $C+1,\ldots,C+k_0+1$ once
+each, and let $\Lambda_0$ be its first-vector subgroup. It
+contains the integral columns of $J(C+i)$ for $1\le i\le k_0+1$.
+Each column is attainable with just its own rate, and adding
+rates preserves inclusion. Interpolation shows that these columns
+span $W$. Put $\Lambda_{\mathrm{sat}}=W\cap\Z^n$. Choose a
+nonzero minor of full rank among those columns, with absolute
+determinant $D_0$, using $D_0=1$ at rank zero. Cramer's rule gives
+\[
+   D_0\Lambda_{\mathrm{sat}}\subseteq\Lambda_0,\qquad
+   [\Lambda_{\mathrm{sat}}:\Lambda_0]\le D_0^n .
+\]
+The coefficient bounds for determinants and evaluation at $C+i$
+show that $\log(D_0+1)$ is polynomial in the input length. This
+also covers $W=0$. Then every such large-rate suffix starts at zero.
+
+If some integer $r>C$ gives
+$\mathcal P_r(\Lambda)\supsetneq\Lambda$ at the current group,
+choose $C<r'\le C+D_0$ with $r'\equiv r\bmod D_0$. A witness
+$H(r)b+Bd=0$ to strict growth has $d\in\Lambda$ and
+$b\in\Lambda_{\mathrm{sat}}\setminus\Lambda$. Indeed the enlarged
+group still comes from a word with every rate above $C$.
+Now $d'=d+(r-r')b\in\Lambda$ and $H(r')b+Bd'=0$.
+Hence the smaller representative also works. Every strict
+increase at least halves the index, so after at most
+$n\log_2 D_0$ additions the group is closed under all $r>C$.
+It contains the first-vector group of every invisible large-rate
+suffix by monotonicity. Commutativity allows the new word to be
+sorted. Substitute this word, preserving the original first
+vector (zero for an empty suffix). This preserves the preceding
+equation of test~\ref{it:lattice-test} and has no effect on
+test~\ref{it:sign-test}.
+
+\subsubsection{One subgroup chain for the entire remaining word}
+Fix the replacement suffix just constructed. Take a shortest
+prefix starting at position zero, using rates at most $C$, for
+which both tests pass with some marks. Marks can occur only in
+this prefix. Homogenize test~\ref{it:lattice-test} by replacing
+each remaining positivity requirement at rate one by equality
+to zero and ignoring position zero, which carries $c$. Let $E_j$
+be the rows required to vanish at $j\ge1$. The zero requirements
+persist to the end, so $E_j\subseteq E_{j+1}$. Define
+\[
+ \Lambda_L=\{0\},\qquad
+ \Lambda_j=\mathcal P_{E_j,r_j}(\Lambda_{j+1})
+                   \quad(L-1\ge j\ge1).
+\]
+These are the possible first vectors of homogeneous suffixes.
+
+\begin{lemma}\label{lem:nested}
+The chain satisfies $\Lambda_{j+1}\subseteq\Lambda_j$.
+Its total number of strict inclusions is polynomial in the
+input length, independently of the original word length.
+\end{lemma}
+\begin{proof}
+Given a homogeneous suffix starting at $j+1$, place its first
+vector $b_{j+1}$ at $j$ and replace the later vectors by
+\[
+ \widetilde b_i=(r_i-r_j)b_i+b_{i+1}\quad(i\ge j+1).
+\]
+The homogeneous residuals at these later positions become
+$\widetilde a_i=(r_i-r_j)a_i+a_{i+1}$, with zero terminal terms.
+Every imposed zero persists, and the residual at $j$ equals
+the old residual at $j+1$. This proves inclusion, including
+the trivial case of an empty suffix.
+
+The rational rank can increase at most $n$ times. We need a
+uniform index bound even during intervals of constant rank.
+For any subgroup $\Lambda$ of $\Z^n$,
+\[
+ \operatorname{span}_{\Q}\mathcal P_{E,r}(\Lambda)=
+ \{b\in\Q^n:\exists d\in\operatorname{span}_{\Q}\Lambda,\
+                    H_E(r)b+B_Ed=0\}.
+\]
+One inclusion is linearity. For the other, clear denominators
+of $b$ and of the rational combination representing $d$
+simultaneously.
+
+For any suffix process its operators from right to left, skipping
+the ones at which the original chain does not grow in rational
+rank. At each step the shortened group is a subgroup of the
+original one with the same rational span. For a skipped step
+this follows from nesting and equal rank. At a retained step
+it follows from monotonicity and the displayed formula. There
+are at most $n$ retained steps. We use this shortening only to
+estimate the index. It need not preserve the entire subgroup.
+
+For an explicit bound let $U_0\ge1$ bound the absolute entries
+of $A,B$ and put
+\[
+ R_*=C+\max(k_0+1,D_0),\quad
+ V_*=(1+R_*)U_0,\quad
+ \Delta=(n^2)!\,V_*^{n^2},\quad D_*=n!\,\Delta^n .
+\]
+Every rate before restoring deleted rows is at most $R_*$.
+The shortened system has at most $n^2$ scalar unknowns, after
+omitting the prescribed terminal zero. Its matrix entries have
+absolute value at most $V_*$. Choose pivot rows and columns of
+full rank. Set one free variable at a time to the pivot determinant
+and the others to zero. By Cramer's rule this gives a basis of the
+\emph{rational} kernel consisting of integer vectors with entries bounded by
+$\Delta$, using determinant one for an empty pivot. Project onto
+the first vector. These integral columns belong to the original
+subgroup and span its rational space. A maximal-rank nonzero
+minor has absolute value at most $D_*$. As above, the index
+in the saturation is at most $D_*^n$, also true for the zero group.
+
+During a constant-rank interval the saturation is fixed, and
+every strict increase at least halves the index. There are at
+most $n+1$ such intervals, in addition to at most $n$ rank
+increases. Hence a uniform upper bound on the number of strict
+inclusions is
+\[
+              J_*=n+n(n+1)\lceil\log_2 D_*\rceil .
+\]
+It is polynomial because $\log R_*$, $\log U_0$ and $n$ are.
+In particular it does not depend on the number of rates in the
+original word.
+\end{proof}
+
+\paragraph{Counting distinct rates.}
+The size of $C$ by itself gives no polynomial bound on the
+number of distinct rates. Consider a whole block of a rate
+$1<r\le C$ with no mark. If all subgroup inclusions across it
+are equalities, remove that block. Its first vector in the
+original solution of test~\ref{it:lattice-test} belongs to the
+homogeneous group, since no rate-one positivity remains.
+The suffix after the block can then realize this same vector.
+The preceding equation is unchanged and
+test~\ref{it:sign-test} has no requirement for this rate.
+By minimality, every such retained block therefore uses at least
+one strict inclusion. At most $m$ blocks contain marks, and
+rate one contributes only one more block. Lemma~\ref{lem:nested}
+bounds the number of distinct rates.
+
+\subsubsection{Shortening intervals without a mark}
+Within each rate block of the prefix, keep position zero and
+all marked positions separate. A gap consists of consecutive
+remaining positions of a single rate $r$, with a fixed suffix
+to its right.
+\begin{lemma}[Shortening an unmarked gap]\label{lem:int-gap}
+For any such suffix there is a threshold $M\ge2n$ such
+that a gap of length $k>M$ can be shortened to $M$ preserving
+feasibility of both tests. Marked degrees are read at their new
+positions.
+\end{lemma}
+\begin{proof}
+Throughout the gap, the rows $E$ with no mark or with mark strictly
+to its left have zero coefficients. All other rows are unconstrained
+there. For the suffix consisting of $s$ gap positions followed by
+the fixed suffix, let $L_s$ be the subgroup of possible first
+vectors in test~\ref{it:lattice-test} with the following change.
+Set all still required positive rate-one marked coefficients to
+zero. Position zero is always outside a gap and its suffix. In
+particular the whole system on this suffix is homogeneous. For an
+empty suffix take $L_0=\{0\}$. We have
+\[
+               L_{s+1}=\mathcal P_{E,r}(L_s).
+\]
+These subgroups increase. To see this, let $b_j$ be any such
+homogeneous suffix, with local rates $\rho_j$, and replace it by
+\[
+                 \widetilde b_j=(\rho_j-r)b_j+b_{j+1}.
+\]
+The corresponding homogeneous coefficients change by
+$\widetilde a_j=(\rho_j-r)a_j+a_{j+1}$, using zero terminal
+vectors. Every imposed zero is part of a terminal string of
+zeros in its row, so the new suffix still satisfies the system.
+Since $a_0$ vanishes on $E$ in local numbering,
+$H_E(r)b_0+B_E\widetilde b_0=0$. This proves the inclusion,
+also immediate for an empty suffix. Let $\ell$ be the first index with
+$L_\ell=L_{\ell+1}$. It exists by the ascending chain condition
+on subgroups of $\Z^n$. Equality persists by the recurrence.
+Take $M=\max(\ell,2n)$.
+
+Now restore the positive rate-one marks in the suffix. If $r>1$
+there are none. If $r=1$, the same transformation kills their
+marked coefficients because $\rho_j=r$ at such positions and
+the next coefficient is zero. Thus the first vector of a
+feasible length-$s$ gap and suffix belongs to $L_{s+1}$ even
+with the positive requirements. For $s\ge M$ this is $L_M$.
+From a length-$k$ realization delete the first $k-M$ positions
+of the gap. Its remaining first vector and the original first
+vector both lie in $L_M$. Add a homogeneous length-$M$ solution
+realizing their difference to restore the original first vector.
+This fixes the interface with the unchanged prefix and leaves
+every required positive marker unchanged.
+
+For test~\ref{it:sign-test} there is nothing to prove if $r=1$
+or the entire block is unmarked. Otherwise only the pure block
+of rate $r>1$ is affected. In its binomial basis a zero row at degree $j$
+is the equation $H_E(r)v_j+B_Ev_{j+1}=0$ on the active rows.
+View these equations as a rational linear relation. The two
+ends of the gap are connected by $k$ steps of this relation.
+The left end can reach zero, because the same rows remain zero
+through the rest of this block, which ends at the zero vector.
+For any linear relation in dimension $n$ the subspaces reaching
+zero in $i$ steps form an ascending chain stable by $i=n$, as
+do the subspaces reachable from zero. Thus the left end reaches
+zero in $n$ steps. Pad this path to $k$ steps at zero and subtract
+it from the original gap path. This gives a path from zero to
+the right end, also attainable in $n$ steps. Concatenation through
+zero realizes any length at least $2n$ with both endpoints fixed.
+The residual just before the gap uses its unchanged left
+endpoint. The residuals after the gap use only the unchanged
+suffix. Consequently all marked coefficients are preserved at
+their corresponding new degrees.
+\end{proof}
+
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:int-gn}]
+In the shortest prefix a gap has length at most
+$\max(\ell,2n)$ by Lemma~\ref{lem:int-gap}. Its first
+$\min(\ell,k)$ steps counted from the right, where $k$ is its
+length, are strict increases in the single chain of
+Lemma~\ref{lem:nested}. The sum of all gap lengths is consequently
+at most the total number of strict increases plus $2n$ times the
+number of gaps. The latter is bounded by the sum of the number
+of blocks and the number of marked positions plus one.
+There are at most $1+m+J_*$ blocks in the prefix. Thus, including
+the fixed suffix but before restoration, a length bound is
+\[
+ 1+m+J_*+2n(2+2m+J_*)+(k_0+1)+\lceil n\log_2 D_0\rceil ,
+\]
+where $k_0$ is the rank used in the construction of the suffix.
+The first $1+m$ accounts
+for position zero and all marks. The last two terms pay for the
+suffix. Restoration increases the maximum rate by at most $m$
+above $R_*$.
+
+Combine the two tests, restore deleted rows with at most $m$
+new rates and apply Lemma~\ref{lem:positive-newton}. The
+nonnegative linear system and the extraction above yield an
+explicit integer GNTA of polynomial bit length. Direct checking
+of the point and ray constraints takes polynomial time. This
+proves membership in $\NP$, completing the integer classification.
+For either $\Z$ or $\Q$ one can find a short encoding by asking
+an $\NP$ oracle successively whether an accepting certificate
+extends a given bit prefix, using a padded polynomial bound.
+This proves the search upper bound.
+\end{proof}
+
+The real decision upper bound uses equivalence to real
+nontermination. The argument gives no polynomial bit bound
+for a real algebraic GNTA written out in full. No search
+bound here concerns a prescribed initial set or a minimum-size
+witness.

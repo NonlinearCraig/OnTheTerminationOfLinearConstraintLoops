@@ -542,7 +542,7 @@ private theorem small_weaken {l : Form d} (hC : 0 ≤ C) (h : Small C l) :
   rw [Fin.forall_fin_succ]
   have h0 : Fin.tail (0 : Vec (d+1)) = 0 := rfl
   have z : ((0 : Vec d),(0 : Vec d)) = 0 := rfl
-  simpa only [weaken,AddMonoidHom.comp_apply,AddMonoidHom.mk'_apply,
+  simpa only [Small,weaken,AddMonoidHom.comp_apply,AddMonoidHom.mk'_apply,
     unit_first,unit_tail,h0,z,map_zero,abs_zero,hC,true_and] using h
 
 private theorem small_aug {l : Form d} {c : ℤ} (hC : 0 ≤ C)
@@ -554,7 +554,7 @@ private theorem small_aug {l : Form d} {c : ℤ} (hC : 0 ≤ C)
   have z : ((0 : Vec d),(0 : Vec d)) = 0 := rfl
   have a : unitVec (0 : Fin (d+1)) 0 = 1 := if_pos rfl
   have b (j : Fin d) : unitVec j.succ 0 = 0 := if_neg (Fin.succ_ne_zero j)
-  simpa only [weaken,project,AddMonoidHom.comp_apply,AddMonoidHom.mk'_apply,
+  simpa only [Small,weaken,project,AddMonoidHom.comp_apply,AddMonoidHom.mk'_apply,
     AddMonoidHom.sub_apply,AddMonoidHom.smul_apply,unit_first,unit_tail,h0,z,map_zero,
     Pi.zero_apply,a,b,zsmul_eq_mul,Int.cast_id,mul_zero,mul_one,sub_zero,zero_sub,
     abs_neg,abs_zero,hC,hc,true_and] using h

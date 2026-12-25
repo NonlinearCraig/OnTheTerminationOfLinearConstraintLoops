@@ -240,6 +240,7 @@ theorem filter_of_alternative (m : ℕ) (hm : 2 ≤ m) (s : ℕ → K)
   · apply strict_case s mp np nn (σ := -1) (Or.inr rfl)
     intro k hk
     rw [neg_one_mul]
+    change 0 < -(∑ j, w j * s (k + j.val))
     simpa only [mul_neg, sum_neg_distrib] using hw ⟨k,hk⟩
   · have lower (r : Fin (2*m-1)) : 0 ≤ ∑ l, b l * s (l.val + r.val) := by
       simpa only [mul_neg, sum_neg_distrib, neg_nonpos] using lb r

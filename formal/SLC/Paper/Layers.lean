@@ -1,5 +1,5 @@
 import SLC.Paper.Hull
-import Mathlib.Data.Real.Archimedean
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Data.Set.Finite.Basic
 

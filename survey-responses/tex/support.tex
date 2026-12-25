@@ -1,0 +1,321 @@
+\newpage
+\op{4}{Can a polyhedron support the ranking?}{4}
+\lead{First question.} No. Proposition~62 of v3~\cite{zzg}
+gives a three-variable example over $\Q$ and $\R$ with an affine
+ranking on reachable edges. Even a finite union of convex sets
+cannot support a multiphase ranking of any finite depth there.
+
+\lead{Second question.} Existence of a supporting inductive
+polyhedron is itself undecidable. We give the reduction here.
+\subsection{The decision problem}
+An SLC loop is one conjunction $P(X,X')$ of rational weak linear inequalities.
+Given a rational initial polyhedron $\sset$, ask whether there are a single
+rational polyhedron $J$ and an affine function $f$ such that
+\begin{equation}\label{eq:goal}
+ \sset\subseteq J,\qquad
+ (X\in J\ \land\ P(X,X'))\ \Longrightarrow\
+ \big(X'\in J\ \land\ f(X)\ge0\ \land\ f(X)-f(X')\ge1\big).
+\end{equation}
+The quantifiers range over rational states. We use the inductive
+formulation in \cite[Eqs.~(4.9)--(4.12)]{termSurvey}. Merely containing the
+reachable states would impose a weaker condition on $J$. We make
+no upper-bound claim for that alternative.
+
+\begin{theorem}
+The problem in \eqref{eq:goal} is $\Sigma^0_1$-complete under computable
+many-one reductions. On negative instances of the reduction, no convex inductive set containing the initial states supports an affine ranking.
+\end{theorem}
+
+For the upper bound enumerate rational $J,f$ and test \eqref{eq:goal}
+by linear arithmetic. Allowing real ranking coefficients makes no difference
+for fixed rational $J$. On the nonempty restricted transition polyhedron,
+Farkas certificates for the two ranking inequalities form a rational linear
+system in the multipliers and coefficients. Empty restrictions are trivial.
+We prove hardness next and then impose two simultaneous promises.
+
+\lead{Idea.} Use each machine step to index a linear inequality on the
+loop variables. A halting computation gives a finite list of supporting
+inequalities. In the other direction, an infinite computation gives
+linear functionals that can be read in reverse order to force arbitrarily
+large increases of one clock at a cost of one unit of the other.
+
+\subsection{Reading a counter all the way to zero}
+Start with a deterministic two-counter machine with increment, conditional
+decrement branching on zero, and halt. Halting from a supplied configuration
+is $\Sigma^0_1$-complete by the effective universal simulation recalled in
+\cite[Problem~5 and Theorem~6]{dudenhefner}. In particular an ordinary Turing
+halting instance can be compiled into such a machine and its initial
+configuration, and a finite halting trace can be checked.
+We use four physical counters, two
+banks of two. At an instruction boundary the input bank stores the logical
+counters and the output bank is empty.
+
+Scan the two input counters in order. A positive test removes one unit,
+possibly writes one unit to the corresponding output counter, and continues
+scanning the \emph{same} input. A zero test ends that scan. To copy a counter,
+write every removed unit. To increment it, also write one unit at the final
+zero test. To conditionally decrement it, omit the first write if the first
+test is positive, then copy the rest. The first test selects the appropriate
+next instruction. Keep this choice and the first-test flags in finite control.
+Swap bank roles after both scans, absorbing all control changes into the tests.
+An instruction entering halt finishes both scans first.
+
+Every scan is finite on genuine data. In an infinite computation every
+physical counter is scanned infinitely often. At each nonhalting label exactly
+one counter is active. A positive test keeps it active at the next step.
+These are the scheduling properties used below.
+\subsection{A finite collection of linear tests}
+Encode a physical count $n_i$ by $x_i=8^{-n_i}$ and $q_i=x_i^2$. Write
+$v=(e_\ell,x,q)$ for the label unit vector and the eight data coordinates.
+The supplied configuration gives a rational vector $\enc$.
+Write $m(v)$ for the sum of the label coordinates. We now give a finite
+family of rational polytopes of pairs $(v,w)$. These are used only to
+\emph{index inequalities} of the final loop.
+
+Use the following outer approximation for each data pair.
+\begin{equation}\label{eq:box}
+ 0\le x,q\le1,\qquad q\ge2a x-a^2\quad
+             (a=0,1/4,1/2,3/4,1).
+\end{equation}
+It contains the true graph. For $0\le u\le1$ put
+$E_u(x,q)=q-2ux+u^2$. Taking a grid point within $1/8$ of $x$ gives
+$q\ge x^2-1/64$, hence
+\begin{equation}\label{eq:error}
+       -1/64\le E_u(x,q)\le 2,\qquad E_u(x,x^2)=(x-u)^2 .
+\end{equation}
+
+\lead{Ordinary pairs.} For each nonhalting label and branch fix the source
+and target labels by the scan schedule. Impose \eqref{eq:box} on both ends.
+The active data obey the corresponding row of the table.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Branch & Source restriction & Target data\\
+\midrule
+Positive count & $x_i\le 1/8$ & $(8x_i,64q_i)$\\
+Zero count & $(x_i,q_i)=(1,1)$ & $(1,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here and below, each occurrence of a label in the indexing
+polytopes is fixed to the corresponding unit vector.
+Each passive pair is sent to $(\gamma x_i,\gamma^2 q_i)$ with
+$\gamma=1/8$ for a write and $1$ otherwise.
+At a halting label take every source satisfying \eqref{eq:box} and put
+$w=0$ (the zero vector, with no label). Call these the terminal pairs.
+Denote by $\base$ the full family of pairs. We have $m(v)=1$ and
+$\|v\|_1\le 9$ for every source. Ordinary targets have $m(w)=1$.
+
+\lead{Linear functionals along a nonhalting computation.}
+Let the genuine computation at time $t$ have label $\ell_t$, active
+counter $i_t$ and encoded values $u_{i,t}$. Set $D_t=64^{-t}$. Give the active
+counter weight $d_{i_t,t}=D_t$. For any passive counter $i$, let $s>t$ be its
+next active time and put
+\[
+      d_{i,t}=D_s\prod_{k=t}^{s-1}\gamma_{i,k}^2 ,
+\]
+using the actual passive multipliers. The next scan exists by the schedule.
+Thus $0<d_{i,t}\le D_t$ and $d_{i,t}=\gamma_{i,t}^2d_{i,t+1}$ at passive
+steps. At a positive active step $d_{i,t}=64d_{i,t+1}$.
+
+Write $v=(l,x,q)$, allowing arbitrary vectors in the next formula. Define
+\begin{equation}\label{eq:cost}
+ L_t(v)=\tfrac12D_t\big(m(v)-l_{\ell_t}\big)+
+ \sum_{i=1}^4d_{i,t}\big(q_i-2u_{i,t}x_i+u_{i,t}^2m(v)\big).
+\end{equation}
+This is rational and linear. It vanishes on the genuine vector at time $t$.
+The weights are for the proof only. No look-ahead is part of the reduction.
+
+The reset at a zero test is essential. There the active pair is fixed at
+both ends, so we need no relation between the two consecutive weights for
+that counter. This is what permits the prescription using its next scan.
+\subsection{Separation and the single loop}
+
+\begin{lemma}\label{lem:sep}
+For a nonhalting computation, every ordinary pair satisfies
+$L_t(v)\ge L_{t+1}(w)$. Every terminal pair has $L_t(v)\ge7D_t/16$.
+Every source satisfies $L_t(v)\ge-D_t/16$.
+\end{lemma}
+\begin{proof}
+For any labelled vector satisfying \eqref{eq:box}, the four summands
+and the label term give
+\[
+             -D_t/16\le L_t(v)\le (8+1/2)D_t .
+\]
+If the label differs from $\ell_t$, the lower bound improves to
+$(1/2-4/64)D_t=7D_t/16$. This includes every terminal source.
+If the label agrees but the branch differs, one active value
+is $1$ and the other is at most $1/8$. On the zero branch the active
+pair is exactly $(1,1)$, and on the positive branch its squared error
+can be underestimated by at most $1/64$. Thus
+\[
+       L_t(v)\ \ge\
+       \big((7/8)^2-1/64-3/64\big)D_t=45D_t/64 .
+\]
+Both improved bounds exceed the upper bound
+$(17/2)D_{t+1}=17D_t/128$ for any ordinary target.
+
+If label and branch agree, the label terms vanish at both ends.
+For each passive pair and for a positive active test use
+\[
+ E_{\gamma u}(\gamma x,\gamma^2 q)=\gamma^2 E_u(x,q)
+\]
+with its actual multiplier, including $\gamma=8$ at an active removal.
+The weights cancel these factors. At a matching active zero test both
+active errors vanish. Hence $L_t(v)=L_{t+1}(w)$, even for the extra
+points of the outer approximation.
+\end{proof}
+
+\lead{The SLC instance.}
+The actual state is $(z,r,c,d)$, with $z$ a column of the same dimension
+as $v$. We identify a linear functional with its coefficient column and
+write $z(v)=z^\top v$. Let
+\begin{equation}\label{eq:init}
+       \sset=\{(z,r,c,d):\|z\|_\infty\le r,\quad c,d\ge0\}.
+\end{equation}
+Use the single conjunction
+\begin{equation}\label{eq:loop}
+ \boxed{\begin{aligned}
+  &r'\ge r\ge0,\qquad c,d\ge0,\\
+  &z'(v)+r'\ge z(w) &&\big((v,w)\in\base\big),\\
+  &c-c'\ge1+z(\enc),\qquad d-d'\ge r .
+ \end{aligned}}
+\end{equation}
+Only the vertices of each indexing polytope are needed, since each
+inequality is linear in the indexing pair. The polytopes are bounded
+and rational, so this is an effective finite conjunction of weak rational
+linear inequalities. There are no label variables, branch tests or
+integer variables in \eqref{eq:loop}. Satisfying the vertex inequalities also
+satisfies every convex combination of them.
+
+Every state with $r,c,d\ge0$ is enabled. Take $z'=0$, a sufficiently
+large $r'$ and both clock drops at their lower bounds. In particular,
+$c',d'$ have no prescribed lower bounds.
+
+No bound on the running time is used to form this instance.
+The rational entries of $\enc$ can be large in bit length. Only a
+computable reduction is claimed.
+\subsection{The equivalence with halting}
+
+\lead{Halting gives a supporting polyhedron.}
+Let $v_0=\enc,\ldots,v_T$ be the genuine computation, ending at a
+halting label. Each $(v_i,v_{i+1})$ is ordinary, and $(v_T,0)$ is terminal.
+Take
+\[
+ J=\{(z,r,c,d):r\ge0,\quad z(v_i)+(9+T-i)r\ge0
+                                     \quad(0\le i\le T)\}.
+\]
+It contains \eqref{eq:init} by the norm bound. For $i<T$,
+\[
+ z'(v_i)+(9+T-i)r'
+     \ \ge\ z(v_{i+1})+(9+T-i-1)r'
+     \ \ge\ z(v_{i+1})+(9+T-i-1)r\ \ge0.
+\]
+For $i=T$ use $z'(v_T)+r'\ge0$. Thus $J$ is inductive.
+The function $f=c+(9+T)d$ ranks all edges from $J$ by the inequality
+at $i=0$ and the two clock drops. This covers $T=0$.
+
+\lead{Nonhalting forces arbitrarily negative observations.}
+For any integer $N\ge1$ let
+\begin{equation}\label{eq:back}
+           Z_j=64^N L_j-(N-j)m\qquad (0\le j\le N).
+\end{equation}
+Starting with $(z,r)=(0,0)$, the projection of \eqref{eq:loop} admits
+\begin{equation}\label{eq:path}
+       (0,0)\ \longrightarrow\ (Z_N,1)\ \longrightarrow\
+       (Z_{N-1},1)\ \longrightarrow\ \cdots\ \longrightarrow\ (Z_0,1).
+\end{equation}
+The first step uses $Z_N(v)\ge-1/16$. On an ordinary pair,
+$Z_j(v)+1-Z_{j+1}(w)=64^N(L_j(v)-L_{j+1}(w))\ge0$.
+On a terminal pair the required inequality for $j<N$ is
+\[
+       Z_j(v)+1\ \ge\ (7/16)64^{N-j}-(N-j)+1\ \ge\ 0=Z_{j+1}(0).
+\]
+These inequalities hold for every indexing pair. The last observation is
+$Z_0(\enc)=-N$ because $L_0(\enc)=0$.
+Append an edge with $z'=0$ and $r'$ large enough to satisfy all
+vertex rows, starting from $(Z_0,1)$. For the resulting path let
+$g_i=(1+z_i(\enc),r_i)$ be the minimum drops at its successive
+sources. Choose the initial clock vector as the componentwise
+maximum of $\sum_{i<k}g_i$ over all prefixes, including the empty
+one. Taking exactly those drops now keeps both clocks nonnegative
+throughout. Thus the last edge, with drops $(1-N,1)$, is reachable
+from $\sset$.
+Even though a weight may depend on a later scan, each finite path has only
+rational coordinates.
+
+\lead{No affine ranking is possible.}
+Write $f=\alpha c+\beta d+\lambda r+\ell^\top z+\delta$.
+From the origin take $z'=0$, $c'=-1$, $d'=0$.
+Every $r'\ge0$ is possible, so $\alpha-\lambda r'\ge1$ forces
+$\lambda\le0$. On initial sources with $z=0,c=d=0$ nonnegativity forces
+$\lambda\ge0$, and taking $z=\pm r e_i$ then forces $\ell=0$.
+Taking $r'=0$ at the origin gives $\alpha\ge1$.
+On the last edge constructed above one would need
+$\alpha(1-N)+\beta\ge1$ for every $N$, an impossibility.
+Any inductive set containing $\sset$ contains every reachable source.
+This proves the theorem. \hfill$\square$
+
+\lead{Quantifier order.} We construct a new finite path for each $N$ and
+allow its initial clocks to depend on $N$. A single ranking would have to
+work on all these paths with the same coefficients. No single infinite
+path in \eqref{eq:loop} is required for the negative direction.
+\subsection{Two simultaneous promises}
+\begin{theorem}
+Even under the two promises that the loop terminates from every
+state and that a supplied function $g$ ranks all reachable edges,
+deciding \eqref{eq:goal} is $\Sigma^0_1$-complete as a promise
+problem. The sought ranking $f$ is existential and can differ from
+$g$. The reduction always meets the promises, and the recognizer
+for \eqref{eq:goal} need not check them.
+\end{theorem}
+\begin{proof}
+Take the direct product of \eqref{eq:loop} with the following two independent
+systems, imposing their rows in the same conjunction.
+\begin{align}
+  &a\ge0,\qquad a'=a+b,\qquad b'=b-1, \label{eq:timer}\\
+  &\sigma'=-\sigma,\qquad e\ge0,\qquad e-e'\ge\sigma,\quad
+                                     e-e'\ge-\sigma .\label{eq:flip}
+\end{align}
+Initially allow arbitrary $a\ge0,b$, set $\sigma=1$, and allow any
+$e\ge0$, independently of \eqref{eq:init}. Formula \eqref{eq:timer}
+forces global termination, since $a_j=a_0+jb_0-j(j-1)/2$ eventually
+becomes negative. It permits arbitrarily long finite paths. Every
+reachable transition has $|\sigma|=1$, so $g=e$ is a supplied ranking
+on reachable edges. If the machine halts, use the old invariant
+times the full extra space and the old ranking.
+
+Suppose the machine does not halt and a convex inductive set supports
+a ranking. Let the coefficients on $a,b$ be $A,B$. Source nonnegativity
+at initial states with arbitrary $b$ forces $B=0$. Holding the other
+initial coordinates and their updates fixed, the contribution to the
+drop from \eqref{eq:timer} is $-Ab$ for arbitrary $b$, so $A=0$.
+At initial points with $e=0,\sigma=1$ the same variations of $r',r,z$
+as in the preceding argument force $\lambda=0,\ell=0$.
+The ranking can now only have the form
+\[
+                  \alpha c+\beta d+\eta e+\xi\sigma+\delta .
+\]
+
+For every $c,d\ge0$, $b\in\Q$ and $a\ge\max(0,b+1)$ the set contains
+the point with base coordinates $(0,0,c,d)$, timer $(a,b)$,
+$e=0$ and $\sigma=0$. Indeed the point with $\sigma=1$ is initial.
+Its counterpart with $\sigma=-1$ is reached in one step from
+\[
+     (z,r,c_{\rm old},d_{\rm old})=(0,0,c+1,d),\quad
+     (a_{\rm old},b_{\rm old})=(a-b-1,b+1),\quad
+     (\sigma_{\rm old},e_{\rm old})=(1,1).
+\]
+Their midpoint gives the claim. Thereafter keep $\sigma=e=0$.
+At the midpoint with $a=1$, $b=c=d=0$, take the origin edge
+of the base system to obtain $\alpha\ge1$. For each $N$, take
+$b=0$, $a=\binom{N+2}{2}$ and the clocks constructed above.
+The timer permits all $N+2$ edges, including the edge after
+\eqref{eq:path}. Inductiveness forces the
+same contradictory inequalities $\alpha(1-N)+\beta\ge1$.
+\end{proof}
+
+The positive witnesses are rational. The negative arguments use only
+rational edges and midpoints, so the undecidability lower bound also holds
+over the reals. The completeness assertion above concerns rational
+polyhedral witnesses over the rationals.

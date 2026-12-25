@@ -33,13 +33,13 @@ private theorem coeffSum {J : Type} (s : Finset J) (Y : J → K[X]) (t : ℕ) :
 omit [Fintype I] in
 theorem polynomial_coeff (u : ℕ → I → K) (i : I) (t : ℕ) :
     (polynomial d u i).coeff t = if t ≤ d then u t i else 0 := by
-  simp [polynomial, coeffSum, coeff_monomial, Nat.lt_succ_iff]
+  simp [polynomial, coeffSum, coeff_monomial, Finsupp.single_apply, Nat.lt_succ_iff]
 
 private theorem coeffScalar (p : K[X]) (a : K) (t : ℕ) :
     (C a * p).coeff t = p.coeff t * a := by
   induction p using Polynomial.induction_on' with
   | add p q hp hq => rw [mul_add, coeffPlus, hp, hq, coeffPlus, add_mul]
-  | monomial j b => simp [C_mul_monomial, coeff_monomial, mul_comm]
+  | monomial j b => simp [C_mul_monomial, coeff_monomial, Finsupp.single_apply, mul_comm]
 
 private theorem coeffShiftZero (p : K[X]) : (X * p).coeff 0 = 0 := by
   induction p using Polynomial.induction_on' with
@@ -50,7 +50,7 @@ private theorem coeffShift (p : K[X]) (t : ℕ) :
     (X * p).coeff (t+1) = p.coeff t := by
   induction p using Polynomial.induction_on' with
   | add p q hp hq => rw [mul_add, coeffPlus, hp, hq, coeffPlus]
-  | monomial j b => simp [coeff_monomial]
+  | monomial j b => simp [coeff_monomial, Finsupp.single_apply]
 
 /-- The scalar product of a linear pencil row with the vector polynomial. -/
 def pencil (a b : I → K) (Y : I → K[X]) : K[X] :=

@@ -43,7 +43,7 @@ theorem peel {p : ℝ[X]} (d : ℕ) (hd : p.natDegree ≤ d)
     (h : ∀ z : ℝ, 0 < z → 0 < p.eval z) :
     ∃ N : ℕ, ∀ n ≥ N, ∀ k, 0 ≤ ((1+X)^n * p).coeff k := by
   induction d using Nat.strong_induction_on generalizing p with
-  | h d ih =>
+  | ind d ih =>
     by_cases c : p.coeff 0 = 0
     · obtain ⟨q,rfl⟩ := X_dvd_iff.mpr c
       have hq (z : ℝ) (hz : 0 < z) : 0 < q.eval z := by

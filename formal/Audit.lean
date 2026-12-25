@@ -17,11 +17,14 @@ run_cmd do
       modules := modules + 1
       names := names ++ data.constNames
   if names.isEmpty then throwError "No project declarations found"
-  let (_, state) := ((names.forM CollectAxioms.collect).run env).run {}
-  for ax in state.axioms do
-    unless #[`propext, `Classical.choice, `Quot.sound].contains ax do
-      throwError "Unexpected axiom {ax}"
-  IO.println s!"Checked {modules} SLC modules. Axioms used: {state.axioms}"
+  let mut used : Array Name := #[]
+  for n in names do
+    for ax in (← Lean.collectAxioms n) do
+      unless #[`propext, `Classical.choice, `Quot.sound].contains ax do
+        throwError "Unexpected axiom {ax} in {n}"
+      unless used.contains ax do
+        used := used.push ax
+  IO.println s!"Checked {modules} SLC modules. Axioms used: {used}"
 
 -- Checking the public types keeps the paper-to-Lean references live.
 #check SLC.thirds_unbounded
@@ -343,6 +346,33 @@ example (d t : Option ℕ) : SpectrumFields.Realized ℝ d t ↔ SpectrumFields.
 
 example (d t : Option ℕ) : SpectrumFields.Realized ℚ d t ↔ SpectrumFields.possible d t :=
   SpectrumFields.theorem37 ℚ d t
+
+example {d r m : ℕ} (P : Rows d r) (F : Fin m → Covers.Test d) :
+    Covers.Stabilizes (Separations.Over ℚ P) F :=
+  Routes.RationalComplete.rows_rat_stabilizes P F
+
+example {d r m k : ℕ} (P : Rows d r)
+    (F : Fin m → Covers.Test d) (U : Fin k → (Fin m → Covers.Sign) → Prop)
+    (cover : ∀ x y, Separations.Over ℚ P x y → ∃ a, Covers.member F (U a) x y)
+    (terminates : ∀ a, ¬ Nontermination (Covers.member (K := ℚ) F (U a))) :
+    ¬ Nontermination (Separations.Over ℚ P) :=
+  Routes.RationalComplete.rows_rat_terminating_cover P F U cover terminates
+
+example {d r m k : ℕ} (A B : Fin r → Covers.Point ℚ d →ₗ[ℚ] ℚ) (c : Fin r → ℚ)
+    (F : Fin m → Covers.Test d) (U : Fin k → (Fin m → Covers.Sign) → Prop)
+    (cover : ∀ x y, Chain.Edge A B c x y → ∃ a, Covers.member F (U a) x y)
+    (terminates : ∀ a, ¬ Nontermination (Covers.member (K := ℚ) F (U a))) :
+    ¬ Nontermination (Chain.Edge A B c) :=
+  Routes.RationalComplete.rat_terminating_cover A B c F U cover terminates
+
+example {d r : ℕ} (P : Rows d r) :
+    Nontermination (Separations.Over ℚ P) ↔ Nonempty (Routes.RationalComplete.RationalA2Cert P) :=
+  Routes.RationalComplete.rat_nontermination_iff_a2Cert P
+
+example {d r : ℕ} (P : Rows d r) :
+    (∃ q : ℕ, 0 < q ∧ Nontermination (Grid.OnGrid P q)) ↔
+      Nonempty (Routes.RationalComplete.GridA2Cert P) :=
+  Routes.RationalComplete.grid_nontermination_iff_a2Cert P
 
 end SLC.StatementTests
 
@@ -740,3 +770,466 @@ end SLC.StatementTests
 -- Corollary 21. Same trace and lower-bound instances for covers and DTI.
 #check SLC.CoverDecision.common_trace
 #check SLC.CoverDecision.reduction
+
+-- Unconditional finite-dimensional primary decomposition and Lemma 72.
+#check SLC.Spectral.exists_primary_decomposition
+#check SLC.Spectral.row_expansion_finite
+#check SLC.Spectral.lemma72_finite
+#check SLC.Spectral.primaryPart_conj
+#check SLC.Spectral.rowCoeff_conj
+#check SLC.Spectral.lemma72_matrix
+#check SLC.Spectral.lemma72_rat_matrix
+
+-- Spectral support bridge and rational invariant subspaces for Lemma 73.
+#check SLC.PeriodShift.supported_of_jordanTerm
+#check SLC.PeriodShift.supported_of_expansion
+#check SLC.PeriodShift.chain_vanish_of_supported
+#check SLC.PeriodShift.Matrices.data_of_spectral
+#check SLC.PeriodShift.Matrices.integer_shift_of_spectral
+#check SLC.PeriodShift.Matrices.rational_kernel_closure
+#check SLC.PeriodShift.Matrices.span_chain
+
+-- Unconditional arithmetic bounds and RootData for Lemma 74.
+#check SLC.PeriodHeight.rootData_of_int_poly
+#check SLC.PeriodHeight.complex_reciprocal
+#check SLC.PeriodHeight.rational_off_circle_rootData
+#check SLC.PeriodHeight.rational_period_root_lower
+#check SLC.PeriodHeight.rational_unit_one_bound
+#check SLC.PeriodHeight.rational_gap_unconditional
+#check SLC.PeriodHeight.lemma74_unconditional
+#check SLC.PeriodHeight.lemma74_of_unitData
+
+-- Cyclotomic order bound and parameter-free orbit checker for Proposition 68.
+#check SLC.Concise.GuardOrbit.totient_sq_bound
+#check SLC.Concise.GuardOrbit.universalPeriod_pos
+#check SLC.Concise.GuardOrbit.dvd_universalPeriod
+#check SLC.Concise.GuardOrbit.universalPeriod_le_two_pow
+#check SLC.Concise.GuardOrbit.poly_of_cyclotomic_roots
+#check SLC.Concise.GuardOrbit.autoChecked
+#check SLC.Concise.GuardOrbit.autoChecked_reports
+#check SLC.Concise.GuardOrbit.autoChecked_total_of_roots
+
+-- Unified Rows sign stabilization, active-face decomposition and common-grid covers.
+#check SLC.RationalStabilization.rows_real_stabilizes
+#check SLC.RationalStabilization.rows_real_mixed_stabilizes
+#check SLC.RationalStabilization.rows_real_terminating_cover
+#check SLC.RationalStabilization.rows_real_mixed_terminating_cover
+#check SLC.RationalStabilization.interior_real_to_rational
+#check SLC.RationalStabilization.interior_rational_stabilizes
+#check SLC.RationalStabilization.interior_rational_terminating_cover
+#check SLC.RationalStabilization.active_tail_decomposition
+#check SLC.RationalStabilization.real_face_regular_run
+#check SLC.RationalStabilization.affine_face_rational_run
+#check SLC.RationalStabilization.bounded_common_grid_stabilizes
+#check SLC.RationalStabilization.bounded_mixed_stabilizes_all
+
+-- Assembled Lemma 26 and unconditional Theorem 31 multi-way characterization.
+#check SLC.Saturated.Averaging.lemma26_assembled
+#check SLC.Saturated.Averaging.lemma26_assembled_specialized
+#check SLC.Saturated.Averaging.lemma26_positive_objective
+#check SLC.Saturated.Averaging.lemma26_positive_objective_specialized
+#check SLC.IntegerHull.depth_exists_iff_finiteDepth
+#check SLC.IntegerHull.trace_certifies_depth
+#check SLC.IntegerHull.theorem31_complete
+
+-- Unified Proposition 63 across all three domains and raw-code Theorem 56 completeness.
+#check SLC.Reachable.box_int_finite
+#check SLC.Reachable.integer_local_of_real_local
+#check SLC.Reachable.proposition63_encoded_fields
+#check SLC.Reachable.proposition63_encoded_integer
+#check SLC.Reachable.proposition63_all_domains
+#check SLC.ReachableComplete.compileTemplate_pr
+#check SLC.ReachableComplete.compileTemplate_terminates
+#check SLC.ReachableComplete.theorem56_raw_complete
+
+-- Complexity classes (P, NP, coNP, DP, PSPACE, EXPTIME, coNEXPTIME) and SLC bridges.
+#check SLC.Complexity.InP_TM2
+#check SLC.Complexity.InP_TM2_co
+#check SLC.Complexity.inNP_of_reducible
+#check SLC.Complexity.inCoNP_of_reducible
+#check SLC.Complexity.inDP_of_reducible
+#check SLC.Complexity.inPSPACE_of_reducible
+#check SLC.Complexity.inEXPTIME_of_reducible
+#check SLC.Complexity.inCoNEXPTIME_of_reducible
+#check SLC.Complexity.dpHard_of_wedge
+#check SLC.Complexity.theorem13_bounded_inNP_and_coNP
+#check SLC.Complexity.theorem1_13_loop_npHard
+#check SLC.Complexity.theorem21_29_coNPHard
+#check SLC.Complexity.corollary41_promise_coNPHard
+#check SLC.Complexity.theorem39_dpHard
+#check SLC.Complexity.theorem17_row2_dpHard
+
+-- Wave 2: Canonical rational primary splitting, Cesaro positivity and Proposition 68.
+#check SLC.Concise.PeriodicComplete.ker_sq_eq_ker
+#check SLC.Concise.PeriodicComplete.isCompl_A_F
+#check SLC.Concise.PeriodicComplete.annihilates_on_A
+#check SLC.Concise.PeriodicComplete.no_fixed_on_F
+#check SLC.Concise.PeriodicComplete.exists_unique_periodic_on_F
+#check SLC.Concise.PeriodicComplete.cesaro_positive_frequency
+#check SLC.Concise.PeriodicComplete.D_quot_no_root_of_unity
+#check SLC.Concise.PeriodicComplete.quotient_periodic_height_bound
+#check SLC.Concise.PeriodicComplete.z_residual_test_iff
+#check SLC.Concise.PeriodicComplete.proposition68_iff
+#check SLC.Concise.PeriodicComplete.growing_row_necessity
+
+-- Wave 2: Concrete computational cost model and diagonalization separations.
+#check SLC.Complexity.Concrete.wordCostModel
+#check SLC.Complexity.Concrete.nonempty_costModel
+#check SLC.Complexity.Concrete.inP_computable_decider
+#check SLC.Complexity.Concrete.inNP_computable_decider
+#check SLC.Complexity.Concrete.inCoNP_computable_decider
+#check SLC.Complexity.Concrete.inDP_computable_decider
+#check SLC.Complexity.Concrete.inEXPTIME_computable_decider
+#check SLC.Complexity.Concrete.inNEXPTIME_computable_decider
+#check SLC.Complexity.Concrete.inCoNEXPTIME_computable_decider
+#check SLC.Complexity.Concrete.allTrueProg_inP
+#check SLC.Complexity.Concrete.diagLang_not_inNEXPTIME
+#check SLC.Complexity.Concrete.diagLang_not_inCoNEXPTIME
+#check SLC.Complexity.Concrete.diagLang_not_inPSPACE
+#check SLC.Complexity.Concrete.diagLang_not_inDP
+
+-- Wave 2: Serialized decision complexity for Prop 21, Thm 27, Thm 31, Thm 32 and Lem 34.
+#check SLC.Complexity.Decision.encodePackedRows_injective
+#check SLC.Complexity.Decision.length_encodePackedRows_le_poly
+#check SLC.Complexity.Decision.encodePackedRows_converse_bounds
+#check SLC.Complexity.Decision.prop21_domain_equiv
+#check SLC.Complexity.Decision.theorem31_numbered_polyBounded
+#check SLC.Complexity.Decision.theorem31_certificate_reduction
+#check SLC.Complexity.Decision.theorem31_inCoNP
+#check SLC.Complexity.Decision.prop21_theorem27_depth_coNPComplete
+#check SLC.Complexity.Decision.theorem27_time_coNPComplete
+#check SLC.Complexity.Decision.theorem31_coNPComplete
+#check SLC.Complexity.Decision.lemma34_polyBounded_bits
+#check SLC.Complexity.Decision.tapeCompiledLoop_spec
+#check SLC.Complexity.Decision.theorem32_pspaceHard
+#check SLC.Complexity.Decision.theorem32_spaceCutoff_polyBounded
+#check SLC.Complexity.Decision.theorem32_pspaceComplete
+
+-- Wave 2: Complete Lemma 30 across all hulls, domains and exact depths.
+#check SLC.IntegerHull.edgeBits_affine
+#check SLC.IntegerHull.realHull_eq_realGenerated
+#check SLC.IntegerHull.lemma30_integer_hull_bits
+#check SLC.IntegerHull.lemma30_integer_hull_bits_both
+#check SLC.IntegerHull.generated_real_iff_rat
+#check SLC.IntegerHull.exactIntegerDepth_eq_exactDepth
+#check SLC.IntegerHull.depth_rat_iff_real
+#check SLC.IntegerHull.lemma30_integer_small_complete
+#check SLC.IntegerHull.lemma30_rational_small_complete
+#check SLC.IntegerHull.lemma30_complete
+
+-- Wave 2: Exact paper slack ceiling and polynomial cutoffs for Lemma 33.
+#check SLC.Slacks.paper_window_bound
+#check SLC.Slacks.paper_slack_ceiling
+#check SLC.IntegerLift.paper_central_slacks
+#check SLC.IntegerLift.paper_quantitative_trim
+#check SLC.IntegerLift.lemma33_complete
+#check SLC.IntegerLift.lemma33_time_bound
+#check SLC.IntegerLift.paperSlackBits_polyBounded
+#check SLC.IntegerLift.runtimeExponent_polyBounded
+#check SLC.IntegerLift.paperPolyaCutoff_polyExp_bound
+
+-- Wave 2: Nine-variable runtime and ten-variable depth compilers for Theorem 45.
+#check SLC.Theorem45.homogenize_promise
+#check SLC.Theorem45.compileConeRows_promise
+#check SLC.Theorem45.compileTime_bounded
+#check SLC.Theorem45.compileTime_rank1
+#check SLC.Theorem45.theorem45_complete
+
+-- Wave 2: Piecewise-rational LP attainment and endpoint sign stability for Lemma 25.
+#check SLC.Uniform.exists_optimal_basic_feasible
+#check SLC.Uniform.phi_optimal_block
+#check SLC.Uniform.eta_optimal_block
+#check SLC.Uniform.lemma25_piecewise_rational
+#check SLC.Uniform.endpoint_sign_stability_zero
+#check SLC.Uniform.endpoint_sign_stability_one
+#check SLC.Uniform.phi_testBits_le_fixed
+#check SLC.Uniform.eta_testBits_le_fixed
+#check SLC.Uniform.lemma25_complete
+
+-- Wave 2: Active-face polynomial shift operators, rational recurrence and trace dominance.
+#check SLC.Routes.RationalRecurrence.face_operator_decomposition
+#check SLC.Routes.RationalRecurrence.regularize_on_face
+#check SLC.Routes.RationalRecurrence.rational_run_of_rational_recurrence_part
+#check SLC.Routes.RationalRecurrence.pure_free_face_rational_run
+#check SLC.Routes.RationalRecurrence.rational_stabilizes_of_recurrence_realizable
+#check SLC.Routes.RationalRecurrence.rational_terminating_cover_of_recurrence_realizable
+#check SLC.Routes.RationalRecurrence.trace_dominance
+#check SLC.Routes.RationalRecurrence.trace_dominance_rat
+
+-- Wave 3: Branching completeness and periodic guard equivalence (Theorem 65, Proposition 68).
+#check SLC.Concise.BranchingComplete.passes_iff_periodic_guard
+#check SLC.Concise.BranchingComplete.subspaceF_eq_bot_of_roots
+#check SLC.Concise.BranchingComplete.proposition68_complete
+#check SLC.Concise.BranchingComplete.labels_guess_polyBounded
+#check SLC.Concise.BranchingComplete.proposition68_phases_and_cyclotomic
+#check SLC.Concise.BranchingComplete.commonTwoFamily_two
+#check SLC.Concise.BranchingComplete.commonOneCompile_spec
+#check SLC.Concise.BranchingComplete.theorem65_one_successor_pspaceHard
+#check SLC.Concise.BranchingComplete.theorem65_one_successor_pspace
+#check SLC.Concise.BranchingComplete.theorem65_structural
+#check SLC.Concise.BranchingComplete.theorem65_complete
+
+-- Wave 3: Separation hierarchy, termination promises and isolated bounded graphs (39, 41, 43, 44).
+#check SLC.Complexity.Separations.levelLang_zero_eq
+#check SLC.Complexity.Separations.levelLang_one_equivs
+#check SLC.Complexity.Separations.levelLang_two_eq
+#check SLC.Complexity.Separations.levelLang_three_eq
+#check SLC.Complexity.Separations.levelLang_four_eq
+#check SLC.Complexity.Separations.length_encLoopPacked_pairLoop_le
+#check SLC.Complexity.Separations.diffLang_inDP
+#check SLC.Complexity.Separations.theorem39_all_pairs_dpHard
+#check SLC.Complexity.Separations.theorem39_dpComplete
+#check SLC.Complexity.Separations.length_encLoopPacked_promise_out_le
+#check SLC.Complexity.Separations.corollary41_coNPHard_and_complete
+#check SLC.Complexity.Separations.proposition43_polyBounded
+#check SLC.Complexity.Separations.tapeIsolatedLoop_spec
+#check SLC.Complexity.Separations.corollary44_pspaceHard
+#check SLC.Complexity.Separations.corollary44_pspaceComplete
+
+-- Wave 3: Binary thresholds for runtime and depth (Theorem 45, Lemma 46, Theorem 48, Corollary 49).
+#check SLC.Complexity.Thresholds.encodeThresholdInput_injective
+#check SLC.Complexity.Thresholds.encodeThresholdInput_converse_bounds
+#check SLC.Complexity.Thresholds.fieldRuntimeThresholdRatLang_eq_real
+#check SLC.Complexity.Thresholds.fieldDepthThresholdRatLang_eq_real
+#check SLC.Complexity.Thresholds.lemma46_tape_payload_bits
+#check SLC.Complexity.Thresholds.theorem45_compile_bit_bounds
+#check SLC.Complexity.Thresholds.theorem45Compile_spec
+#check SLC.Complexity.Thresholds.theorem45_exptimeHard
+#check SLC.Complexity.Thresholds.theorem45_exptimeComplete
+#check SLC.Complexity.Thresholds.length_encodeThresholdInput_tiling48_le
+#check SLC.Complexity.Thresholds.theorem48_coNEXPTIMEHard
+#check SLC.Complexity.Thresholds.theorem48_coNEXPTIMEComplete
+#check SLC.Complexity.Thresholds.boundedGraph_bits_polyBounded
+#check SLC.Complexity.Thresholds.corollary49_pspaceHard
+#check SLC.Complexity.Thresholds.corollary49_bounded_pspaceHard
+#check SLC.Complexity.Thresholds.corollary49_pspaceComplete
+
+-- Wave 3: Affine thresholds, Markov orbits, determinant oracle and prescribed times (50, 51, 52, 53).
+#check SLC.Complexity.AffineMarkov.encodeAffineInput_injective
+#check SLC.Complexity.AffineMarkov.encodeAffineInput_converse_bounds
+#check SLC.Complexity.AffineMarkov.encodeMarkovInput_injective
+#check SLC.Complexity.AffineMarkov.encodeMarkovInput_converse_bounds
+#check SLC.Complexity.AffineMarkov.theorem50_polyBounded
+#check SLC.Complexity.AffineMarkov.theorem50_polyReducible
+#check SLC.Complexity.AffineMarkov.theorem51_polyBounded
+#check SLC.Complexity.AffineMarkov.theorem51_polyReducible
+#check SLC.Complexity.AffineMarkov.theorem52_polyBounded_oracle
+#check SLC.Complexity.AffineMarkov.theorem52_inNP_of_signOracle
+#check SLC.Complexity.AffineMarkov.encodePinTimeInput_converse_bounds
+#check SLC.Complexity.AffineMarkov.lemma53_polyBounded
+#check SLC.Complexity.AffineMarkov.lemma53_polyReducible
+
+-- Wave 3: Signed square-root sums, roots-of-unity schedules and single-start orbits (54, 55, 64).
+#check SLC.Complexity.AlgebraicOrbits.encodeRatLoopInstance_injective
+#check SLC.Complexity.AlgebraicOrbits.length_encodeRatLoopInstance_le
+#check SLC.Complexity.AlgebraicOrbits.ratLoopData_transfer
+#check SLC.Complexity.AlgebraicOrbits.encodeRootInput_converse_bounds
+#check SLC.Complexity.AlgebraicOrbits.rootThreshold_compiled_polyBounded
+#check SLC.Complexity.AlgebraicOrbits.theorem54_polyReducible
+#check SLC.Complexity.AlgebraicOrbits.encodeFormula3SAT_converse_bounds
+#check SLC.Complexity.AlgebraicOrbits.compilePeriodicPerm_isPerm
+#check SLC.Complexity.AlgebraicOrbits.compilePeriodicJordan_isJordan
+#check SLC.Complexity.AlgebraicOrbits.periodic_compiled_polyBounded
+#check SLC.Complexity.AlgebraicOrbits.prop55_npHard_coNPHard
+#check SLC.Complexity.AlgebraicOrbits.corollary64_domain_equiv
+#check SLC.Complexity.AlgebraicOrbits.corollary64_reverse_polyBounded
+#check SLC.Complexity.AlgebraicOrbits.corollary64_reverse_polyReducible
+#check SLC.Complexity.AlgebraicOrbits.corollary64_forward_query_polyBounded
+
+-- Wave 3: Conjugate-dominance certificates, rational covers and Lemma 70 bit bounds (13, 14, 70).
+#check SLC.Routes.ConjugateCertificate.lemma70_polyBounded_bits
+#check SLC.Routes.ConjugateCertificate.lemma70_nonzero_minor_polyBounded_bits
+#check SLC.Routes.ConjugateCertificate.lemma70_face_polyBounded_of_packed
+#check SLC.Routes.ConjugateCertificate.trace_mode_eventually_sign
+#check SLC.Routes.ConjugateCertificate.controlled_of_modes_and_expPoly
+#check SLC.Routes.ConjugateCertificate.rational_run_and_signs_of_a2_cert
+#check SLC.Routes.ConjugateCertificate.common_grid_of_a2_cert
+#check SLC.Routes.ConjugateCertificate.rational_stabilizes_of_ratCertComplete
+#check SLC.Routes.ConjugateCertificate.rational_terminating_cover_of_ratCertComplete
+#check SLC.Routes.ConjugateCertificate.interior_a2_cert_of_nt_rat
+#check SLC.Routes.ConjugateCertificate.strict_ratCertComplete
+#check SLC.Routes.ConjugateCertificate.pure_free_ratCertComplete
+#check SLC.Routes.ConjugateCertificate.bounded_ratCertComplete
+#check SLC.Routes.ConjugateCertificate.bounded_realCertComplete
+#check SLC.Routes.ConjugateCertificate.theorem1_13_npHard_packed
+#check SLC.Routes.ConjugateCertificate.theorem1_13_coNPHard_packed
+#check SLC.Routes.ConjugateCertificate.theorem1_13_inNP_of_shortCert
+#check SLC.Routes.ConjugateCertificate.theorem1_13_npComplete
+#check SLC.Routes.ConjugateCertificate.theorem1_13_coNPComplete
+
+-- Wave 3: Quantitative Bernstein-Polya sufficiency and bit cutoffs (24, 27, 31, 32, 33).
+#check SLC.Quantitative24.cutoffN_general_add_le_two_pow
+#check SLC.Quantitative24.lemma26_quantitative_grid_cutoff
+#check SLC.Quantitative24.lemma25_endpoint_radius_le_two_pow
+#check SLC.Quantitative24.sample_eval_eq_bernPoly_eval
+#check SLC.Quantitative24.vector_bernstein_polyKernel_real
+#check SLC.Quantitative24.vector_bernstein_polyKernel_rat
+#check SLC.Quantitative24.degree24_of_quantitative_grid
+#check SLC.Quantitative24.DeletionTrace.theorem27_deletion_trace_rat
+#check SLC.Quantitative24.theorem27_step_lemma25_polyBounded
+#check SLC.Quantitative24.fixed_dim_block_count
+#check SLC.Quantitative24.fixed_dim_testBits_affine
+#check SLC.Quantitative24.theorem31_numbered_lemma25_polyBounded
+#check SLC.Quantitative24.theorem31_fixed_dim_testBits_affine
+#check SLC.Quantitative24.theorem32_lemma33_polynomial_space_cutoff
+#check SLC.Quantitative24.theorem32_lemma33_polya_cutoff
+#check SLC.Quantitative24.theorem32_lemma33_fixed_dim_linear_cutoff
+
+-- Wave 3: Master classification table and exponential sharpness bounds (Theorem 1, 17, 29).
+#check SLC.Master.encodeSSInstance_converse_bounds
+#check SLC.Master.length_encLoopPacked_toLoop_le_poly
+#check SLC.Master.length_encLoopPacked_depthLoop_le_poly
+#check SLC.Master.theorem29_reduction_polyBounded
+#check SLC.Master.theorem29_complete
+#check SLC.Master.theorem1_part_i
+#check SLC.Master.theorem1_part_ii
+#check SLC.Master.theorem1_complete
+#check SLC.Master.theorem17_complete
+#check SLC.Master.sharpRows_bits_linear
+#check SLC.Master.theorem17_exponential_bounds
+#check SLC.Master.theorem17_concrete_nondegenerate
+#check SLC.Master.theorem17_concrete_classification
+
+-- Wave 4: Appendix A.2-A.5 conjugate elimination, field traces, root separation and unconditional rational covers.
+#check SLC.Routes.LiftedPencil.liftedPencil_scale_row
+#check SLC.Routes.LiftedPencil.evalPolyMat_liftedPencil_eq_zero_iff
+#check SLC.Routes.LiftedPencil.lift_mixed_run
+#check SLC.Routes.LiftedPencil.lift_over_run
+#check SLC.Routes.LiftedPencil.lift_grid_run
+#check SLC.Routes.LiftedPencil.lift_onGrid_run
+#check SLC.Routes.LiftedPencil.recover_mixed_run
+#check SLC.Routes.LiftedPencil.recover_grid_run
+#check SLC.Routes.LiftedPencil.clear_rat_mixed
+#check SLC.Routes.LiftedPencil.clear_rat_edge
+#check SLC.Routes.CompanionOrbit.pencil_projection_with_scale
+#check SLC.Routes.CompanionOrbit.stateStack_step
+#check SLC.Routes.CompanionOrbit.stateStack_pow
+#check SLC.Routes.CompanionOrbit.stateStack_zero_iff
+#check SLC.Routes.CompanionOrbit.stateStack_mode_annihilate
+#check SLC.Routes.CompanionOrbit.extract_cyclic_orbit
+#check SLC.Routes.SpectralChain.specSet_ne_zero
+#check SLC.Routes.SpectralChain.conjugate_mem_specSet
+#check SLC.Routes.SpectralChain.projPolyMat_conjugate_eval
+#check SLC.Routes.SpectralChain.spectralProj_idempotent
+#check SLC.Routes.SpectralChain.spectralProj_on_genEigen
+#check SLC.Routes.SpectralChain.sum_spectralProj_eq_one
+#check SLC.Routes.SpectralChain.realSpectralProj_on_genEigen
+#check SLC.Routes.SpectralChain.markerVec_mulVec
+#check SLC.Routes.SpectralChain.markerVec_alpha_pow
+#check SLC.Routes.SpectralChain.span_of_markerVec_ne_zero
+#check SLC.Routes.PhaseRegularization.expPolySum_leading_pos
+#check SLC.Routes.PhaseRegularization.expPolySum_cap_of_abs_le
+#check SLC.Routes.PhaseRegularization.e_vec_dot_Pi_eq
+#check SLC.Routes.PhaseRegularization.phase_regularize_keepW
+#check SLC.Routes.GaloisTransport.exists_sol_subfield_of_ext
+#check SLC.Routes.GaloisTransport.transport_mode_lift
+#check SLC.Routes.GaloisTransport.remove_slower_conjugates
+#check SLC.Routes.FieldTraceRealization.approx_at_id_small_at_conjugates
+#check SLC.Routes.FieldTraceRealization.ratTraceEval_cast_complex
+#check SLC.Routes.FieldTraceRealization.mem_real_span_of_subfield_ker
+#check SLC.Routes.FieldTraceRealization.realize_type_b_mode
+#check SLC.Routes.FreeAndTraceRounding.polyRowToWindow
+#check SLC.Routes.FreeAndTraceRounding.distinct_rates_zero_iff
+#check SLC.Routes.FreeAndTraceRounding.controlled_of_trace_and_free
+#check SLC.Routes.FreeAndTraceRounding.combine_trace_and_free_rat
+#check SLC.Routes.FreeAndTraceRounding.combine_trace_and_free_grid
+#check SLC.Routes.ShortA5Bounds.a2Degree_polyBounded
+#check SLC.Routes.ShortA5Bounds.int_poly_complex_root_le
+#check SLC.Routes.ShortA5Bounds.int_poly_pos_root_sandwich
+#check SLC.Routes.ShortA5Bounds.int_poly_root_separation
+#check SLC.Routes.ShortA5Bounds.exists_short_dyadics_in_interval
+#check SLC.Routes.ShortA5Bounds.number_field_linear_sol_bits
+#check SLC.Routes.RationalComplete.real_mixed_nontermination_iff_a2Cert
+#check SLC.Routes.RationalComplete.real_nontermination_iff_a2Cert
+#check SLC.Routes.RationalComplete.rat_mixed_nontermination_iff_a2Cert
+#check SLC.Routes.RationalComplete.rat_nontermination_iff_a2Cert
+#check SLC.Routes.RationalComplete.rat_a2Cert_polyBounded_degree
+#check SLC.Routes.RationalComplete.grid_mixed_nontermination_iff_a2Cert
+#check SLC.Routes.RationalComplete.grid_nontermination_iff_a2Cert
+#check SLC.Routes.RationalComplete.rows_rat_mixed_stabilizes
+#check SLC.Routes.RationalComplete.rows_rat_stabilizes
+#check SLC.Routes.RationalComplete.fe_rat_stabilizes
+#check SLC.Routes.RationalComplete.rat_mixed_stabilizes
+#check SLC.Routes.RationalComplete.rat_stabilizes
+#check SLC.Routes.RationalComplete.rows_rat_mixed_terminating_cover
+#check SLC.Routes.RationalComplete.rows_rat_terminating_cover
+#check SLC.Routes.RationalComplete.fe_rat_terminating_cover
+#check SLC.Routes.RationalComplete.rat_mixed_terminating_cover
+#check SLC.Routes.RationalComplete.rat_terminating_cover
+
+-- Wave 5: Unconditional single-tape Turing-machine complexity and Matveev logarithmic-period bounds.
+#check SLC.Unconditional.Turing.turingCostModel
+#check SLC.Unconditional.MatveevBounds.matveev_unit_circle_separation
+#check SLC.Unconditional.MatveevBounds.lemma74_log_unconditional
+#check SLC.Unconditional.MatveevBounds.quotient_periodic_height_log_bound
+#check SLC.Unconditional.CookLevin.threeSATLang_npHard
+#check SLC.Unconditional.CookLevin.subsetSumLang_npHard
+#check SLC.Unconditional.Universal.subsetSumLang_npHard_turing
+#check SLC.Unconditional.Universal.subsetSumNoLang_coNPHard_turing
+#check SLC.Unconditional.Universal.boundedTapeRejectsLang_pspaceHard
+#check SLC.Unconditional.Universal.emittedHorizonLang_exptimeHard
+#check SLC.Unconditional.Universal.emittedThresholdLang_exptimeHard
+#check SLC.Unconditional.Universal.tiledLang_nexptimeHard
+#check SLC.Unconditional.Universal.squareTilingLang_nexptimeHard
+#check SLC.Unconditional.theorem1_unconditional
+#check SLC.Unconditional.theorem13_unconditional
+#check SLC.Unconditional.theorem17_unconditional
+#check SLC.Unconditional.corollary21_theorem27_29_unconditional
+#check SLC.Unconditional.theorem24_degree_unconditional
+#check SLC.Unconditional.theorem31_unconditional
+#check SLC.Unconditional.theorem32_unconditional
+#check SLC.Unconditional.lemma33_cutoff_unconditional
+#check SLC.Unconditional.lemma34_unconditional
+#check SLC.Unconditional.theorem39_unconditional
+#check SLC.Unconditional.corollary41_unconditional
+#check SLC.Unconditional.proposition43_unconditional
+#check SLC.Unconditional.corollary44_unconditional
+#check SLC.Unconditional.theorem45_46_unconditional
+#check SLC.Unconditional.theorem48_unconditional
+#check SLC.Unconditional.corollary49_unconditional
+#check SLC.Unconditional.theorem50_unconditional
+#check SLC.Unconditional.theorem51_unconditional
+#check SLC.Unconditional.theorem52_unconditional
+#check SLC.Unconditional.lemma53_unconditional
+#check SLC.Unconditional.theorem54_unconditional
+#check SLC.Unconditional.proposition55_unconditional
+#check SLC.Unconditional.corollary64_unconditional
+#check SLC.Unconditional.VerifiersB.proposition68_unconditional
+#check SLC.Unconditional.prop68_cert_iff_unconditional
+#check SLC.Concise.BranchingComplete.theorem65_structural
+#check SLC.Unconditional.theorem65_one_successor_pspaceHard_unconditional
+#check SLC.Unconditional.lemma70_unconditional
+#check SLC.Unconditional.lemma74_unconditional
+
+namespace SLC.UnconditionalStatementTests
+
+open Matrix
+
+example : SLC.Master.Theorem17Classification SLC.Unconditional.Turing.turingCostModel :=
+  SLC.Unconditional.theorem17_unconditional
+
+example :
+    SLC.Complexity.NPComplete SLC.Unconditional.Turing.turingCostModel SLC.Master.ratNontermLang ∧
+    SLC.Complexity.NPComplete SLC.Unconditional.Turing.turingCostModel SLC.Master.realNontermLang ∧
+    SLC.Complexity.CoNPComplete SLC.Unconditional.Turing.turingCostModel SLC.Master.ratTermLang ∧
+    SLC.Complexity.CoNPComplete SLC.Unconditional.Turing.turingCostModel SLC.Master.realTermLang :=
+  SLC.Unconditional.theorem1_unconditional.2
+
+example :
+    SLC.Complexity.PSPACEHard SLC.Unconditional.Turing.turingCostModel
+      SLC.Concise.BranchingComplete.oneSuccessorTermLang :=
+  SLC.Unconditional.theorem65_one_successor_pspaceHard_unconditional.2
+
+example {n d b q s l u : ℕ}
+    (hs : 0 < s) (hl : s ≤ 2 ^ l) (hn : n ≤ 2 ^ d)
+    (hq : 0 < q) (hqb : q ≤ 2 ^ b)
+    (M : Matrix (Fin n) (Fin n) ℤ) (hM : ∀ i j, |M i j| ≤ (2 ^ b : ℤ))
+    {x e : ℕ → Fin n → ℂ} (he : ∀ t i, ‖e t i‖ ≤ (2 : ℝ) ^ u)
+    (no_root : ∀ z ∈ (((q : ℂ)⁻¹ • M.map (Int.castRingHom ℂ))).charpoly.roots, z ^ s ≠ 1)
+    (per : ∀ t, x (t + s) = x t)
+    (rec : ∀ t, x (t + 1) = ((q : ℂ)⁻¹ • M.map (Int.castRingHom ℂ)) *ᵥ x t + e t)
+    (t : ℕ) :
+    2 + ‖x t‖ ≤ (2 : ℝ) ^ (SLC.Unconditional.MatveevBounds.matveevWidth n d b l u) :=
+  SLC.Unconditional.lemma74_unconditional hs hl hn hq hqb M hM he no_root per rec t
+
+end SLC.UnconditionalStatementTests

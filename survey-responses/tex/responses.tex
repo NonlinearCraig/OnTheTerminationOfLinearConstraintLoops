@@ -1,0 +1,125 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,tabularx,enumitem,microtype}
+\usepackage[margin=26mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{16324A}
+\definecolor{sea}{HTML}{006965}
+\definecolor{grey}{HTML}{44576B}
+\usepackage[unicode,colorlinks=true,allcolors=sea,bookmarksnumbered,
+  pdftitle={Responses to Open Problems 2 through 16 on Linear-Constraint Programs}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Linear-constraint programs}
+\fancyhead[R]{\small\sffamily\color{sea}Responses to Open Problems 2--16}
+\fancyfoot[L]{\footnotesize\sffamily\color{grey}Companion notes\enspace/\enspace\href{https://arxiv.org/abs/2612.20477v3}{arXiv:2612.20477v3}}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\color{ink}\Large\sffamily\bfseries}{\thesection}{.55em}{}
+\titleformat{\subsection}{\color{ink}\large\sffamily\bfseries}{\thesubsection}{.65em}{}
+\titleformat{\subsubsection}{\color{sea}\normalsize\sffamily\bfseries}{\thesubsubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus .5ex minus .2ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus .4ex minus .2ex}{.75ex}
+\titlespacing*{\subsubsection}{0pt}{1.6ex plus .4ex minus .2ex}{.5ex}
+\titlespacing*{\paragraph}{0pt}{1.1ex}{.5em}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.43em plus .08em minus .1em}
+\setlist{itemsep=.25ex,topsep=.4ex,leftmargin=1.9em}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\clubpenalty=7000 \widowpenalty=7000 \displaywidowpenalty=5000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ones}{\mathbf 1}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\coNP}{\mathsf{coNP}}
+\newcommand{\base}{\mathcal B}
+\newcommand{\sset}{S_0}
+\newcommand{\enc}{v_{\rm in}}
+\newcommand{\lead}[1]{\textcolor{ink}{\textbf{#1}}\enspace}
+\newcommand{\MPR}{M$\Phi$RF}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\rec}{rec}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\detokenize{#1}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\op}[3]{\section{OP#1\texorpdfstring{\enspace}{ }#2}\label{op#3}}
+\newcommand{\itemrow}[3]{\hyperref[op#1]{\textbf{#1}} & \hyperref[op#1]{#2} & #3 & \pageref{op#1}\\}
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[1]{Guide to the responses}{guide}
+{\sffamily\bfseries\color{sea}\small COMPANION NOTES\quad / \quad LINEAR-CONSTRAINT PROGRAMS\par}
+\vspace{.45em}
+{\sffamily\bfseries\color{ink}\fontsize{24}{27}\selectfont
+Responses to Open Problems 2--16\par}
+\vspace{.2em}
+{\large\itshape On the survey by Ben-Amram, Genaim, Ouaknine and Worrell\par}
+\vspace{.45em}
+
+The numbering follows \href{https://arxiv.org/pdf/2509.06752}{\emph{Termination Analysis of Linear-Constraint Programs}}~\cite{termSurvey}.
+We refer to Zhao, Zhao and Gan, \href{https://arxiv.org/abs/2612.20477v3}{\emph{On the Termination of Linear Constraint Loops}}~\cite{zzg}, as \textbf{v3}.
+Where a published or posted argument suffices, the entry identifies it.
+The supplementary proofs below are working notes open to review.
+
+\medskip
+{\small\sffamily
+\renewcommand{\arraystretch}{1.36}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}r l >{\raggedright\arraybackslash}X r@{}}
+\toprule
+\textbf{OP}&\textbf{Question}&\textbf{Answer or reference}&\textbf{Page}\\
+\midrule
+\itemrow{2}{Termination}{$\coNP$-complete over $\Q,\R$ and $\Pi^0_2$-complete over $\Z$ (v3, Theorem 1).}
+\itemrow{3}{Reachable rankings}{v3, Theorem 56. Synthesis is $\Sigma^0_2$-complete.}
+\itemrow{4}{Inductive support}{Insufficient in general. Existence of rational inductive support is $\Sigma^0_1$-complete.}
+\itemrow{5}{Piecewise synthesis}{$\Sigma^0_1$-complete even for deterministic multipath loops.}
+\itemrow{6}{Fan-in free $\delta$SCT}{Take a finite lexicographic maximum of affine tuples.}
+\itemrow{7}{Disjunctive invariants}{No separation over either field. A separation exists over $\Z$.}
+\itemrow{8}{Relative power}{Piecewise rankings are weaker than multiphase rankings over fields and incomparable over $\Z$.}
+\itemrow{9}{One-step covers}{Yes, by v3, Corollary 14. See also Conjecture 5.11.}
+\midrule
+\itemrow{10a}{One recurrent polyhedron}{$\NP$-complete over the fields. Over $\Z$ with rational coefficients, $\Sigma^0_1$-complete even for bounded witnesses.}
+\itemrow{10b}{Prescribed templates}{With specified slots, decidable over $\R$, equivalent to $\mathrm{H10}(\Q)$ over $\Q$, and $\Sigma^0_1$-complete over $\Z$.}
+\itemrow{11}{Sufficiency of polyhedra}{Yes over $\R$ with real coefficients. In general no over $\Q$ or $\Z$ with rational coefficients.}
+\itemrow{12}{Monotone recurrence}{No over $\Q$. The strip in OP11 has no rational polyhedral recurrent subrelation.}
+\itemrow{13}{Finite stabilization}{A monotone witness can exist without stabilization.}
+\itemrow{14}{Infinite intersection}{Both implications hold over $\R$ and fail over $\Q$.}
+\itemrow{15}{Geometric arguments}{Size-free existence is $\NP$-complete in all three domains.}
+\itemrow{16}{One fixed start}{Only $\Q$ allows a terminating loop with this property.}
+\bottomrule
+\end{tabularx}\par}
+\medskip
+\lead{Conventions.}
+Except where specified, any state may start. A single-path linear-constraint
+(SLC) loop has relation
+$P_K=\{(x,x')\in K^{2n}:Ax+Bx'\ge c\}$ with rational data,
+weak inequalities and $K\in\{\Z,\Q,\R\}$. We write $P=P_\R$,
+and $\rec P$ for its recession cone when $P$ is nonempty.
+Termination excludes every infinite run. All complexity bounds use binary input.
+
+\lead{Reading the distinctions.}
+A recurrent set needs one successor per state. An inductive
+invariant must retain every successor. In OP12 we distinguish the source of the original loop from that of a proposed subrelation. In OP14 the intersection
+is taken inside the stated domain. In OP15 all components of a
+certificate belong to that domain, including its multipliers.
+\newpage
+\input{rankings}
+\input{support}
+\input{piecewise}
+\input{polyhedra}
+\input{lattice}
+\input{templates}
+\input{sufficiency}
+\input{limits}
+\input{geometry}
+\input{short}
+\input{fixed}
+\input{references}
+\end{document}

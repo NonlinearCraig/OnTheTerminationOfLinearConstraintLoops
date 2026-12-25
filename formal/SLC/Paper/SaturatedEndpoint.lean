@@ -83,7 +83,7 @@ private theorem local_raw [Nonempty (Fin s)] (h : ∀ᶠ t in 𝓝[>] (0 : ℝ),
     refine ⟨fun i => ht.1.trans_le ?_, ?_⟩
     · simpa [Parametric.scaledGap, rows, ite_mul, sub_nonpos] using ht.2 (.inl i)
     · have e := ht.2 (.inr (.inr ()))
-      simpa [Parametric.scaledGap, rows, eval_finset_sum, sub_mul, dotProduct,
+      simpa [Parametric.scaledGap, rows, eval_finsetSum, sub_mul, dotProduct,
         sum_sub_distrib, ← mul_sum] using e
 
 /-- Remove the highest common power of X before evaluating at zero. -/
@@ -128,9 +128,10 @@ theorem endpoint [Nonempty (Fin s)] (h : ∀ᶠ t in 𝓝[>] (0 : ℝ), Cone R c
       (pow_ne_zero _ X_ne_zero)
   · exact (lt_of_le_of_ne (nn j) nz.symm).trans_le (single_le_sum (fun i _ => nn i) (mem_univ _))
   · have lhs : Continuous (fun t => b * ∑ i, (z i).eval t) :=
-      continuous_const.mul (continuous_finset_sum _ (fun i _ => (z i).continuous))
-    have rhs : Continuous (fun t => c ⬝ᵥ (fun i => (z i).eval t)) :=
-      continuous_finset_sum _ fun i _ => continuous_const.mul (z i).continuous
+      continuous_const.mul (continuous_finsetSum Finset.univ (fun i _ => (z i).continuous))
+    have rhs : Continuous (fun t => c ⬝ᵥ (fun i => (z i).eval t)) := by
+      simpa only [dotProduct, Pi.mul_apply] using
+        (continuous_finsetSum Finset.univ fun i _ => continuous_const.mul (z i).continuous)
     exact le_of_tendsto_of_tendsto (lhs.continuousWithinAt) (rhs.continuousWithinAt)
       (ok.mono fun _ g => g.2)
 

@@ -34,7 +34,7 @@ theorem val_sub (x y : ℕ → Vec d) (t : ℕ) (i : Fin r) :
 
 theorem val_smul (c : ℤ) (x : ℕ → Vec d) (t : ℕ) (i : Fin r) :
     P.val (c • x) t i = c * P.val x t i := by
-  simpa only [zsmul_eq_mul] using map_zsmul (P.lhs i) c (x t, x (t+1))
+  rw [val, val, Pi.smul_apply, Pi.smul_apply, ← Prod.smul_mk, map_zsmul, zsmul_eq_mul, Int.cast_id]
 
 
 end Rows

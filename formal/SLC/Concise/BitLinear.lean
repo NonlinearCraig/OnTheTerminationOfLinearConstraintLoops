@@ -67,7 +67,7 @@ theorem sum {I : Type} [Fintype I] {f : I → Func n} (hf : ∀ j, Linear i (f j
     Linear i (fun x y => ∑ j, f j x y) := by
   choose a zero h using hf
   refine ⟨∑ j, a j,?_,fun x y => ?_⟩
-  · simp [AddMonoidHom.finset_sum_apply,zero]
+  · simp [zero]
   · simp only [map_sum,h]
 
 end Linear

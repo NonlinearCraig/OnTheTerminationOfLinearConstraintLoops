@@ -236,7 +236,7 @@ theorem grid_clear {d r : ℕ} (A B : Matrix (Fin r) (Fin d) ℚ) (h : Fin r →
       ∀ i, h i ≤ (∑ j, A i j * (x j / (q : ℚ))) + ∑ j, B i j * (y j / (q : ℚ)) := by
   rw [Grid.grid_iff _ hq]
   have eq := over_clear A B h ℚ (fun j => x j / (q : ℚ)) (fun j => y j / (q : ℚ))
-  simpa only [Rat.cast_id] using eq
+  simpa only [Over, Rat.cast_id] using eq
 
 /-- Simultaneous magnitude bound on all matrix and right-hand side entries. -/
 def BoundedEntries (P : Loop) (H : ℕ) : Prop :=

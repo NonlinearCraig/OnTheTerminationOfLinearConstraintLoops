@@ -59,7 +59,7 @@ private theorem shift (p : K[X]) : (X * p).coeff 1 = p.coeff 0 := by
     rfl
   induction p using Polynomial.induction_on' with
   | add p q hp hq => rw [mul_add, add, hp, hq, add]
-  | monomial n a => simp [coeff_monomial]
+  | monomial n a => simp [coeff_monomial, Finsupp.single_apply, eq_comm]
 
 variable [LinearOrder K] [IsStrictOrderedRing K]
 

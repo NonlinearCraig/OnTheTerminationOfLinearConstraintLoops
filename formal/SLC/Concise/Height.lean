@@ -20,7 +20,7 @@ theorem maximum (hs : 0 < s) (per : ∀ i, a (i+s) = a i) :
     ⟨0, Finset.mem_range.mpr hs⟩
   refine ⟨j, fun i => ?_⟩
   induction i using Nat.strong_induction_on with
-  | h i ih =>
+  | ind i ih =>
     by_cases hi : i < s
     · cases i with
       | zero =>

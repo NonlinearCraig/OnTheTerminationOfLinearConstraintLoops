@@ -38,13 +38,13 @@ theorem Independent.add_row {v x : Fin s → A}
     rw [dotProduct, Fin.sum_univ_succ] at e
     have tail : ∀ j : Fin r, (Matrix.of (Fin.cons v D) *ᵥ x) j.succ = 0 := by
       intro j
-      simpa only [mulVec, of_apply, Fin.cons_succ] using congrFun zero j
+      simpa only [mulVec, of_apply, Fin.cons_succ, Pi.zero_apply] using congrFun zero j
     simp only [tail, mul_zero, Finset.sum_const_zero, add_zero] at e
     simpa only [mulVec, of_apply, Fin.cons_zero] using e
   have u0 := (mul_eq_zero.mp killed).resolve_right nz
   have tail : (fun j : Fin r => u j.succ) = 0 := ind _ (by
     funext i
-    simpa only [u0, zero_mul, zero_add] using head i)
+    simpa only [u0, zero_mul, zero_add, Pi.zero_apply] using head i)
   funext j
   exact Fin.cases u0 (fun i => congrFun tail i) j
 
@@ -91,7 +91,7 @@ theorem select_rows (L : Matrix (Fin l) (Fin s) A) :
     intro j
     cases j using Fin.cases with
     | zero => exact ⟨i, rfl⟩
-    | succ j => simpa using sel j
+    | succ j => exact sel j
 
 variable {F : Type} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
 

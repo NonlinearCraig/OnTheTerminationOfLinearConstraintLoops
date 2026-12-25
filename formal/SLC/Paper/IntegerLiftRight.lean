@@ -30,7 +30,7 @@ private theorem block_eq (E : Matrix (Fin r) (Fin n) ℤ[X])
     (x : Bool × Fin r → ℚ) (i : Fin n × Fin 3) :
     (∑ c, x c * (block E c i : ℚ)) =
     (∑ j, lin x j * rational E j i.1).coeff i.2.val := by
-  rw [Fintype.sum_prod_type,Fintype.sum_bool,finset_sum_coeff,← sum_add_distrib]
+  rw [Fintype.sum_prod_type,Fintype.sum_bool,finsetSum_coeff,← sum_add_distrib]
   apply sum_congr rfl
   intro j _
   have e : lin x j * rational E j i.1 =

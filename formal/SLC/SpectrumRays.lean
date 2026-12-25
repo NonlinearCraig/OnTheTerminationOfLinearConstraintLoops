@@ -1,5 +1,5 @@
 import SLC.Covers
-import Mathlib.Data.Real.Archimedean
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
 
 /-!
 # Integer displacement witnesses for the joint spectrum

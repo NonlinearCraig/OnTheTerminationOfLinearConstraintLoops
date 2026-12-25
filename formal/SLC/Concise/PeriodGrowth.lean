@@ -65,9 +65,9 @@ theorem wave_positive (hr : 0 < r) (d : ℕ) {a : ℝ} (ha : 0 < a) :
 /-- An upper spectral support condition, with a separate case for
 subleading contributions such as polynomially bounded forcing. -/
 inductive Supported (r : ℝ) (d : ℕ) : (ℕ → ℝ) → Prop
-  | lower {f} (h : Minor r d f) : Supported r d f
-  | same {c} (C : ℝ) (hc : ∀ t, |c t| ≤ C) : Supported r d (wave r d c)
-  | add {f g} : Supported r d f → Supported r d g → Supported r d (fun n => f n + g n)
+  | lower {f : ℕ → ℝ} (h : Minor r d f) : Supported r d f
+  | same {c : ℕ → ℝ} (C : ℝ) (hc : ∀ t, |c t| ≤ C) : Supported r d (wave r d c)
+  | add {f g : ℕ → ℝ} : Supported r d f → Supported r d g → Supported r d (fun n => f n + g n)
 
 theorem Supported.term (hq : 0 < q)
     (ord : Earlier q k r d ∨ (q = r ∧ k = d)) {C : ℝ} (hc : ∀ t, |c t| ≤ C) :

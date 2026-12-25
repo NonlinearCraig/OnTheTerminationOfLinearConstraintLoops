@@ -91,7 +91,7 @@ theorem simulation_sound {q : L} {x : R → ℕ} {w : List (Op R)} (he : e ≤ B
       w.length = 2*t+1+mass (extended e y)+n+1 := by
   generalize hw : w.length = d
   induction d using Nat.strong_induction_on generalizing q x w with
-  | h d ih =>
+  | ind d ih =>
     cases path with
     | @more _ _ _ _ tail _ edge _ run =>
       cases edge with

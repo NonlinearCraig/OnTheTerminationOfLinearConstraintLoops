@@ -64,9 +64,7 @@ theorem cast_degree (M : Matrix (Fin r) (Fin s) ℤ[X])
 theorem cast_pencil (A B : Matrix (Fin s) (Fin n) ℤ) :
     (pencil A B).map liftQ = pencil (A.map (Int.castRingHom ℚ)) (B.map (Int.castRingHom ℚ)) := by
   ext i j : 1
-  change Polynomial.map (Int.castRingHom ℚ) (C (A i j)+C (B i j)*X) =
-    C (A i j : ℚ) + C (B i j : ℚ) * X
-  simp
+  simp [pencil, liftQ]
 
 theorem cast_minor {E : Matrix (Fin r) (Fin n) ℤ[X]} {F : Matrix (Fin r) (Fin n) ℚ[X]}
     {D : ℚ} (hd : D ≠ 0) (he : E.map liftQ = C D • F) (J : Fin r → Fin n)

@@ -1,6 +1,6 @@
 import SLC.Theorem9
 import SLC.Paper.Isolation
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 
 /-!
 # Theorem 65. Controlling the next selector by one free bit

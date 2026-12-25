@@ -60,7 +60,7 @@ private theorem up_unit (j : Fin n) :
   simp [Pi.single_apply, apply_ite Rat.cast]
 
 private theorem cast_M (i j : Fin (n+1)) :
-    M (castLoop K P) i j = (M P i j : K) := by
+    M (castLoop K P) i j = ((M P i j : ℚ) : K) := by
   refine Fin.lastCases ?_ (fun s => ?_) i
   · cases j using Fin.lastCases <;> simp [M]
   · refine Fin.lastCases ?_ (fun l => ?_) j

@@ -1,7 +1,7 @@
 import Mathlib.Algebra.Polynomial.Div
 import Mathlib.Algebra.Polynomial.Eval.Degree
 import Mathlib.Algebra.Polynomial.BigOperators
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 
@@ -66,7 +66,7 @@ theorem binomial (p : ℝ[X]) (n k : ℕ) :
       ∑ i ∈ range (p.natDegree+1),
         (if i ≤ k then (n.choose (k-i) : ℝ) else 0) * p.coeff i := by
   conv => lhs; rw [p.as_sum_range]
-  rw [mul_sum,finset_sum_coeff]
+  rw [mul_sum,finsetSum_coeff]
   apply sum_congr rfl
   intro i _
   rw [← C_mul_X_pow_eq_monomial,← mul_assoc,coeff_mul_X_pow',coeff_mul_C,coeff_one_add_X_pow]

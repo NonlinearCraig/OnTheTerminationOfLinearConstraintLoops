@@ -54,7 +54,9 @@ theorem loopLabel (T : Table 1 3) (ht : Represents P M T) : Cycle T 0 1 := by
   have a := ht _ _ e
   rw [hl,map_zero] at a
   constructor
-  · rw [replay,replay,a]
+  · rw [replay,replay]
+    dsimp only
+    rw [a]
     rfl
   · intro t lt
     have h : t = 0 := by omega

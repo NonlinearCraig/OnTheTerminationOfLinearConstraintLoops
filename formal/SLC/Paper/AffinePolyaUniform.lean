@@ -1,5 +1,5 @@
 import SLC.Paper.AffinePolyaCoeff
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Topology.Algebra.Polynomial
 import Mathlib.Topology.Order.DenselyOrdered
 
@@ -19,8 +19,8 @@ noncomputable section
 theorem continuous_form (p : ℝ[X]) : Continuous (fun z : ℝ × ℝ => form p z.1 z.2) := by
   have cont (i : ℕ) (f : ℝ × ℝ → ℝ) (hf : Continuous f) :
       Continuous (fun z => falling (f z) z.2 i) :=
-    continuous_finset_prod _ fun _ _ => hf.sub (continuous_const.mul continuous_snd)
-  exact continuous_finset_sum _ fun i _ =>
+    continuous_finsetProd _ fun _ _ => hf.sub (continuous_const.mul continuous_snd)
+  exact continuous_finsetSum _ fun i _ =>
     (continuous_const.mul (cont i Prod.fst continuous_fst)).mul
       (cont _ (fun z => 1-z.1) (continuous_const.sub continuous_fst))
 
@@ -52,9 +52,10 @@ theorem closed_positive {p : ℝ[X]} (h : ∀ z : ℝ, 0 < z → 0 < p.eval z)
     rw [interior p hz.2]
     exact mul_pos (h _ (div_pos hz.1 pos)) (pow_pos pos _)
   have nonneg : 0 ≤ form p t 0 := by
-    have ct : Continuous (fun z : ℝ => form p z 0) :=
+    let g : ℝ → ℝ := (fun z : ℝ × ℝ => form p z.1 z.2) ∘ fun z : ℝ => (z, 0)
+    have ct : Continuous g :=
       (continuous_form p).comp (continuous_id.prodMk continuous_const)
-    have subset : Set.Ioo (0 : ℝ) 1 ⊆ {z | 0 ≤ form p z 0} := fun _ hz => (inside hz).le
+    have subset : Set.Ioo (0 : ℝ) 1 ⊆ {z | 0 ≤ g z} := fun _ hz => (inside hz).le
     have cl := closure_minimal subset (isClosed_le continuous_const ct)
     rw [closure_Ioo zero_ne_one] at cl
     exact cl ht
@@ -69,23 +70,28 @@ theorem closed_positive {p : ℝ[X]} (h : ∀ z : ℝ, 0 < z → 0 < p.eval z)
     exact lt_of_le_of_ne nonneg (by rw [right_end]; exact (leadingCoeff_ne_zero.mpr nz).symm)
   exact inside ⟨lo,hi⟩
 
+private lemma uniform_of_continuous {f : ℝ × ℝ → ℝ} (hf : Continuous f)
+    (sub : ∀ t ∈ Set.Icc (0 : ℝ) 1, 0 < f (t, 0)) :
+    ∃ δ : ℝ, 0 < δ ∧ ∀ t ∈ Set.Icc (0 : ℝ) 1, ∀ r : ℝ, 0 ≤ r → r < δ → 0 < f (t, r) := by
+  have op : IsOpen {z : ℝ × ℝ | 0 < f z} := isOpen_lt continuous_const hf
+  have sub' : Set.Icc (0 : ℝ) 1 ×ˢ ({(0 : ℝ)} : Set ℝ) ⊆ {z : ℝ × ℝ | 0 < f z} := by
+    rintro ⟨t, s⟩ ⟨ht, hs⟩
+    have hs0 : s = 0 := Set.mem_singleton_iff.mp hs
+    show 0 < f (t, s)
+    rw [hs0]
+    exact sub t ht
+  obtain ⟨V, W, _, ow, v, w, ok⟩ :=
+    generalized_tube_lemma isCompact_Icc isCompact_singleton op sub'
+  obtain ⟨δ, pos, ball⟩ := Metric.isOpen_iff.mp ow 0 (w (Set.mem_singleton 0))
+  refine ⟨δ, pos, fun t ht r hr small => ?_⟩
+  have mem : r ∈ Metric.ball (0 : ℝ) δ := by
+    rwa [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_nonneg hr]
+  exact ok ⟨v ht, ball mem⟩
+
 theorem uniform {p : ℝ[X]} (h : ∀ z : ℝ, 0 < z → 0 < p.eval z)
     (hc : p.coeff 0 ≠ 0) :
-    ∃ δ : ℝ, 0 < δ ∧ ∀ t ∈ Set.Icc (0 : ℝ) 1, ∀ r : ℝ, 0 ≤ r → r < δ → 0 < form p t r := by
-  let U := {z : ℝ × ℝ | 0 < form p z.1 z.2}
-  have op : IsOpen U := isOpen_lt continuous_const (continuous_form p)
-  have sub : Set.Icc (0 : ℝ) 1 ×ˢ ({0} : Set ℝ) ⊆ U := by
-    rintro ⟨t,s⟩ ⟨ht,hs⟩
-    change s = 0 at hs
-    subst s
-    exact closed_positive h hc ht
-  obtain ⟨V,W,_,ow,v,w,ok⟩ :=
-    generalized_tube_lemma isCompact_Icc isCompact_singleton op sub
-  obtain ⟨δ,pos,ball⟩ := Metric.isOpen_iff.mp ow 0 (w (Set.mem_singleton _))
-  refine ⟨δ,pos,fun t ht r hr small => ?_⟩
-  have mem : r ∈ Metric.ball (0 : ℝ) δ := by
-    rwa [Metric.mem_ball,Real.dist_eq,sub_zero,abs_of_nonneg hr]
-  exact ok (show (t,r) ∈ V ×ˢ W from ⟨v ht,ball mem⟩)
+    ∃ δ : ℝ, 0 < δ ∧ ∀ t ∈ Set.Icc (0 : ℝ) 1, ∀ r : ℝ, 0 ≤ r → r < δ → 0 < form p t r :=
+  uniform_of_continuous (continuous_form p) (fun _ ht => closed_positive h hc ht)
 
 end
 end SLC.Saturated.Elevation

@@ -91,7 +91,7 @@ theorem small_feasible_bounded {I C : Type} [Fintype I] [Fintype C]
   have plus : ∃ k, 0 < v k (.inl ()) := by
     by_contra! no
     have e := congrFun eq (.inl ())
-    simp only [sum_apply,Pi.smul_apply,smul_eq_mul] at e
+    simp only [Finset.sum_apply,Pi.smul_apply,smul_eq_mul] at e
     have neg : LP.lift x (.inl ()) ≤ 0 := by
       rw [← e]
       exact sum_nonpos fun j _ => mul_nonpos_of_nonneg_of_nonpos (hw j)

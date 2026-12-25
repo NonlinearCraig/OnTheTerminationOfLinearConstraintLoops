@@ -53,8 +53,8 @@ theorem zero_up (h : zeroIn P.reach) : zeroIn P.real.reach := by
   · simpa only [Rat.cast_sum,Rat.cast_one] using congrArg (fun q : ℚ => (q : ℝ)) sum
   · funext j
     have h := congrFun center j
-    simp only [sum_apply,Pi.smul_apply,smul_eq_mul,Pi.sub_apply,Pi.zero_apply] at h
-    simp only [sum_apply,Pi.smul_apply,smul_eq_mul,Pi.sub_apply,Pi.zero_apply,up]
+    simp only [Finset.sum_apply,Pi.smul_apply,smul_eq_mul,Pi.sub_apply,Pi.zero_apply] at h
+    simp only [Finset.sum_apply,Pi.smul_apply,smul_eq_mul,Pi.sub_apply,Pi.zero_apply,up]
     exact_mod_cast h
 
 variable [Fintype I] [Fintype J]

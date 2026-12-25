@@ -54,7 +54,7 @@ theorem separate (v : I → Fin n → K) :
     · funext j
       have e := ann (fun k => if j = k then 1 else 0)
       simp [row_apply,mul_ite] at e
-      simp only [sum_apply,Pi.smul_apply,smul_eq_mul,Pi.zero_apply,mul_assoc,← mul_sum,e,mul_zero]
+      simp only [Finset.sum_apply,Pi.smul_apply,smul_eq_mul,Pi.zero_apply,mul_assoc,← mul_sum,e,mul_zero]
   · rintro ⟨a,ha⟩ h
     have u := h.decreases (row a) ha
     rw [map_zero] at u

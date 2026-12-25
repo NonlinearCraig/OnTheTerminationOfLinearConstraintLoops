@@ -29,7 +29,7 @@ theorem polynomial_iff (T : Matrix I l k) (x : Fin k → Seq) :
   have eval (i : I) (n : ℕ) : Shift.rows (polynomial T) x i n =
       ∑ t, ∑ j, T i t j * x j (n+t.val) := by
     simp only [Shift.rows,polynomial,Shift.act_sum,Shift.act_mul,Shift.act_const,
-      sum_apply,Pi.smul_apply,smul_eq_mul,Shift.act_shift]
+      Finset.sum_apply,Pi.smul_apply,smul_eq_mul,Shift.act_shift]
     exact sum_comm
   exact ⟨fun h n i => (eval i n).symm.trans (congrFun (h i) n),
     fun h i => funext fun n => (eval i n).trans (h n i)⟩
@@ -57,7 +57,7 @@ theorem lemma65 {u : ℕ → Fin k → ℝ} (sol : Solves T u) (nn : ∀ n j, 0 
   have best (j : Fin k) : ∃ a ∈ t, Margin a 0 (z a j) ∧
       (∀ b ∈ t, a < b → z b j = 0) ∧ (¬ BoundedSum (fun n => u n j) → 1 ≤ a) := by
     obtain ⟨μ,hμ,h,need⟩ := good j
-    rw [sum_apply] at h
+    rw [Finset.sum_apply] at h
     obtain ⟨a,ha,le,large,top⟩ := Shift.leader (fun s => z s j) pos (fun s hs => hz s hs j)
       hμ h
     exact ⟨a,ha,large,top,fun div => (need div).trans le⟩
@@ -89,11 +89,13 @@ theorem lemma65 {u : ℕ → Fin k → ℝ} (sol : Solves T u) (nn : ∀ n j, 0 
     have dom := Shift.dominant (fun a => v a j) pos (fun a ha => blocks a ha j)
       (mem j) selected zero
     rw [show (fun n => realize t p n j) = ∑ a ∈ t, v a j by
-      funext n; simp only [realize,v,sum_apply]]
+      funext n; simp only [realize,v,Finset.sum_apply]]
     exact dom
   refine ⟨t,p,by simpa only [Fintype.card_fin] using card,pos,kernel,degree,?_,?_,fun j =>
     ⟨lead j,mem j,large _ (mem j) j rfl,fun b hb lt => silent _ hb j lt,all j,required j⟩⟩
-  · simpa only [sum_apply,realize,v] using (polynomial_iff _ _).mp valid
+  · convert (polynomial_iff _ _).mp valid using 1
+    ext n j
+    simp [Finset.sum_apply, realize, v]
   choose cut stable using fun j => (all j).positive (pos _ (mem j))
   refine ⟨∑ j, cut j,fun n hn j => stable j n ?_⟩
   exact (single_le_sum (fun i _ => Nat.zero_le (cut i)) (mem_univ j)).trans hn

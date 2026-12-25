@@ -60,11 +60,13 @@ private theorem signed_cons :
     simp [value,Core.next,add_assoc]
   constructor
   · intro g
-    exact ⟨by simpa [Core.Check,value] using g 0 (by simp),
-      fun k hk => by simpa [h] using g (k+1) (by simpa using hk)⟩
+    refine ⟨by dsimp [Core.Check]; simpa [value] using g 0 (by simp), fun k hk => ?_⟩
+    have hk' := g (k + 1) (Nat.succ_lt_succ hk)
+    rw [List.getElem_cons_succ e w k (Nat.succ_lt_succ hk)] at hk'
+    simpa [h] using hk'
   · rintro ⟨g,u⟩ (_|k) hk
-    · simpa [value] using g
-    · simpa [h] using u k (by simpa using hk)
+    · dsimp [Core.Check] at g; simpa [value] using g
+    · simpa [h, List.getElem_cons_succ] using u k (by simpa using hk)
 
 private theorem counters_cons :
     Counters x.reg (e::w) y.reg ↔ (∀ j, 0 ≤ (x.reg j).c ∧ 0 ≤ (x.reg j).r) ∧

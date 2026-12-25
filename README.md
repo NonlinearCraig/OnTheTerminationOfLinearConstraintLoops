@@ -2,7 +2,7 @@
 
 **Yuxiang Zhao · Tianqi Zhao · Ting Gan**
 
-[Paper (61 pages)](paper.pdf) · [LaTeX](main.tex) · [Lean 4](formal/README.md) · [Statement index](formal/STATEMENTS.md) · [Proof coverage](formal/COVERAGE.md) · [BibTeX](CITATION.bib)
+[arXiv:2612.20477](https://arxiv.org/abs/2612.20477) · [Paper PDF](paper.pdf) · [LaTeX](main.tex) · [Lean 4](formal/README.md) · [Statement index](formal/STATEMENTS.md) · [Proof coverage](formal/COVERAGE.md) · [BibTeX](CITATION.bib)
 
 We prove that termination of single-path linear-constraint loops is **$\Pi^0_2$-complete over the integers and coNP-complete over the rationals and the reals**. The same rational inequalities define the loop in all three domains.
 
@@ -10,12 +10,18 @@ How much choice does the integer lower bound need? [Theorem 65](branching.tex#L1
 
 | Integer successors per state | Termination from all integer starts | Lean coverage |
 | --- | --- | --- |
-| At most one | PSPACE-complete | [Reduction to periodic guards](formal/SLC/Concise/LabelsInput.lean). The general PSPACE proof remains to be formalized. |
+| At most one | PSPACE-complete | [PSPACE-hardness and the certificate characterization](formal/SLC/Unconditional/MasterUnconditional.lean) are verified. |
 | At most two | $\Pi^0_2$-complete | [Completeness under the promise](formal/SLC/Concise/PromisedInput.lean) and the [common matrix construction](formal/SLC/Branching/Boundary.lean) are verified. |
 
 Both lower bounds hold in the same fixed dimension with the same fixed matrix $M$. In the second family a single source coefficient varies, and the next state has only one free bit. See [Section 14](paper.pdf#page=42) and [Appendix C](paper.pdf#page=58).
 
-The [Lean development](formal/README.md) also verifies the unrestricted integer classification, Theorems 6 and 9, and Corollary 16. The [coverage table](formal/COVERAGE.md) distinguishes full proofs, conditional proofs and partial results, including the status of the field classification in Theorem 1(ii).
+**Lean 4.** Of the [74 numbered items](formal/STATEMENTS.md), 72 are verified, one is a definition (15), and one is partially verified (65). The [only remaining step](formal/COVERAGE.md) is the PSPACE upper bound for the one-successor case of Theorem 65.
+
+## Responses to Open Problems 2–16
+
+Our [companion notes](survey-responses/) give a question-by-question response to [Ben-Amram, Genaim, Ouaknine and Worrell’s survey](https://arxiv.org/abs/2509.06752v3). They link results in [the paper](https://arxiv.org/abs/2612.20477) and related work to the corresponding questions, with supplementary proofs for the remaining cases.
+
+[Question index](survey-responses/README.md) · [Responses and proofs (PDF)](survey-responses/responses.pdf) · [LaTeX](survey-responses/tex/responses.tex) · [Finite checks](survey-responses/checks/)
 
 ## The problem and its significance
 
@@ -37,7 +43,7 @@ The coefficients are rational. Every state in the chosen domain is an allowed st
 
 The integer results use computable many-one reductions. The field results use polynomial-time many-one reductions.
 
-[Hosseini, Ouaknine and Worrell](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ICALP.2019.118) proved decidability for explicit integer affine assignments with linear guards and arbitrary starts. [Karimov, Ouaknine and Worrell](https://arxiv.org/abs/2612.11770) proved decidability over the reals. [Wang and Tan](https://arxiv.org/pdf/2612.23692#page=3) gave NP upper bounds for rational and real nontermination, and placed integer nontermination between EXPSPACE-hardness and a $\Sigma^0_2$ upper bound.
+[Hosseini, Ouaknine and Worrell](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ICALP.2019.118) proved decidability for explicit integer affine assignments with linear guards and arbitrary starts. [Karimov, Ouaknine and Worrell](https://arxiv.org/abs/2612.11770) proved decidability over the reals. See also [Wang and Tan, Theorems 1 and 3](https://arxiv.org/pdf/2612.23692#page=3) for the nontermination upper bounds and an EXPSPACE lower bound over the integers.
 
 Our integer lower bound matches the $\Sigma^0_2$ upper bound. **Neither integer termination nor integer nontermination admits a sound and complete system of effectively checkable finite certificates.** Otherwise, enumerating the certificates would enumerate all yes-instances on that side. The result concerns the general transition relation with arbitrary starts. It leaves the explicit affine assignment case intact.
 
@@ -138,9 +144,9 @@ python -B verify.py --fetch
 cd ..
 ```
 
-The first run downloads the pinned dependencies for Lean 4.28.0. On subsequent runs, omit `--fetch`. Add `--types` to inspect the hypotheses and conclusions. The [index of all 74 numbered items](formal/STATEMENTS.md) links each statement to its LaTeX source and the corresponding Lean declarations. The [verification guide](formal/README.md) describes the build, axiom audit, smoke tests and optional kernel replay.
+The first run uses Lean 4.37.1 and the pinned Mathlib revision. Keep [both bundled Lean libraries](ext_libs/) next to `formal/`. On later runs, omit `--fetch`. Add `--types` to inspect the theorem statements and their hypotheses. The [verification guide](formal/README.md) describes the build, axiom audit, executable tests and optional kernel replay.
 
-All 639 project modules passed the build and the 15 executable tests passed. The audit reports only `propext`, `Classical.choice` and `Quot.sound`. To compare the paper with the formal statements, start with [the integer results](formal/SLC/Edition61.lean), [the branching theorem](formal/SLC/Branching/Boundary.lean) and [the coverage table](formal/COVERAGE.md).
+All 701 project modules built successfully and all 15 executable tests passed. The [axiom audit](formal/Audit.lean) found only `propext`, `Classical.choice` and `Quot.sound`. The audit covers the manuscript formalization. The [responses to Open Problems 2–16](survey-responses/) are separate mathematical notes.
 
 ### Paper
 
@@ -167,4 +173,4 @@ Each driver compares computed values with the bundled JSON records. These finite
 
 ## Version and citation
 
-This manuscript extends [*Multiphase Ranking and Constant Runtime of Linear Constraint Loops*, arXiv:2612.20477v2](https://arxiv.org/abs/2612.20477v2). The integer reductions are in Sections 2–3 and Appendix B. Section 14 and Appendix C give the one-bit branching result. Use the [BibTeX entry](CITATION.bib) for this manuscript and include the commit identifier when citing a specific revision.
+The paper is available on [arXiv](https://arxiv.org/abs/2612.20477). It extends [*Multiphase Ranking and Constant Runtime of Linear Constraint Loops*, arXiv:2612.20477v2](https://arxiv.org/abs/2612.20477v2). The integer reductions are in Sections 2–3 and Appendix B. Section 14 and Appendix C give the one-bit branching result. Use the [BibTeX entry](CITATION.bib) for this manuscript and include the commit identifier when citing a specific revision.

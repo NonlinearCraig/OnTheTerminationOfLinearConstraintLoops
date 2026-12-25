@@ -1,0 +1,305 @@
+\op{5}{Piecewise rankings for multipath loops}{5}
+A piecewise affine function selects its formula at a state by the
+signs of finitely many rational affine tests. The formulas have
+rational coefficients. Values on test hyperplanes are specified
+and discontinuities are allowed. A scalar ranking is nonnegative
+at each enabled source and drops by at least one on every edge.
+
+No bound is supplied on the number of tests, formulas or components.
+
+A multipath linear-constraint (MLC) loop is a finite union of linear constraint relations.
+For control-flow graphs (CFGs) we require a global ranking on all edges, with formulas allowed to depend on the control location. For
+the lexicographic version one can use tuples of piecewise affine
+functions with nonnegative values and a unit drop in the first
+changing component. The proof works for any sound lexicographic
+variant containing the scalar case and having a decidable check
+for a supplied rational tuple.
+
+\begin{theorem}[Open Problem~5]\label{thm:mlc}
+Over each of $\Z,\Q,\R$, existence of a piecewise linear ranking
+function and existence of a piecewise lexicographic-linear ranking
+function are both $\Sigma^0_1$-complete. Hardness holds for
+deterministic multipath loops with affine updates and arbitrary
+initial states.
+\end{theorem}
+\begin{proof}
+Enumerate finite rational partitions and formulas and check for a
+violating edge by linear arithmetic or Presburger arithmetic. For
+hardness take a deterministic two-counter machine with prescribed
+zero configuration $C_0$ and a halt label~\cite{dudenhefner}.
+From a supplied initial configuration, prepend a fixed sequence
+of increments loading the two counters from zero and enter the
+supplied control label. This preserves the computable reduction.
+Use one variable for the control label and add a budget $n$ and
+a remainder $r$. Require a valid nonhalt label, nonnegative counters
+and $0\le r\le n$ at the source.
+\begin{itemize}
+\item For $r\ge1$ execute one instruction, preserve $n$ and
+set $r'=r-1$. A counter test uses $c=0$ and $c\ge1$.
+\item For $r=0$ reset the configuration to $C_0$ and set
+$n'=r'=n+1$.
+\end{itemize}
+All branches are closed rational polyhedra. Gaps between guards can
+block fractional states. From $(C_0,0,0)$ a nonhalting machine gives
+an infinite execution, excluding either ranking.
+
+Suppose the machine halts after $T$ steps. From every reset target
+$(C_0,s,s)$, $s\ge1$, the remaining length is at most $B=(T+2)^2$.
+A round with budget at least $T$ reaches halt. A shorter round
+blocks at a fractional remainder or raises the budget by one.
+There are at most $T$ such shorter rounds of at most $T+1$ edges
+each, followed by at most $T$ edges of a halting round. This also
+covers $T=0$. Only reset targets need this uniform bound.
+
+Let $L$ be the set of states with no path of length $B+1$, and
+write $h(z)$ for the maximum path length on $L$. For any fixed
+length, enumerate the finitely many branch words and substitute
+the affine updates into their guards. This gives finite affine
+tests for $L$ and all level sets of $h$, even over $\Z$. The set
+$L$ is forward closed and contains every reset target. Put
+\[
+       f(z)=\begin{cases}
+          h(z)&z\in L,\\
+          B+1+r&z\notin L .
+       \end{cases}
+\]
+Outside $L$ a state is enabled and has $r\ge0$. Edges remaining
+outside decrement $r$, edges entering $L$ drop by at least one,
+and inside $L$ the longest remaining length decreases. Thus this
+scalar ranking also handles arbitrary starts partway through a
+simulation. Its values are nonnegative everywhere.
+\end{proof}
+
+\op{6}{Global rankings for fan-in free size-change programs}{6}
+We use the size-change termination model with integer offsets ($\delta$SCT) of
+\cite[Sections~5.3 and 5.5]{termSurvey}. Variables range over $\N=\{0,1,\ldots\}$.
+On a control edge $e:u\to v$, each target coordinate $j$ has at
+most one upper bound
+\[
+                 x'_j\le x_{f_e(j)}+\delta_{e,j},
+                  \qquad \delta_{e,j}\in\Z .
+\]
+There are no other tests. The partial map $f_e$ goes from target
+coordinates to source coordinates. An undefined value means a free
+target. The entrance admits all natural vectors.
+
+\begin{theorem}[Open Problem~6]\label{thm:fanin}
+Every terminating fan-in free $\delta$SCT program admits an
+effectively constructible global ranking. At each reachable
+location it is the lexicographic maximum of a finite nonempty
+family of tuples of affine forms with nonnegative integer
+coefficients and constants. All tuples have a common finite length.
+\end{theorem}
+\begin{proof}
+Discard control locations not reachable in the graph. Along a fixed
+finite word we can reach a vector above any given threshold by
+starting sufficiently high, taking equality at defined targets,
+and choosing large values at free targets. Thus an infinite
+execution at any remaining location can be prefixed from the
+entrance. Increasing its starting vector preserves the first edge.
+
+Compose the partial maps backwards along a word. Its rank is the
+size of the image of the resulting partial map. All maps of
+nonempty words, with their endpoints, are computable by finite
+closure. During the construction each vertex $v$ carries an ordered
+list $I_v$ of $k$ distinct coordinates with $f_e(I_v)=I_u$
+entry by entry on every edge $e:u\to v$. Initially $k=0$.
+Write $z_v$ for the selected coordinates at $v$.
+
+First split into strongly connected components. Prepend a natural
+constant decreasing along the condensation graph and solve each
+component internally, padding shorter tuples with zeros. A vertex
+without internal edges needs only a constant. In a strongly
+connected graph containing an edge let $r$ be the minimum rank
+of a nonempty word. We have $r\ge k$.
+
+\paragraph{Increasing the number of selected coordinates.}
+If $r>k$, make copies $(u,J)$ of each vertex $u$. The list $J$
+ranges over \emph{all} orderings of the image of each
+rank-$r$ word starting at $u$ with the prescribed prefix $I_u$. All such images contain $I_u$. There is at least one since
+we can prefix a path to a minimum-rank word. For each $e:u\to v$
+and each target copy $(v,J)$ put the original numerical constraints
+on an edge
+\[
+                   (u,f_e(J))\longrightarrow(v,J).
+\]
+Prefixing $e$ to a word witnessing $J$ gives rank at most $r$
+and hence exactly $r$. Thus $f_e$ is defined and injective on $J$
+and the required source copy exists. The new graph has $r$
+selected coordinates, and every execution projects to an old one.
+After recursion, take the lexicographic maximum over all copies
+of each original vertex. For a given edge, choose a maximizing
+copy at the target. Its incoming edge has a source copy whose
+value exceeds this maximum. This proves strict descent on the original graph.
+
+\paragraph{Finding a common weak decrease.}
+Suppose $r=k$. On each edge $z'_v\le z_u+d_e$ with $d_e$ the
+selected offsets. Let $D$ have columns $d_e$, and $H$ have columns
+$\mathbf e_v-\mathbf e_u$ indexed by edges. Consider the system
+\begin{equation}\label{eq:circulation}
+             Hm=0,\qquad Dm\ge0,\qquad m\ge\ones .
+\end{equation}
+If feasible it has an integral solution by scaling. Fix a nonempty
+rank-$k$ word $w$ from $u$ to $v$. Multiply the solution until
+subtracting the edge counts of $w$ leaves every edge present.
+The remaining multiplicities admit an Euler trail from $v$ to $u$
+by balance and connectivity. Appending it gives a closed walk $W$
+with rank exactly $k$ since it contains $w$ and preserves the
+selected list. Its total selected offsets are nonnegative.
+
+Repeat $W$, taking equality in every bound and setting free targets
+and the initial vector to a large constant $L$ in each coordinate.
+Trace the ancestry of any value backwards. It either meets a free
+target or, after crossing a complete aligned copy of $W$, it reaches
+a selected coordinate since the image has size $k$. Each earlier
+whole copy then contributes a nonnegative offset on that coordinate.
+Only the last partial copy and one full copy can contribute a net
+loss. Thus $L>2|W|\max(\{1\}\cup\{|\delta_{e,j}|\})$ suffices.
+This includes $k=0$, when no ancestry crosses a whole copy.
+We have obtained an infinite execution, impossible in the graph
+under consideration.
+
+Consequently~\eqref{eq:circulation} is infeasible. Farkas' lemma
+gives $a\ge0$ and vertex potentials $p$ with
+\[
+ s_e=a^\top d_e+p_v-p_u\le0\quad\text{for every }e,\qquad
+                    \sum_e s_e<0 .
+\]
+Indeed substitute $m=\ones+t$ and separate $-(H\ones,D\ones)$
+from the cone of $(Ht,Dt-b)$ for $t,b\ge0$, with the separating
+functional nonpositive on the cone. Its coefficients may be
+chosen rational since strict separation here reduces, after
+normalization, to rational linear feasibility. Clear denominators and shift
+all potentials by the same constant to make them nonnegative.
+The form $a^\top z_u+p_u$ never increases and decreases strictly
+on every edge with $s_e<0$. Recurse only on the edges with $s_e=0$
+and append the resulting tuple after this form.
+
+\paragraph{Termination of the construction.}
+For $n$ variables the pair $(n-k,|V|+|E|)$ decreases
+lexicographically at every recursive call. All graphs constructed
+are finite and inherit termination for arbitrary starts. Prepending
+a common component at a location commutes with lexicographic
+maximum. Flattening all finite maxima gives the stated form.
+\end{proof}
+
+\op{7}{Can a disjunctive invariant prove more?}{7}
+An LRF-DTI is a finite family of affine functions whose ranking
+relations $\{(x,x'):f(x)\ge0,\ \Delta f\ge1\}$ cover all endpoint
+pairs of \emph{nonempty finite paths}. A multiphase-linear ranking
+function (\MPR{}) of depth $d$ is a tuple $f_1,\ldots,f_d$ of
+rational affine functions such that on each edge some $i$ satisfies
+\[
+ f_i(x)\ge0,\qquad f_j(x)\le0\quad(j<i),\qquad
+ \Delta f_j(x,x')\ge1\quad(j\le i).
+\]
+Write $D_K(P)$ for the minimum such depth, or infinity if none exists.
+
+\lead{No over either field.}
+A family covering path endpoints covers the single edges.
+By \cite[Theorem~19]{zzg} a cover of those edges by $k\ge1$
+ranking relations yields a multiphase ranking of depth at most $3^k$.
+Conversely, choose a phase at every edge of a nonempty path.
+The least chosen index gives a component decreasing throughout,
+nonnegative where chosen and therefore also at the start.
+This implication holds over all three domains.
+
+\lead{Yes over the integers.}
+The survey~\cite[Section~5.9]{termSurvey} gives the deterministic
+example $x\ge0,\ x'=10-2x$. We give a smaller example below that
+also separates the two kinds of ranking functions in OP8.
+
+\op{8}{Comparing three termination arguments}{8}
+Use the finite partitions from OP5 and the two definitions from OP7.
+Write $\mathcal W_K,\mathcal D_K,\mathcal M_K$ for the classes of
+SLC loops admitting such a piecewise ranking, an LRF-DTI, and a
+finite-depth \MPR{}, respectively.
+
+\begin{theorem}[Relative power, Open Problem~8]\label{thm:pw}
+Over either field $\mathcal W_K\subsetneq\mathcal D_K=\mathcal M_K$.
+If $h\ge1$ affine expressions suffice for the tests and formulas
+of a piecewise \emph{scalar} ranking together, depth $3^h$ suffices
+over either field. Over $\Z$ the classes
+$\mathcal W_\Z$ and $\mathcal M_\Z$ are incomparable and both are
+proper subclasses of $\mathcal D_\Z$.
+\end{theorem}
+\begin{proof}
+Over a field, suppose $D_K(P)>3^h$. Put $C=A+B$.
+By \cite[Proposition~18]{zzg}, for $d=3^h$ there are $x,y_0,\ldots,y_d$
+with
+\[
+ Cx+By_0\ge c,\qquad Cy_{i-1}+By_i\ge0\quad (1\le i\le d).
+\]
+For $c_0=1$ and nonnegative $c_1,\ldots,c_l$, replace $x$ by
+$x+\sum_{j=1}^l c_j y_{j-1}$ and $y_i$ by $\sum_{j=0}^l c_j y_{i+j}$
+for $0\le i\le d-l$. This preserves the constraints by addition.
+For a gradient $a$ apply the sign lemma \cite[Lemma~20]{zzg} to
+the scalar list $a^\top y_i$. From $3m-2$ entries it gives $m$
+entries by this operation, all of one strict sign followed by
+zeros, allowing either part to be empty. The operation preserves
+that property on previously treated gradients since $c_0=1$.
+After all $h$ gradients, $3^h+1$ entries have become two,
+$z_0,z_1$, with a new source $x_*$. Adding $t$ times the last
+homogeneous inequality to the first now gives edges
+\[
+ x=x_*+tz_0,\qquad x'=x_*+(t+1)z_0+tz_1,\qquad t\ge0.
+\]
+For each gradient $a$, the two numbers $a^\top z_0,a^\top z_1$
+have a common strict sign up to a possibly empty suffix of zeros.
+When the first is zero the affine expression agrees at both
+endpoints. Otherwise its two values eventually have the same
+strict sign. For a common large integer $t$ both endpoints thus
+select the same formula. If its gradient is negative on $z_0$,
+the source value is eventually negative. Otherwise the formula
+does not decrease. This proves the depth bound, including over
+$\Q$ since the chain and all filters can be chosen rational.
+
+Over $\Z$, consider the endpoints of a nonempty path. If they
+select the same cell, the formula of that cell covers the pair
+by telescoping the scalar drops. If the cells differ, some test
+has different signs at the two endpoints, counting zero separately.
+Clear denominators and orient the test to be nonnegative at the
+start and strictly smaller at the end. Integrality gives a unit
+drop. The formulas and both orientations of the tests give a finite
+LRF-DTI. Also $\mathcal M_K\subseteq\mathcal D_K$ in every domain
+by the least-index argument in OP7.
+
+For strictness, consider the loop
+\[
+            y\ge0,\qquad x'=x-1,\qquad y'=y+x .
+\]
+It has the ranking $(x+1,y)$ of depth two. In any finite affine
+partition there are a threshold $X$ and a single cell such that for
+each fixed $x\ge X$ all sufficiently large $y$ lie in that cell.
+Indeed, first stabilize the tests independent of $y$, then use the
+sign of the coefficient of $y$ in every other test. Write the
+formula there as $ax+by+c$. For fixed $x$ the available lengths
+are unbounded as $y$ increases, since after $j$ steps the second
+coordinate is $y+jx-\binom j2$. A path of length $l$ requires a
+source value at least $l-1$, so $b>0$. For arbitrarily large
+$x\ge X+1$ choose $y$ so that both endpoints are in the cell.
+The drop $a-bx$ contradicts unit decrease. Integer choices suffice.
+
+Finally, over $\Z$ the loop $x\ge0,\ x'=1-2x$ admits the values
+$2,1,0$ on $x=0,x\ge1,x<0$, respectively. The edges $0\to1$
+and $1\to-1$ require opposite signs of any first gradient.
+Thus this loop has no multiphase ranking.
+\end{proof}
+
+
+\op{9}{Covers by terminating relations}{9}
+\lead{Yes over the rationals.}
+By \cite[Corollary~14]{zzg}, if a rational SLC relation is contained
+in the union of finitely many terminating rational SLC relations,
+it terminates. Only one-step edges have to be covered.
+The assumption that the original relation is itself a single
+polyhedron matters. The union of arbitrary terminating relations
+can contain a cycle.
+
+\lead{Conjecture 5.11.}
+For the special cover by affine ranking relations the answer
+also gives a quantitative bound. Theorem~19 of v3~\cite{zzg}
+gives depth at most $3^k$ for $k\ge1$ over $\Q$ and $\R$,
+as used in OP7. Over $\Z$, the survey's example $x\ge0,\ x'=1-x$
+has a two-cycle. The functions $x$ and $-x$ cover the individual
+integer edges, so this weaker test fails there.

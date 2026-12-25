@@ -113,8 +113,8 @@ theorem rational_of_real (h : Ranked (realEdges P x)) : Ranked (reached P x) := 
   · simpa only [Rat.cast_sum,Rat.cast_one] using congrArg (fun s : ℚ => (s : ℝ)) sw
   · funext j
     have z := congrFun c j
-    simp only [delta,sum_apply,Pi.smul_apply,smul_eq_mul,Pi.sub_apply,Pi.zero_apply] at z
-    simp only [points,sum_apply,Pi.smul_apply,smul_eq_mul,Pi.sub_apply,Pi.zero_apply,up]
+    simp only [delta,Finset.sum_apply,Pi.smul_apply,smul_eq_mul,Pi.sub_apply,Pi.zero_apply] at z
+    simp only [points,Finset.sum_apply,Pi.smul_apply,smul_eq_mul,Pi.sub_apply,Pi.zero_apply,up]
     exact_mod_cast z
 
 theorem forward_real (O : Oracle ((m+1)*(n+1))) :

@@ -1,6 +1,6 @@
 import SLC.SpectrumRows
 import SLC.SpectrumEndsMatrix
-import Mathlib.Data.Real.Archimedean
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Tactic.FinCases
 
 /-!
@@ -36,7 +36,6 @@ private theorem segment {l x u : F} (hl : l ≤ x) (hu : x ≤ u) (f : F → Poi
     Supported M t (f x) := by
   refine Hull.segment hl hu f (fun r => advance t (f r)) aff ?_ h₁ h₂
   intro a
-  dsimp only
   rw [aff]
   funext i
   fin_cases i <;> simp [advance,smul_eq_mul] <;> ring
@@ -81,7 +80,6 @@ private theorem slopes {Y S : F} (hy : 1 ≤ Y) (hs : 0 ≤ S)
   have ze : embed F z = ![(m : F)*y+k*s,(y : F),(s : F),(c : F)+d*s] := by
     funext i
     fin_cases i <;> simp [z,embed]
-  dsimp only
   rw [← ze]
   exact basic eligibleZ
 private theorem timer_interval (ht : ∀ n, t = some n → 1 ≤ n)

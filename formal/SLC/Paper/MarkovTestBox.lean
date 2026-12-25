@@ -46,7 +46,7 @@ private theorem approximation (w : I → ℚ) (eq : ∑ i, w i • v i = b)
     {t : ℚ} (lo : 0 ≤ t) (hi : t ≤ 1) (l : Fin r) :
     |∑ i, rounded w t i * v i l| ≤ ((Fintype.card I * R + 1 : ℕ) : ℚ) := by
   have h := congrFun eq l
-  simp only [sum_apply, Pi.smul_apply, smul_eq_mul] at h
+  simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at h
   have err :
       |∑ i, (t * w i - rounded w t i) * v i l| ≤ (Fintype.card I : ℚ) * R := by
     refine (abs_sum_le_sum_abs _ _).trans ?_
@@ -129,7 +129,7 @@ theorem bounded_of_minimal (integral : ∀ i j, ∃ a : ℤ, (a : ℚ) = v i j)
     exact (sub_le_self _ lp).trans ((Int.floor_le _).trans (mul_le_of_le_one_left (nn u) (hi k)))
   have zero : ∑ u, d u • v u = 0 := by
     funext l
-    simp only [d, sum_apply, Pi.smul_apply, smul_eq_mul, sub_mul, sum_sub_distrib,
+    simp only [d, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, sub_mul, sum_sub_distrib,
       ← cast, same, sub_self, Pi.zero_apply]
   have di : 1 ≤ d i := by
     have step : (j.val : ℚ) + 1 ≤ k.val := by exact_mod_cast (show j.val + 1 ≤ k.val from jk)

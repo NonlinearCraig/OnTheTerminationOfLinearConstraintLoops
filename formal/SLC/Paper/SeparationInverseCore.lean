@@ -23,7 +23,7 @@ theorem eval_lift {q : ℝ[X]} (size : q.support ⊆ range (d+1))
     (z : ℝ) (hz : 0 ≤ z) :
     (lift d q).eval z = (1+z)^d * q.eval (z / (1+z)) := by
   have ne : (1:ℝ) + z ≠ 0 := (by positivity : 0 < 1+z).ne'
-  rw [lift, eval_finset_sum, eval_eq_sum, Polynomial.sum_def, Finset.mul_sum]
+  rw [lift, eval_finsetSum, eval_eq_sum, Polynomial.sum_def, Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro j hj
   have le : j ≤ d := Nat.le_of_lt_succ (mem_range.mp (size hj))
@@ -44,11 +44,10 @@ theorem kernel (sol : pencil A B *ᵥ p = 0)
     field_simp
     ring
   have eq := congrArg (Polynomial.eval (z / (1+z))) (congrFun sol j)
-  change Polynomial.eval (z / (1+z))
-    (∑ i, ((1-X) * C (A i j) + X * C (B i j)) * p i) = Polynomial.eval (z / (1+z)) 0 at eq
-  simp only [eval_finset_sum, eval_mul, eval_add, eval_C, eval_X, eval_zero, eval_sub,
+  simp only [pencil, Matrix.mulVec, dotProduct, Matrix.of_apply, Pi.zero_apply,
+    eval_finsetSum, eval_mul, eval_add, eval_C, eval_X, eval_zero, eval_sub,
     eval_one] at eq
-  simp only [eval_finset_sum, eval_mul, eval_add, eval_C, eval_X, eval_zero]
+  simp only [eval_finsetSum, eval_mul, eval_add, eval_C, eval_X, eval_zero]
   refine Eq.trans ?_ ((congrArg (fun t => ((1+z) * (1+z)^d) * t) eq).trans (mul_zero _))
   rw [Finset.mul_sum]
   refine Finset.sum_congr rfl fun i _ => ?_

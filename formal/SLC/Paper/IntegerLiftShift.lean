@@ -1,4 +1,5 @@
 import Mathlib.Algebra.Polynomial.Roots
+import Mathlib.Algebra.BigOperators.Pi
 import Mathlib.LinearAlgebra.Matrix.Adjugate
 import Mathlib.Data.ZMod.Basic
 import Mathlib.RingTheory.Polynomial.Content
@@ -50,7 +51,7 @@ theorem act_sum (p : R[X]) (x : Stream R) (t : ℕ) :
     act p x t = ∑ i ∈ p.support, p.coeff i * x (t+i) := by
   conv_lhs => rw [p.as_sum_support_C_mul_X_pow]
   unfold act
-  rw [map_sum,LinearMap.sum_apply,sum_apply]
+  rw [map_sum,LinearMap.sum_apply,Finset.sum_apply]
   apply sum_congr rfl
   intro i _
   change act (C (p.coeff i) * X^i) x t = _
@@ -72,7 +73,7 @@ noncomputable def run (M : Matrix κ ι R[X]) (x : Word ι R) : Word κ R :=
 
 omit [Fintype κ] in
 theorem run_apply (M : Matrix κ ι R[X]) (x : Word ι R) (i : κ) (t : ℕ) :
-    run M x i t = ∑ j, act (M i j) (x j) t := sum_apply _ _ _
+    run M x i t = ∑ j, act (M i j) (x j) t := Finset.sum_apply _ _ _
 
 omit [Fintype κ] in
 theorem run_zero (x : Word ι R) : run (0 : Matrix κ ι R[X]) x = 0 := by

@@ -102,7 +102,7 @@ theorem smallE_height (h : SmallConstants A B H u) (height : Bounded A B H)
     by_cases ht : t = 0
     · subst t
       have bound : |(output A B (u i) j).coeff 0| ≤ (↑(s*(2*H*multBound n H)) : ℤ) := by
-        rw [output,finset_sum_coeff]
+        rw [output,finsetSum_coeff]
         apply (Finset.abs_sum_le_sum_abs _ _).trans
         have le (k : Fin s) : |(u i k * pencil A B k j).coeff 0| ≤ ↑(2*H*multBound n H) := by
           rw [mul_coeff_zero,abs_mul,mul_comm]

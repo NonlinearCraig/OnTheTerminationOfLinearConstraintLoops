@@ -14,7 +14,8 @@ variable {s c H : ℕ}
 
 theorem Moduli.total_bound (p : Moduli s) (h : ∀ i, p.p i ≤ H) :
     p.total ≤ H^s := by
-  simpa only [prod_const,card_univ,Fintype.card_fin] using
+  unfold Moduli.total
+  simpa only [prod_const,Finset.card_univ,Fintype.card_fin] using
     (prod_le_prod' (s := univ) (f := p.p) (g := fun _ => H) (fun i _ => h i))
 
 theorem Moduli.clock_bound (p : Moduli s) (h : ∀ i, p.p i ≤ H) :

@@ -52,7 +52,7 @@ theorem large_eigen (h : FromZero U V) :
   obtain ⟨a,ha,c,dep⟩ := dependent (D := D) univ (by simp) e
   have relation : e a = ∑ i ∈ range a, c i • e i := by
     funext j
-    simpa only [sum_apply,Pi.smul_apply,smul_eq_mul] using dep j (mem_univ j)
+    simpa only [Finset.sum_apply,Pi.smul_apply,smul_eq_mul] using dep j (mem_univ j)
   have ap : 0 < a := by
     by_contra! ha'
     have a0 := Nat.eq_zero_of_le_zero ha'
@@ -73,14 +73,14 @@ theorem large_eigen (h : FromZero U V) :
   have terms (j : Fin D) (i : ℕ) (hi : i ∈ range a) : 0 ≤ α (i+1) * e i j :=
     mul_nonneg (pa _ hi).le (nn i (mem_range.mp hi) j)
   have coord (j : Fin D) : v j = ∑ i ∈ range a, α (i+1) * e i j := by
-    simp only [v,sum_apply,Pi.smul_apply,smul_eq_mul]
+    simp only [v,Finset.sum_apply,Pi.smul_apply,smul_eq_mul]
   have target : r • v = α 0 • e 0 + ∑ i ∈ range a, α (i+1) • e (i+1) := by
     have rhs : α 0 • e 0 + ∑ i ∈ range a, α (i+1) • e (i+1) =
         ∑ i ∈ range (a+1), α i • e i := by rw [sum_range_succ',add_comm]
     rw [rhs,sum_range_succ,last,one_smul,relation,← sum_add_distrib]
     unfold v
     funext j
-    simp only [Pi.smul_apply,sum_apply,Pi.add_apply,smul_eq_mul,mul_sum]
+    simp only [Pi.smul_apply,Finset.sum_apply,Pi.add_apply,smul_eq_mul,mul_sum]
     exact sum_congr rfl fun i hi => by rw [← mul_assoc,← add_mul,eq _ (mem_range.mp hi)]
   refine ⟨v,fun j => by rw [coord]; exact sum_nonneg (terms j),fun j => ?_,?_,fun k => ?_⟩
   · rw [coord]

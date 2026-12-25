@@ -55,8 +55,8 @@ theorem Scaled.sum {f : I → ℚ} (h : ∀ i, Scaled D B (f i)) :
   · rw [Int.cast_sum,mul_sum]
     exact sum_congr rfl fun i _ => hz i
   · refine (abs_sum_le_sum_abs _ _).trans ?_
-    simpa only [card_univ,nsmul_eq_mul,Nat.cast_mul] using
-      (sum_le_card_nsmul _ _ (B : ℤ) (fun i _ => hb i))
+    have hle := sum_le_card_nsmul (univ : Finset I) (fun i => |z i|) (B : ℤ) (fun i _ => hb i)
+    simpa only [Finset.card_univ,nsmul_eq_mul,Nat.cast_mul] using hle
 
 theorem Scaled.increase (hx : Scaled D B x) (h : B ≤ H) : Scaled D H x := by
   obtain ⟨z,hz,hb⟩ := hx

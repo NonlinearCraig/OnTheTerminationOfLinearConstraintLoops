@@ -88,7 +88,7 @@ theorem local_family [Nonempty (Fin s)] (p : Acts L K h) (nh : ∀ t : ℝ, h.ev
         obtain ⟨y, l⟩ := cond.1.left
         exact ⟨y, l, by norm_num [point]⟩
     obtain ⟨y, ⟨eq, pos⟩, obj⟩ := aux
-    exact ⟨y, p.of_Q ne eq, pos.filter_mono (nhdsWithin_mono _ (fun _ h => h.1)), obj⟩
+    exact ⟨y, p.of_Q ne eq, pos.filter_mono (nhdsWithin_mono _ Set.Ioo_subset_Ioi_self), obj⟩
   rcases hi.eq_or_lt with z | u
   · subst t
     obtain ⟨y, eq, pos⟩ := cond.1.right

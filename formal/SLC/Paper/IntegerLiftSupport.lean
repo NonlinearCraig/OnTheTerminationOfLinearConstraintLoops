@@ -59,7 +59,7 @@ theorem full_support (hs : Support A B p) :
     by_contra! le
     apply mem_support_iff.mp ht
     unfold Y
-    rw [finset_sum_coeff]
+    rw [finsetSum_coeff]
     apply sum_eq_zero
     intro i _
     apply notMem_support_iff.mp
@@ -69,7 +69,7 @@ theorem full_support (hs : Support A B p) :
     omega
   · intro k t
     unfold Y
-    rw [finset_sum_coeff]
+    rw [finsetSum_coeff]
     exact sum_nonneg fun i _ => (z i).2.1 k t
   · intro l
     simp only [Y,mul_sum]
@@ -78,7 +78,7 @@ theorem full_support (hs : Support A B p) :
   · intro i he
     have nz : 0 < (Y i).coeff (j i) := by
       unfold Y
-      rw [finset_sum_coeff]
+      rw [finsetSum_coeff]
       apply lt_of_lt_of_le _ (single_le_sum (fun a _ => (z a).2.1 i (j i)) (mem_univ i))
       simpa [Z,polynomial_coeff,hj i] using pos i
     rw [he,coeff_zero] at nz

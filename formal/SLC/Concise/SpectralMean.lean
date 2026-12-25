@@ -1,5 +1,6 @@
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.SpecificLimits.Normed
+import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -57,7 +58,7 @@ theorem mean_pow {z : ℂ} (hz : ‖z‖ = 1) :
 theorem mean_sum {s : Finset ι} {f : ι → ℕ → ℂ} {c : ι → ℂ}
     (h : ∀ i ∈ s, Tendsto (mean (f i)) atTop (𝓝 (c i))) :
     Tendsto (mean (fun t => ∑ i ∈ s, f i t)) atTop (𝓝 (∑ i ∈ s, c i)) := by
-  refine (tendsto_finset_sum s h).congr' (Eventually.of_forall (fun n => ?_))
+  refine (tendsto_finsetSum s h).congr' (Eventually.of_forall (fun n => ?_))
   simp only [mean, div_eq_mul_inv, ← Finset.sum_mul, Finset.sum_comm (s := s) (t := range n)]
 
 variable {s : Finset ι} {z a : ι → ℂ}

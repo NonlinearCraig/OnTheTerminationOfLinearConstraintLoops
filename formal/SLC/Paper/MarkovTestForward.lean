@@ -81,8 +81,9 @@ theorem forward_bits (s : ℕ) (one : 1 < 2^s) (hN : N < 2^s)
   · intro i j
     rw [lhs_eq]
     rcases i with ⟨_|_, _|_⟩ | ⟨i, _|_⟩ <;> rcases j with j | j | (_ | _) <;>
-      simp [lhs, basis, H, Pi.single_apply, z, o, h, no, hv]
-    all_goals split_ifs <;> simp [z, o, no]
+      simp [lhs, basis, H, Function.swap, Pi.single_apply, z, o, h, no, hv]
+    all_goals try split_ifs
+    all_goals try simp [z, o, no]
 
 end Rational
 end

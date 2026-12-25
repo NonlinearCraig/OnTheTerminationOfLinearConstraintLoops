@@ -1,0 +1,181 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Matveev's theorem: an explicit lower bound for linear forms in logarithms"
+  description: >-
+    A complete Lean 4 and Mathlib proof of Matveev's theorem (2000), an explicit lower bound for linear forms
+    in logarithms of algebraic numbers, in the multiplicative form of Bugeaud, Mignotte and Siksek (2006,
+    Theorem 9.4). Let α₁, …, αₙ be nonzero elements of a number field K of degree D embedded in ℂ, let
+    b₁, …, bₙ be integers with |bᵢ| ≤ B, and let Aᵢ ≥ max {D h(αᵢ), |log αᵢ|, 0.16}, where h is the absolute
+    logarithmic height and log is the principal branch. If Λ = α₁^b₁ ⋯ αₙ^bₙ − 1 is not 0, then
+    log |Λ| > −3·30^(n+4)·(n+1)^5.5·D²(1 + log D)(1 + log nB)·A₁⋯Aₙ. For a real embedding and positive αᵢ
+    the constant is 1.4·30^(n+3)·n^4.5, with 1 + log B in place of 1 + log nB. These two statements are the
+    compared declarations. The proof follows Matveev's paper, with some steps replaced by other arguments.
+    Every result it uses is proved in the repository or in Mathlib: there is no sorry in the library, and the
+    only axioms are propext, Classical.choice and Quot.sound. The repository also proves Baker's theorem on the
+    linear independence of logarithms over the algebraic numbers, the Baker–Wüstholz bound, and other
+    consequences; these are not part of the compared declarations. The Lean code was written by an AI model
+    working largely autonomously, with guidance from the author. No priority over other formalizations is claimed.
+  authors:
+    - "Javier Cobos del Álamo"
+  responsible_maintainers:
+    - "Javier Cobos del Álamo"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Classical and modular approaches to exponential Diophantine equations I. Fibonacci and Lucas perfect powers"
+    authors: ["Yann Bugeaud", "Maurice Mignotte", "Samir Siksek"]
+    id: "arXiv:math/0403046"
+    type: "paper"
+    location: "Theorem 9.4 (§9.1); Annals of Mathematics 163 (2006), 969–1018"
+    relationship: "formalizes"
+    note: >-
+      Source of the two compared statements. They were compared with the arXiv version, not with the printed one.
+      The differences are listed under `fidelity`.
+    author_endorsement: "not-contacted"
+  - title: "An explicit lower bound for a homogeneous rational linear form in the logarithms of algebraic numbers. II"
+    authors: ["E. M. Matveev"]
+    id: "doi:10.1070/IM2000v064n06ABEH000314"
+    type: "paper"
+    location: "Corollary 2.3 and Theorems 2.1 and 2.2; Izvestiya: Mathematics 64:6 (2000), 1217–1269"
+    relationship: "formalizes"
+    note: >-
+      Source of the theorem and of the proof. Bugeaud, Mignotte and Siksek deduce their Theorem 9.4 from
+      Corollary 2.3, and the Lean proof does the same. Theorems 2.1 and 2.2 and Corollary 2.3 are proved in the
+      forms that this needs, slightly weaker than printed (docs/blueprint/release-review.md, §5). Some lemmas
+      are proved by other arguments than Matveev's; docs/STATUS.md lists them.
+    author_endorsement: "not-contacted"
+  - title: "An explicit lower bound for a homogeneous rational linear form in the logarithms of algebraic numbers"
+    authors: ["E. M. Matveev"]
+    type: "paper"
+    location: "Lemmas 5.1, 6.2 and 9.1; Izvestiya: Mathematics 62 (1998), 723–772"
+    relationship: "background"
+    note: "Part I. It proves lemmas that part II uses. Our proofs of them were written without it."
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/carlok/baker-linear-forms-lean"
+    relationship: "independent"
+    note: >-
+      Carlo Perassi, Baker's theorem on linear forms in logarithms, in Lean 4 (PALOMAR-2026-12-04-000041).
+      Qualitative: it states no lower bound. Earlier than the proof of Baker's theorem in this repository, and
+      by another route. Not used here.
+  - id: "https://github.com/jrh13/hol-light/tree/master/Baker"
+    relationship: "independent"
+    note: >-
+      HOL Light: the Baker–Feldman bound, Baker's theorem, Laurent's explicit bounds for two logarithms, and
+      many applications. Earlier than this proof. Not used here.
+  - id: "https://lean-lang.org/eval/problems/bakerWustholz_linearForms_logs/"
+    relationship: "adapts"
+    note: >-
+      Lean eval problem (statement by Ralf Stephan): the explicit Baker–Wüstholz bound for any number of
+      logarithms, a bound of the same kind as Matveev's. Six solutions were accepted between 2026-09-21 and
+      2026-11-25; none of their sources was public on 2026-12-01, and none was used. Matveev/BakerWustholz.lean
+      takes the statement and its two definitions from leanprover/lean-eval (Apache-2.0) and proves the
+      statement from Matveev's Theorem 2.2. The proof is ours.
+  - id: "https://github.com/TauCetiProject/TauCetiRoadmap"
+    relationship: "adapts"
+    note: >-
+      Roadmap of the Tau Ceti project (Apache-2.0). Source of the statements of matveev_additive
+      (Matveev/AdditiveForm.lean) and matveev_lower_bound_rat_const, of the definition matveevConstantUpper, and of the
+      form of matveev_rat (Matveev/Consequences.lean). The proofs are ours. Not part of the main results.
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "adapts"
+    note: >-
+      Tau Ceti (Apache-2.0). prime_lower_bound, two_pow_lower_bound and unit_lower_bound in Matveev/Consequences.lean
+      state hypotheses of three of its theorems. The proofs are ours. Not part of the main results.
+  - id: "arXiv:2603.24823"
+    relationship: "independent"
+    note: >-
+      M. Karatarakis and F. Wiedijk, the Gelfond–Schneider theorem in Lean 4. The paper and the declaration
+      headers of three files were read; no code was taken.
+  - id: "https://github.com/mccorvie/riemann-masullo"
+    relationship: "independent"
+    note: "The core of HOL Light's Baker–Feldman bound, ported to Lean 4. Not used here."
+  - id: "https://github.com/LeanPool/lean-pool/tree/main/LeanPool/RoyStrongSix"
+    relationship: "independent"
+    note: >-
+      Shawn Krisman, Philippon's multiplicity estimate on 𝔾ₐ^{d₀} × 𝔾ₘ^{d₁} in Lean 4, more general in the group
+      than the zero estimate proved here. Not used here.
+  - id: "https://github.com/teorth/IEANTN"
+    relationship: "adapts"
+    note: >-
+      Source of the weights in Matveev/RS12Weights.lean (Akula and PNT+ contributors, Apache-2.0) and of the
+      strategy for the Rosser–Schoenfeld bound ψ(n) ≤ 1.03883 n, which the proof uses.
+  - id: "https://github.com/jcobosmeta/lean-matveev-theorem/blob/main/docs/related-work.md"
+    relationship: "other"
+    note: "The full list of related formalizations known to us, with what we read of each."
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11J86", "11J25", "11G50"]
+
+status:
+  scope: >-
+    Matveev's theorem in the form of Bugeaud, Mignotte and Siksek, Theorem 9.4: the general case and the real
+    case for positive αᵢ. Complete.
+  # The two sorries in MatveevChallenge.lean are Comparator placeholders and are not counted.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "MatveevTheorem.matveev"
+      file: "MatveevSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "MatveevTheorem.matveev_real"
+      file: "MatveevSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5 (most of the work)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI-written, largely autonomously. The model wrote the Lean code and the notes, session by session,
+        following Matveev's paper and the other sources. The author guided it.
+  notes: >-
+    The Lean code, the notes in docs/ and this file were written by AI. The Challenge and Solution files and the
+    port to Lean's module system were also made by AI (2026-12-22).
+
+fidelity:
+  divergences: >-
+    Compared with Theorem 9.4 of Bugeaud, Mignotte and Siksek: (1) B is any real number with |bᵢ| ≤ B, not only
+    the maximum, which follows from their form because the bound gets weaker as B grows; (2) the real case
+    assumes that the αᵢ are positive under the embedding, where they allow either sign, so it says less. (The
+    library also has a version for either sign, Matveev.matveev_real_signed, which is not compared.) The number
+    field is abstract, with an embedding σ, instead of a subfield of ℂ. Mathlib's Height.logHeight₁ is D·h.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "the AI model that wrote the code (2026-11-28)"
+    - "a different AI model (report received 2026-11-28)"
+  notes: >-
+    The statements have been compared with the sources only by AI models. No person with
+    expertise in the subject has reviewed them.
+    Details: docs/blueprint/release-review.md. Guide for reviewers: docs/blueprint/statement-review.md. The
+    proofs were rechecked on 2026-12-01 with other proof checkers, on Lean v4.36.0 and before the
+    port to the module system (docs/blueprint/recheck.md).
+
+alignment:
+  namespace: "MatveevTheorem"
+  statements:
+    - source: "Bugeaud–Mignotte–Siksek, Theorem 9.4, general case"
+      lean: "MatveevTheorem.matveev"
+      module: "MatveevSolution"
+      status: "proved"
+      note: "Same statement as Matveev.matveev in Matveev/Statement.lean."
+    - source: "Bugeaud–Mignotte–Siksek, Theorem 9.4, real case"
+      lean: "MatveevTheorem.matveev_real"
+      module: "MatveevSolution"
+      status: "proved"
+      note: "For positive αᵢ. Same statement as Matveev.matveev_real in Matveev/Statement.lean."

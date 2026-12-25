@@ -145,9 +145,10 @@ theorem Sparse.objective (cert : Sparse A B c ranking) (p : Acts (pencil A B) K 
   · exact bp.trans_le (lower nn (column_sol e ker p a) strict).2
   · have cont (i) : Continuous (fun t => w t i) := (bern d (Y i)).continuous_eval₂ e
     have lhs : Continuous fun t => b * D t :=
-      continuous_const.mul (continuous_finset_sum _ fun i _ => cont i)
-    have rhs : Continuous fun t => (e ∘ c) ⬝ᵥ w t :=
-      continuous_finset_sum _ fun i _ => continuous_const.mul (cont i)
+      continuous_const.mul (continuous_finsetSum Finset.univ fun i _ => cont i)
+    have rhs : Continuous fun t => (e ∘ c) ⬝ᵥ w t := by
+      simpa only [dotProduct, Pi.mul_apply] using
+        (continuous_finsetSum Finset.univ fun i _ => continuous_const.mul (cont i))
     have near : ∀ᶠ t in 𝓝[>] (0 : ℝ), b * D t < (e ∘ c) ⬝ᵥ w t :=
       (lhs.continuousAt.eventually_lt rhs.continuousAt strict).filter_mono nhdsWithin_le_nhds
     have data : ∀ᶠ t in 𝓝[>] (0:ℝ),

@@ -88,7 +88,7 @@ theorem matrices : Matrices (rows S) := by
   refine ⟨first_entry (system S), fun p => ?_, (system S).code_pr⟩
   obtain ⟨hr,hb,ha⟩ := (system S).coefficients p
   refine ⟨hr,hb,fun i j h => ?_⟩
-  simpa only [if_neg h, add_zero] using ha i j
+  simpa only [rows, if_neg h, add_zero] using ha i j
 
 theorem nt_iff (p : ℕ) :
     Nontermination (rows S p).Step ↔ Nontermination ((S.withCode p).Step 1) :=

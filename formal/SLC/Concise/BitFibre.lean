@@ -39,8 +39,8 @@ private theorem possible {x : Vec (size m d)} {y : W (size m d)} {i e : Fin m}
       apply lt_of_lt_of_le b
       have le := single_le_sum (s := (univ : Finset (Fin m)))
         (f := fun f => if S.G.src f = S.G.src i then sel y f else 0)
-        (fun f _ => by dsimp only; split; exact a.1 f; exact le_rfl) (mem_univ i)
-      simpa only [if_true] using le
+        (fun f _ => by split; exact a.1 f; exact le_rfl) (mem_univ i)
+      simpa only [mass, if_true] using le
     rw [← dyn.2 _,current he] at gt
     split at gt
     · exact Eq.symm ‹_›

@@ -1,0 +1,6 @@
+{
+  "challenge_module": "MatveevChallenge",
+  "solution_module": "MatveevSolution",
+  "theorem_names": ["MatveevTheorem.matveev", "MatveevTheorem.matveev_real"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

@@ -22,16 +22,16 @@ theorem minor_of_independent (L : Matrix ι (Fin n) ℚ) (hL : LinearIndependent
   obtain ⟨κ,f,hf,hs,hi⟩ := exists_linearIndependent' ℚ L.col
   letI : Fintype κ := Fintype.ofInjective f hf
   have card : Fintype.card ι = Fintype.card κ := by
-    rw [← hL.rank_matrix,rank_eq_finrank_span_cols,← hs]
+    rw [← hL.rank_matrix,← Matrix.finrank_span_range_col,← hs]
     exact (linearIndependent_iff_card_eq_finrank_span.mp hi).symm
   let e := Fintype.equivOfCardEq card
   refine ⟨f ∘ e,?_⟩
   have h : LinearIndependent ℚ (L.submatrix id (f ∘ e)).col := hi.comp e e.injective
-  exact ((Matrix.isUnit_iff_isUnit_det _).mp (Matrix.linearIndependent_cols_iff_isUnit.mp h)).ne_zero
+  exact ((Matrix.isUnit_iff_isUnit_det _).mp (Matrix.linearIndependent_col_iff_isUnit.mp h)).ne_zero
 
 theorem det_top (M : Matrix ι ι ℚ[X]) (hM : ∀ i j, (M i j).natDegree ≤ 1) :
     M.det.coeff (Fintype.card ι) = (M.map (fun p => p.coeff 1)).det := by
-  rw [det_apply',finset_sum_coeff,det_apply']
+  rw [det_apply',finsetSum_coeff,det_apply']
   apply Finset.sum_congr rfl
   intro σ _
   have h := coeff_prod_of_natDegree_le Finset.univ (fun i => M (σ i) i) 1
@@ -63,7 +63,7 @@ theorem basis_minor (hi : LinearIndependent ℚ (modSlope A B ∘ pick)) :
   apply minor_by_top _ L c (fun _ _ => rfl)
   · rintro (i|i) j
     · apply natDegree_mul_le.trans
-      simp
+      simp [c, rows]
     · change (1* pencil A B (pick i) j).natDegree ≤ 1
       rw [one_mul]
       exact degree_linear _ _

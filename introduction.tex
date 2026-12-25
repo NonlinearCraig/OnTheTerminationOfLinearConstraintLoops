@@ -120,17 +120,15 @@ or initialize the counters.
 
 \paragraph{The three domains.}
 Karimov, Ouaknine and Worrell~\cite{kow} proved decidability over
-the reals. Wang and Tan~\cite[Theorems~1 and~3]{wangtan} gave
-$\NP$ upper bounds for rational and real nontermination and
-showed that integer nontermination belongs to $\Sigma^0_2$.
-They proved $\mathsf{EXPSPACE}$-hardness even with arbitrarily long finite
-integer paths and constant executions on every grid $q^{-1}\Z^n$
-for $q\ge2$. The integer part of Theorem~\ref{thm:termination}
-answers the decidability question left open in
-\cite[Section~11]{wangtan} and matches their arithmetical upper
-bound. The same grid and finite-path conditions hold throughout
-our hard family. We give the field bounds with their proofs,
-including a sign stabilization property used for finite covers.
+the reals. We obtained the upper bounds in Theorem~\ref{thm:termination}
+independently of Wang and Tan~\cite[Theorems~1 and~3]{wangtan}.
+They proved $\mathsf{EXPSPACE}$-hardness for integer nontermination
+even with arbitrarily long finite integer paths and constant executions
+on every grid $q^{-1}\Z^n$ for $q\ge2$. The integer part of
+Theorem~\ref{thm:termination} answers the decidability question left
+open in \cite[Section~11]{wangtan}. The same grid and finite-path
+conditions hold throughout our hard family. Our proofs over the fields
+also establish a sign stabilization property used for finite covers.
 
 \subsection{How one conjunction tests an unbounded counter}
 
@@ -196,6 +194,7 @@ no supporting polyhedral invariant. & Proposition~\ref{prop:rotation}\\
 \bottomrule
 \end{tabularx}
 \end{center}
-The last row concerns the sufficiency question only. The separate
-decision problem for existence of a polyhedral supporting invariant
-is outside this result.
+The last row concerns sufficiency only. Our
+\href{https://github.com/NonlinearCraig/OnTheTerminationOfLinearConstraintLoops/tree/main/survey-responses}{companion notes on GitHub}
+respond to Open Problems~2--16 of~\cite{termSurvey}, including the
+decision question in Open Problem~4.

@@ -1,9 +1,9 @@
 name: Lean proofs
 on:
   push:
-    paths: ["formal/**", "*.tex", ".github/workflows/lean.yml"]
+    paths: ["formal/**", "ext_libs/**", "*.tex", ".github/workflows/lean.yml"]
   pull_request:
-    paths: ["formal/**", "*.tex", ".github/workflows/lean.yml"]
+    paths: ["formal/**", "ext_libs/**", "*.tex", ".github/workflows/lean.yml"]
   workflow_dispatch:
 
 permissions:
@@ -16,12 +16,12 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-24.04
-    timeout-minutes: 65
+    timeout-minutes: 240
     defaults:
       run:
         working-directory: formal
     env:
-      LEAN_NUM_THREADS: 3
+      LEAN_NUM_THREADS: 4
       MATHLIB_NO_CACHE_ON_UPDATE: "1"
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2

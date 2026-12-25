@@ -1,7 +1,7 @@
 import SLC.Covers
 import Mathlib.Order.WellQuasiOrder
 import Mathlib.Data.Rat.Floor
-import Mathlib.Data.Real.Archimedean
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Tactic.DeriveFintype
 import Mathlib.Data.Fintype.Pi
 import Mathlib.Data.Fintype.Sum
@@ -170,7 +170,10 @@ private lemma finite_cover {R : Vec d → Vec d → Prop} {I : Type} [Fintype I]
   let e := Fintype.equivFin I
   refine ⟨_, fun j => f (e.symm j), fun x y z a w => ?_⟩
   obtain ⟨i,hi⟩ := h x y z a w
-  exact ⟨e i, by simpa only [e.symm_apply_apply] using hi⟩
+  refine ⟨e i, ?_⟩
+  dsimp only
+  rw [e.symm_apply_apply]
+  exact hi
 
 /-- The finite family consists of the formulas and both orientations
 of every test after clearing denominators. -/

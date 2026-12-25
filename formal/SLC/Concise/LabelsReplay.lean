@@ -56,7 +56,9 @@ theorem replay_run (ok : Represents P M T) (x : ℕ → Vec n)
   induction j with
   | zero => rfl
   | succ j ih =>
-    rw [replay,ih,ok _ _ (run _)]
+    rw [replay,ih]
+    dsimp only
+    rw [ok _ _ (run _)]
     rfl
 
 theorem repeated (ok : Represents P M T) (x : ℕ → Vec n)
@@ -64,7 +66,7 @@ theorem repeated (ok : Represents P M T) (x : ℕ → Vec n)
     (close : label P M (x (u+s)) = label P M (x u)) (t : ℕ) :
     label P M (x (u+t)) = label P M (x (u+t%s)) := by
   induction t using Nat.strong_induction_on with
-  | h t ih =>
+  | ind t ih =>
     rcases lt_or_ge t s with lt|ge
     · rw [Nat.mod_eq_of_lt lt]
     have p := replay_run P M T ok x run (u+s) (t-s)

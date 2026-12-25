@@ -1,0 +1,49 @@
+\op{16}{Unbounded finite lengths from a fixed start}{16}
+
+The start must be the same for every horizon. The answer to the
+survey's question is yes over $\Q$ and no over $\Z$ and $\R$. The integer assertion and the rational
+example are due to Wang and Tan~\cite[Section~9.2]{wangtan}.
+We derive the real assertion from their finite-path estimate.
+
+\begin{proposition}[Fixed-start compactness]\label{prop:fixed-fields}
+For a closed rational SLC loop, paths of every length from one
+fixed state imply an infinite path from that state over $\R$ and
+over $\Z$. Over $\Q$ a terminating loop can have such a state.
+\end{proposition}
+\begin{proof}
+The integer assertion is Lemma~7 of v3~\cite{zzg}, a case
+of Wang and Tan~\cite[Theorem~44]{wangtan}. For the real assertion
+we use their quantitative finite-path replacement bound
+\cite[Theorem~44, Eq.~(9.3)]{wangtan}. Clear denominators and fix
+a real start $z$. For a path of length $N\ge1$ multiply the states
+by $N$ and round down coordinatewise. This gives an integer path
+from $\lfloor Nz\rfloor$ with integral threshold
+$h_N=Nc-C\ones$, where $C$ is the maximum absolute row sum of
+$[A\ B]$. The replacement bound with modulus one gives a path
+of the same length and start with
+\[
+     \|X_{t+1}^{(N)}\|_1\le K\bigl(\|X_t^{(N)}\|_1+1+
+                                     \|h_N\|_\infty\bigr).
+\]
+Here $K$ depends only on $A,B$. After division by $N$ the states
+are bounded uniformly in $N$ at each fixed time, by induction.
+Take a diagonal subsequence. The initial states converge to $z$
+and the thresholds to $c$, so all weak inequalities hold in the
+limit.
+
+For $\Q$ use the following example from
+\cite[Section~9.2]{wangtan}.
+\[
+ x\ge1,\qquad x'=y,\qquad b'=0,\qquad 0\le b\le1,\qquad
+                    0\le y'-4x+y\le2b .
+\]
+From $(1,2,1)$ the first step permits $2\le y_1\le4$.
+For $r=(\sqrt{17}-1)/2$ the choice $y_1=2r$ gives
+$x_t=2r^{t-1}>1$ for $t\ge1$. Every finite horizon therefore
+allows a sufficiently close rational choice. To check termination
+from \emph{all} rational starts, observe that after one edge
+$b=0$ independently of the start. Of the two characteristic roots
+$r,-1-r$, the negative one has larger modulus. Its coefficient
+must vanish to maintain $x_t\ge1$, forcing $y_1=rx_1$ with
+$x_1\ge1$, impossible over $\Q$.
+\end{proof}

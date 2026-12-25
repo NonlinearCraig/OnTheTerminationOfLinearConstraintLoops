@@ -1,4 +1,5 @@
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+import Mathlib.Algebra.BigOperators.Pi
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.Topology.Algebra.Ring.Real
 import Mathlib.Topology.Order.MonotoneConvergence
@@ -23,8 +24,8 @@ private theorem linear_limit (L : (D → ℝ) →ₗ[ℝ] (E → ℝ)) (x : ℕ 
   classical
   rw [LinearMap.pi_apply_eq_sum_univ L y]
   conv => arg 1; ext n; rw [LinearMap.pi_apply_eq_sum_univ L (x n)]
-  simp only [sum_apply,Pi.smul_apply,smul_eq_mul]
-  exact tendsto_finset_sum _ (fun d _ => (lim d).mul_const _)
+  simp only [Finset.sum_apply,Pi.smul_apply,smul_eq_mul]
+  exact tendsto_finsetSum _ (fun d _ => (lim d).mul_const _)
 
 private theorem basis (x : ℕ → D → ℝ) :
     ∃ (B : Type) (_ : Fintype B) (a : B → ℕ) (P : (D → ℝ) →ₗ[ℝ] (B → ℝ)),
@@ -57,7 +58,7 @@ theorem finite_positive (x : ℕ → D → ℝ) (y : D → ℝ)
   let L := Fintype.linearCombination ℝ (x ∘ a)
   let s (n : ℕ) := ∑ i ∈ range n, x i
   have tend (d : D) : Tendsto (fun n => s n d) atTop (𝓝 (y d)) := by
-    simpa only [s,sum_apply] using lim d
+    simpa only [s,Finset.sum_apply] using lim d
   have repr (n) : L (P (s n)) = s n := by simp only [s,map_sum,L,span]
   have all : L (P y) = y := by
     funext d
@@ -86,7 +87,7 @@ theorem finite_positive (x : ℕ → D → ℝ) (y : D → ℝ)
     simp only [w,add_mul,one_mul,sum_add_distrib,sum_mul]
     rw [sum_comm (s := range n) (t := univ),sum_congr rfl (fun i _ => each i)]
     have p := congrFun rem d
-    simp only [L,Fintype.linearCombination_apply,Function.comp_apply,sum_apply,
+    simp only [L,Fintype.linearCombination_apply,Function.comp_apply,Finset.sum_apply,
       Pi.smul_apply,smul_eq_mul,Pi.sub_apply,s] at p
     rw [p,add_sub_cancel]
 

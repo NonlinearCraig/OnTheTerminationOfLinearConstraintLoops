@@ -31,10 +31,14 @@ private theorem common_bound (d : Fin n → ℤ) (h : ∀ i, (d i).natAbs ≤ 2^
   rw [abs_prod]
   calc
     _ ≤ ∏ _i ∈ s, (2 : ℤ)^a := by
-      apply prod_le_prod (fun _ _ => abs_nonneg _)
-      intro i _
-      rw [← Int.natCast_natAbs]
-      exact_mod_cast h i
+      classical
+      induction s using Finset.induction_on with
+      | empty => simp
+      | insert i s hi ih =>
+        rw [prod_insert hi, prod_insert hi]
+        refine mul_le_mul ?_ ih (Finset.prod_nonneg fun _ _ => abs_nonneg _) (by positivity)
+        rw [← Int.natCast_natAbs]
+        exact_mod_cast h i
     _ ≤ _ := by
       rw [prod_const,pow_mul]
       apply pow_le_pow_right₀ (one_le_pow₀ (by decide))
@@ -58,8 +62,7 @@ theorem clear_reverse {V : Matrix (Fin n) (Fin r) ℚ[X]}
   refine ⟨D,N,prod_ne_zero_iff.mpr (fun i _ => nonzero i),common_bound d small univ,?_,?_⟩
   · ext j i k
     change (liftQ (line (fun k => f i * z i j k))).coeff k = (C (D : ℚ) * V i j).coeff k
-    rw [show liftQ = Polynomial.mapRingHom (Int.castRingHom ℚ) from rfl]
-    change Polynomial.coeff (Polynomial.map _ _) _ = _
+    dsimp only [liftQ, Polynomial.mapRingHom, RingHom.coe_mk, MonoidHom.coe_mk, OneHom.coe_mk]
     rw [coeff_map,line_coeff,coeff_C_mul]
     by_cases ht : k ≤ 1
     · rw [if_pos ht,eq,e]

@@ -1,6 +1,6 @@
 import SLC.Paths
 import Mathlib.Data.Matrix.Mul
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Module.Prod
 import Mathlib.Algebra.Module.Pi
 import Mathlib.Algebra.Module.LinearMap.Basic

@@ -103,7 +103,6 @@ theorem scheduled (hi : 1 ≤ i) (h : Single a A.p A.e A.r (A.n i) w)
   have last : core u u.length = Core.zero := by
     rw [core,List.take_length,fold_core (h.full_run _)]
   have len : u.length = A.len i := scheduled_length h
-  dsimp only at run
   rw [show core u 0 = Core.zero by rfl,last,len,current_initial R A hi,current_final R A hi] at run
   exact run
 

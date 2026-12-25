@@ -88,7 +88,7 @@ theorem Degree.real_polynomial {D : ℕ} {u : ℕ → ℝ} (h : Degree D u) :
   refine ⟨∑ i ∈ range (D+1), C (a i) * basis i,?_,fun n => ?_⟩
   · exact natDegree_sum_le_of_forall_le _ _ fun i hi =>
       (natDegree_C_mul_le _ _).trans ((basis_deg i).trans (Nat.le_of_lt_succ (mem_range.mp hi)))
-  rw [eval_finset_sum]
+  rw [eval_finsetSum]
   simpa only [eval_mul,eval_C] using ha n
 
 end

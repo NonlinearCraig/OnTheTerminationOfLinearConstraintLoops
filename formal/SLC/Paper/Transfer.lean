@@ -2,7 +2,7 @@ import SLC.Paper.DualBridge
 import Mathlib.Algebra.BigOperators.Pi
 import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Data.Rat.BigOperators
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 
 /-!
 # Rational coefficients and real inputs in Proposition 18

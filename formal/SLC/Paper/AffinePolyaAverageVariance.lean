@@ -1,5 +1,5 @@
 import SLC.Paper.AffinePolyaAverage
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Analysis.Real.Sqrt
 
 /-!
 # Midpoint objective in Lemma 26
@@ -92,7 +92,7 @@ theorem objective_lip {D : ℕ} {b : ℕ → ℝ → ℝ} {H : ℝ} (g : Control
     (t : ℝ) (ht : t ∈ Set.Icc (0 : ℝ) 1) :
     |objective D b t - objective D b (1/2)| ≤ H*|t-1/2| := by
   have mid : (1/2 : ℝ) ∈ Set.Icc (0 : ℝ) 1 := by constructor <;> norm_num
-  simp only [objective,sample,encode,eval_finset_sum,eval_mul,eval_C,eval_pow,eval_X,
+  simp only [objective,sample,encode,eval_finsetSum,eval_mul,eval_C,eval_pow,eval_X,
     one_pow,mul_one,← sub_div,← sum_sub_distrib,abs_div,abs_of_pos (by positivity : (0 : ℝ) < 2^D)]
   rw [div_le_iff₀ (by positivity)]
   apply (abs_sum_le_sum_abs _ _).trans
@@ -107,7 +107,7 @@ theorem objective_lip {D : ℕ} {b : ℕ → ℝ → ℝ} {H : ℝ} (g : Control
 
 theorem midpoint_formula (N D : ℕ) (b : ℕ → ℝ → ℝ) :
     (average N D b).eval 1 / 2^(N+D) = midpointMean N (objective D b) := by
-  simp only [average,eval_finset_sum,eval_mul,eval_C,eval_pow,eval_X,one_pow,mul_one,
+  simp only [average,eval_finsetSum,eval_mul,eval_C,eval_pow,eval_X,one_pow,mul_one,
     midpointMean,moment,objective,div_eq_mul_inv,← mul_assoc,← sum_mul,pow_add]
   rw [mul_inv_rev,mul_assoc]
 
