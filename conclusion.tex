@@ -31,7 +31,6 @@ Theorem~\ref{thm:br-main} gives the exact change in complexity
 when the number of integer successors increases from at most one
 to at most two. Does termination remain decidable with at most
 one integer successor if we drop the bounded-deviation hypothesis?
-The least dimension for undecidability also remains open.
 Appendix~\ref{sec:three} bounds coefficients with growing dimension.
 
 \paragraph{An arithmetic question about finite horizons.}
@@ -43,11 +42,20 @@ comparison in $\NP\cap\coNP$.
 \paragraph{Strict guards.}
 The free-start runtime decisions over $\Q,\R$ extend to mixed strict and weak rows. Introduce a scale coordinate $a'=a\ge1$, multiply every right-hand side by $a$, and add one to the scaled right-hand side in each strict row. For a given nonempty finite path, choose a single $a$ large enough that all its positive strict margins become at least one after scaling. Multiply every state of that path by this $a$. Conversely division by $a$ recovers a path in the original relation. This preserves all finite lengths and affine determinism. It supplies no uniform strict margin along an infinite path. For integer states a strict integral row is simply a weak row with its right-hand side increased by one.
 
+\paragraph{Prescribed initial states.}
+We leave Open Problem~1 of~\cite{termSurvey} unanswered.
+Given an affine SLC loop over $\Z$, $\Q$ or $\R$, can one decide
+whether it terminates from a specified initial state? Can one decide
+whether it terminates from every initial state in a given polyhedron?
+
 \paragraph{Formal verification and finite checks.}
-Among the numbered results in this paper, only the $\mathsf{PSPACE}$
-upper bound for the one-successor case of Theorem~\ref{thm:br-main}
-remains to be verified in
+All numbered results in this paper have been verified in
 \href{https://github.com/NonlinearCraig/OnTheTerminationOfLinearConstraintLoops/blob/main/formal/COVERAGE.md}{Lean~4}.
+Our proofs and responses to Open Problems~2--16 of~\cite{termSurvey} are available at
+\par\smallskip
+{\centering\small\url{https://github.com/NonlinearCraig/OnTheTerminationOfLinearConstraintLoops}\par}
+\smallskip
+\noindent
 Separate programs compare the clock constructions with machine
 executions and check finite examples for branching, periodic guards,
 ranking and runtime, including exact arithmetic queries to Z3~\cite{z3}.

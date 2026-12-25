@@ -2,7 +2,7 @@
 
 [Manuscript](../paper.pdf) · [Index of all 74 statements](STATEMENTS.md) · [Coverage and hypotheses](COVERAGE.md) · [Reproduce the check](#reproduce-the-check)
 
-Of the 74 numbered items, **72 are verified**, item 15 is a definition, and Theorem 65 is partially verified. Only the PSPACE upper bound for the one-successor case of Theorem 65 remains to be formalized.
+The 714 modules verify all 73 numbered results in the paper. Item 15 is a definition. For Theorem 65, the [one-successor theorem](SLC/Unconditional/MasterUnconditional.lean#L485) combines [PSPACE membership](SLC/Unconditional/P65Complete.lean) with [PSPACE-hardness](SLC/Unconditional/MasterUnconditional.lean) for both the general and fixed-matrix languages.
 
 | Start here | What to inspect |
 | --- | --- |
@@ -13,7 +13,7 @@ Of the 74 numbered items, **72 are verified**, item 15 is a definition, and Theo
 | [Corollary 16](SLC/Corollary16.lean) | `SLC.corollary16` proves Π⁰₂-completeness of termination without a finite-depth ranking. `SLC.no_certificates` concerns effective certificates for termination and nontermination. |
 | [Master classification](SLC/Paper/MasterClassification.lean) and [Turing cost model](SLC/Unconditional/TuringCostModel.lean) | `SLC.Unconditional.theorem17_unconditional` and `SLC.Master.theorem17_exponential_bounds` prove all 12 classification cells on `Turing.turingCostModel` alongside $2^{\Theta_n(L)}$ exponential bounds and [ConcreteCostModel](SLC/Paper/ConcreteCostModel.lean) diagonalization separations. |
 | [Spectra over fields](SLC/SpectrumFields.lean), [field matrices](SLC/SpectrumFieldsData.lean) and [integer matrices](SLC/SpectrumData.lean) | `SLC.SpectrumFields.theorem37`, `SLC.SpectrumFields.theorem37_fields_data` and `SLC.theorem37_integer_data` give the exact pairs and small witnesses. |
-| [Theorem 65](SLC/Concise/BranchingComplete.lean) and [Proposition 68](SLC/Unconditional/VerifiersPSPACETop.lean) | The proofs separate the two-successor classification, the one-successor lower bound and the periodic-guard certificate. The [Matveev bound](SLC/Unconditional/MatveevUnitData.lean) supplies the logarithmic separation estimate. |
+| [Theorem 65](SLC/Unconditional/MasterUnconditional.lean#L485) and [Proposition 68](SLC/Unconditional/VerifiersPSPACETop.lean) | See the [one-successor algorithm](SLC/Unconditional/P65Complete.lean), [two-successor classification](SLC/Concise/PromisedInput.lean), and [Matveev bound](SLC/Unconditional/MatveevUnitData.lean) for the periodic-guard proof. |
 | [Theorem 56 and Proposition 63](SLC/Paper/ReachableComplete.lean) | `SLC.ReachableComplete.theorem56_raw_complete` and `SLC.Reachable.proposition63_all_domains` establish raw-code reachable ranking completeness and simultaneous three-domain local collapse. |
 | [Appendices A, B and C](SLC/Concise/Appendices.lean) | [RationalComplete](SLC/Routes/RationalComplete.lean) and [VerifiersNPAndExp](SLC/Unconditional/VerifiersNPAndExp.lean) (Appendix A.2 certificates and Lemma 70), `Edition61.theorem71`, [SpectralPrimary](SLC/Concise/SpectralPrimary.lean) (Lemma 72), [PeriodicComplete](SLC/Concise/PeriodicComplete.lean) (Lemma 73), and [MatveevUnitData](SLC/Unconditional/MatveevUnitData.lean) (Lemma 74). |
 

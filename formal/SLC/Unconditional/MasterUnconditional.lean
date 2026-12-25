@@ -9,6 +9,7 @@ import SLC.Unconditional.CompilersSubsetAndSeparations
 import SLC.Unconditional.CompilersTapeAndOrbits
 import SLC.Unconditional.VerifiersNPAndExpFinal4
 import SLC.Unconditional.VerifiersPSPACEFinal5d
+import SLC.Unconditional.P65Complete
 
 /-!
 # Unconditional Complexity and Logarithmic-Period Master Results
@@ -456,6 +457,92 @@ theorem theorem65_one_successor_pspaceHard_unconditional :
     (CompilersB.compileCommonOne65 Universal.Q_U Universal.b_U) p_c t_c ht_c hc_c
     (fun s TM init => CompilersB.compileCommonOne65_valid TM init)
     (CompilersB.compileCommonOne65_bad Universal.Q_U Universal.b_U)
+
+/-- **Theorem 65 One-Successor `InPSPACE` (Unconditional on `Turing.turingCostModel`)**. -/
+theorem oneSuccessorTermLang_inPSPACE_unconditional :
+    InPSPACE Turing.turingCostModel SLC.Concise.BranchingComplete.oneSuccessorTermLang :=
+  VerifiersB.oneSuccessorTermLang_inPSPACE
+
+/-- **Theorem 65 One-Successor `PSPACE`-Completeness (Unconditional on `Turing.turingCostModel`)**. -/
+theorem oneSuccessorTermLang_pspaceComplete_unconditional :
+    PSPACEComplete Turing.turingCostModel SLC.Concise.BranchingComplete.oneSuccessorTermLang :=
+  ⟨oneSuccessorTermLang_inPSPACE_unconditional,
+   theorem65_one_successor_pspaceHard_unconditional.2⟩
+
+/-- **Theorem 65 Fixed-Matrix One-Successor `PSPACE`-Completeness
+(Unconditional on `Turing.turingCostModel`)**. -/
+theorem fixedMatrixOneSuccessorTermLang_pspaceComplete_unconditional :
+    PSPACEComplete Turing.turingCostModel
+      (SLC.Concise.BranchingComplete.fixedMatrixOneSuccessorTermLang
+        (t := SLC.Concise.BranchingComplete.commonT Universal.Q_U Universal.b_U)
+        (SLC.Concise.BranchingComplete.commonM Universal.Q_U Universal.b_U)) :=
+  ⟨VerifiersB.fixedMatrixOneSuccessorTermLang_inPSPACE _,
+   theorem65_one_successor_pspaceHard_unconditional.1⟩
+
+/-- **Unified Master Theorem 65 (Unconditional on `Turing.turingCostModel`)**:
+zero-premise instantiation of `SLC.Concise.BranchingComplete.theorem65_complete` at
+`(Universal.Q_U, Universal.b_U)` on single-tape deterministic Turing machines. -/
+theorem theorem65_unconditional :
+    let n := SLC.Concise.BranchingComplete.commonN Universal.Q_U Universal.b_U
+    let r := SLC.Concise.BranchingComplete.commonR Universal.Q_U Universal.b_U
+    let t := SLC.Concise.BranchingComplete.commonT Universal.Q_U Universal.b_U
+    let M := SLC.Concise.BranchingComplete.commonM Universal.Q_U Universal.b_U
+    let P : ℕ → Rows n r := SLC.Concise.BranchingComplete.commonTwoFamily Universal.Q_U Universal.b_U
+    let i := SLC.Concise.BranchingComplete.commonTwoBit Universal.Q_U Universal.b_U
+    SLC.Coding.Pi2 (fun z => ¬ SLC.Coding.NT z) ∧
+    SLC.Source.Sigma2 SLC.Coding.NT ∧
+    SLC.CommonMatrix.Two M P i ∧
+    (∀ p, SLC.Branching.Successors.check (P p) 3 = false ∧ SLC.Branching.Endpoints (P p) i) ∧
+    (∀ {α : Type} [Primcodable α] {A : α → Prop}, SLC.Coding.Pi2 A →
+      ∃ f : α → SLC.Coding.Input, Computable f ∧ (∀ x, ∃ p, f x = (P p).toInput) ∧
+        ∀ x, SLC.CommonMatrix.Promised (f x) ∧ (A x ↔ ¬ SLC.Coding.NT (f x))) ∧
+    (∀ {α : Type} [Primcodable α] {A : α → Prop}, SLC.Source.Sigma2 A →
+      ∃ f : α → SLC.Coding.Input, Computable f ∧ (∀ x, ∃ p, f x = (P p).toInput) ∧
+        ∀ x, SLC.CommonMatrix.Promised (f x) ∧ (A x ↔ SLC.Coding.NT (f x))) ∧
+    (∀ {s : ℕ} (TM : SLC.BoundedGraph.Tape.Machine Universal.Q_U Universal.b_U)
+      (init : SLC.BoundedGraph.Tape.Config Universal.Q_U Universal.b_U s),
+      let R := SLC.Concise.BranchingComplete.commonOneCompile TM init
+      SLC.CommonMatrix.One M R
+        (SLC.BoundedGraph.Reset.Accepts (SLC.BoundedGraph.Tape.Next TM) (SLC.BoundedGraph.Tape.End TM) init) ∧
+      SLC.Branching.Successors.check R 2 = false ∧
+      (∃ C : ℝ, 0 ≤ C ∧ SLC.Bit.CloseTo M C (SLC.Isolation.FE R)) ∧
+      SLC.Isolation.Height R (4 * SLC.BoundedGraph.Tape.relax Universal.Q_U Universal.b_U s) ∧
+      4 * SLC.BoundedGraph.Tape.relax Universal.Q_U Universal.b_U s <
+        (2 : ℤ) ^ SLC.BoundedGraph.Tape.coeffBits Universal.Q_U Universal.b_U s ∧
+      (¬ SLC.BoundedGraph.Reset.Accepts (SLC.BoundedGraph.Tape.Next TM) (SLC.BoundedGraph.Tape.End TM) init ↔
+        ¬ Nontermination R.Step) ∧
+      (¬ SLC.BoundedGraph.Reset.Accepts (SLC.BoundedGraph.Tape.Next TM) (SLC.BoundedGraph.Tape.End TM) init ↔
+        ¬ SLC.Coding.NT R.toInput) ∧
+      (encodePackedRows ⟨n, t, R⟩).length ≤
+        (t * (12 * n + 4) * (2 * Universal.Q_U + Universal.b_U + 4) * 2 + 4) *
+          (encodeTapeInstance ⟨s, TM, init⟩).length +
+        packedRowsSizePoly.eval
+          (max n t + (8 * (Universal.b_U + 1) ^ 2 + (2 * Universal.Q_U + Universal.b_U + 4) * 4 + 1))) ∧
+    PSPACEHard Turing.turingCostModel
+      (SLC.Concise.BranchingComplete.fixedMatrixOneSuccessorTermLang (t := t) M) ∧
+    PSPACEHard Turing.turingCostModel SLC.Concise.BranchingComplete.oneSuccessorTermLang ∧
+    PSPACEComplete Turing.turingCostModel SLC.Concise.BranchingComplete.oneSuccessorTermLang ∧
+    (∀ {n' r' : ℕ} (P' : Rows n' r'),
+      SLC.Branching.Successors.check P' 2 = false →
+      (∃ M', SLC.Labels.RealDeviation P' M') →
+      (Nontermination P'.Step ↔ ∃ a s,
+        SLC.Labels.check (2 ^ SLC.Labels.boxWidth P') (SLC.Labels.data P') a s = true ∧
+        SLC.Labels.Passes P' (SLC.Labels.chosen P') s (SLC.Labels.offset (SLC.Labels.data P') a)) ∧
+      (∀ {a s}, SLC.Labels.check (2 ^ SLC.Labels.boxWidth P') (SLC.Labels.data P') a s = true →
+        let L := (encodePackedRows ⟨n', r', P'⟩).length
+        SLC.Labels.labelBits a ≤ n' * (r' * (SLC.Labels.boxWidth P' + 1)) ∧
+        SLC.Labels.labelBits a ≤ SLC.Concise.BranchingComplete.labelGuessPoly.eval L ∧
+        0 < s ∧ s ≤ 2 ^ ((SLC.Labels.boxWidth P' + 2) * r' * n') ∧
+        (encodeNat s).length ≤ SLC.Concise.BranchingComplete.periodBitsPoly.eval L)) := by
+  obtain ⟨p_c, t_c, ht_c, hc_c⟩ := CompilersB.computes_compileCommonOne65 Universal.Q_U Universal.b_U
+  obtain ⟨p_s, s_s, hs_s, hdec_s⟩ := VerifiersB.oneSuccessorTermLang_inPSPACE
+  exact SLC.Concise.BranchingComplete.theorem65_complete
+    Turing.turingCostModel Universal.Q_U Universal.b_U
+    Universal.boundedTapeRejectsLang_pspaceHard
+    (CompilersB.compileCommonOne65 Universal.Q_U Universal.b_U) p_c t_c ht_c hc_c
+    (fun s TM init => CompilersB.compileCommonOne65_valid TM init)
+    (CompilersB.compileCommonOne65_bad Universal.Q_U Universal.b_U)
+    p_s s_s hs_s hdec_s
 
 /-- **Lemma 70 (Unconditional)**: single-tape Turing-machine polynomial-time recurrence
 projection and multiplier construction (`CompilersA.computes_recurrenceProjection`). -/

@@ -10,12 +10,12 @@ How much choice does the integer lower bound need? [Theorem 65](branching.tex#L1
 
 | Integer successors per state | Termination from all integer starts | Lean coverage |
 | --- | --- | --- |
-| At most one | PSPACE-complete | [PSPACE-hardness and the certificate characterization](formal/SLC/Unconditional/MasterUnconditional.lean) are verified. |
+| At most one | PSPACE-complete | [PSPACE membership and hardness](formal/SLC/Unconditional/MasterUnconditional.lean#L485) are verified, including the fixed-matrix case. |
 | At most two | $\Pi^0_2$-complete | [Completeness under the promise](formal/SLC/Concise/PromisedInput.lean) and the [common matrix construction](formal/SLC/Branching/Boundary.lean) are verified. |
 
 Both lower bounds hold in the same fixed dimension with the same fixed matrix $M$. In the second family a single source coefficient varies, and the next state has only one free bit. See [Section 14](paper.pdf#page=42) and [Appendix C](paper.pdf#page=58).
 
-**Lean 4.** Of the [74 numbered items](formal/STATEMENTS.md), 72 are verified, one is a definition (15), and one is partially verified (65). The [only remaining step](formal/COVERAGE.md) is the PSPACE upper bound for the one-successor case of Theorem 65.
+**Lean 4.** All 73 numbered results have been verified, including both cases of [Theorem 65](formal/SLC/Unconditional/MasterUnconditional.lean#L485). Item 15 is a definition. The [statement index](formal/STATEMENTS.md) and [coverage table](formal/COVERAGE.md) map the paper to the proofs.
 
 ## Responses to Open Problems 2–16
 
@@ -146,7 +146,7 @@ cd ..
 
 The first run uses Lean 4.37.1 and the pinned Mathlib revision. Keep [both bundled Lean libraries](ext_libs/) next to `formal/`. On later runs, omit `--fetch`. Add `--types` to inspect the theorem statements and their hypotheses. The [verification guide](formal/README.md) describes the build, axiom audit, executable tests and optional kernel replay.
 
-All 701 project modules built successfully and all 15 executable tests passed. The [axiom audit](formal/Audit.lean) found only `propext`, `Classical.choice` and `Quot.sound`. The audit covers the manuscript formalization. The [responses to Open Problems 2–16](survey-responses/) are separate mathematical notes.
+All 714 project modules built successfully and all 15 executable tests passed. The [axiom audit](formal/Audit.lean) found only `propext`, `Classical.choice` and `Quot.sound`. The audit covers the manuscript formalization. The [responses to Open Problems 2–16](survey-responses/) are separate mathematical notes.
 
 ### Paper
 

@@ -1198,6 +1198,10 @@ end SLC.StatementTests
 #check SLC.Unconditional.prop68_cert_iff_unconditional
 #check SLC.Concise.BranchingComplete.theorem65_structural
 #check SLC.Unconditional.theorem65_one_successor_pspaceHard_unconditional
+#check SLC.Unconditional.VerifiersB.oneSuccessorTermLang_inPSPACE
+#check SLC.Unconditional.oneSuccessorTermLang_pspaceComplete_unconditional
+#check SLC.Unconditional.fixedMatrixOneSuccessorTermLang_pspaceComplete_unconditional
+#check SLC.Unconditional.theorem65_unconditional
 #check SLC.Unconditional.lemma70_unconditional
 #check SLC.Unconditional.lemma74_unconditional
 
@@ -1219,6 +1223,20 @@ example :
     SLC.Complexity.PSPACEHard SLC.Unconditional.Turing.turingCostModel
       SLC.Concise.BranchingComplete.oneSuccessorTermLang :=
   SLC.Unconditional.theorem65_one_successor_pspaceHard_unconditional.2
+
+example :
+    SLC.Complexity.PSPACEComplete SLC.Unconditional.Turing.turingCostModel
+      SLC.Concise.BranchingComplete.oneSuccessorTermLang :=
+  SLC.Unconditional.oneSuccessorTermLang_pspaceComplete_unconditional
+
+example :
+    SLC.Complexity.PSPACEComplete SLC.Unconditional.Turing.turingCostModel
+      (SLC.Concise.BranchingComplete.fixedMatrixOneSuccessorTermLang
+        (t := SLC.Concise.BranchingComplete.commonT
+          SLC.Unconditional.Universal.Q_U SLC.Unconditional.Universal.b_U)
+        (SLC.Concise.BranchingComplete.commonM
+          SLC.Unconditional.Universal.Q_U SLC.Unconditional.Universal.b_U)) :=
+  SLC.Unconditional.fixedMatrixOneSuccessorTermLang_pspaceComplete_unconditional
 
 example {n d b q s l u : ℕ}
     (hs : 0 < s) (hl : s ≤ 2 ^ l) (hn : n ≤ 2 ^ d)
